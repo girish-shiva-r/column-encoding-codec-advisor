@@ -8,7 +8,7 @@ Run inside bd17-spark35 with BD17_DIR=/data, so Hive sees the same paths:
     python3 x1_spark.py <sf> <rounds>        e.g. python3 x1_spark.py 1 5
 Results are appended to $BD17_DIR/x1_sf<sf>/results_spark.jsonl as they are measured; a rerun
 skips (round, setting) groups that are already complete, so a crash loses at most one group."""
-import glob, hashlib, json, os, random, re, sys, time, urllib.request
+import glob, hashlib, json, os, random, re, sys, time, urllib.error, urllib.request
 from pyspark.sql import SparkSession, functions as F
 import workload as W
 
@@ -23,7 +23,7 @@ SETTINGS = [("parquet", c) for c in ["none", "snappy", "gzip", "zstd", "lz4_raw"
 HIVE_OK = {("parquet", "none"), ("parquet", "snappy"), ("parquet", "gzip"),
            ("orc", "none"), ("orc", "snappy"), ("orc", "zlib"), ("orc", "lz4")}
 CONF = {"spark.master": "local[8]", "spark.driver.memory": "6g",
-        "spark.sql.shuffle.partitions": "16",
+        "spark.sql.shuffle.partitions": "16", "spark.ui.showConsoleProgress": "false",
         "spark.sql.parquet.writeLegacyFormat": "true"}  # decimals in the layout Hive 3.1 reads
 
 def queries():
@@ -43,7 +43,12 @@ def result_hash(rows):
     return hashlib.md5("\n".join(norm).encode()).hexdigest()
 
 def get(url):
-    return json.load(urllib.request.urlopen(url, timeout=10))
+    try:
+        return json.load(urllib.request.urlopen(url, timeout=10))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:  # a stage Spark skipped (reused shuffle output) has no record
+            return []
+        raise
 
 def cpu_seconds(gid):
     """Executor CPU time of every stage run under job group gid, from Spark's REST API."""
@@ -107,9 +112,13 @@ if __name__ == "__main__":
     # 4. Timed rounds: settings shuffled per round; one untimed full scan warms each setting
     res_path = f"{OUT}/results_spark.jsonl"
     done = {}
-    if os.path.exists(res_path):
-        for l in open(res_path):
-            r = json.loads(l); done.setdefault((r["round"], r["fmt"], r["codec"]), set()).add(r["query"])
+    if os.path.exists(res_path):  # keep only complete (round, setting) groups; a crashed one is redone
+        lines = [json.loads(l) for l in open(res_path)]
+        for r in lines:
+            done.setdefault((r["round"], r["fmt"], r["codec"]), set()).add(r["query"])
+        done = {k: v for k, v in done.items() if v >= set(Q)}
+        with open(res_path, "w") as f:
+            f.writelines(json.dumps(r) + "\n" for r in lines if (r["round"], r["fmt"], r["codec"]) in done)
     for rnd in range(ROUNDS):
         order = SETTINGS[:]; random.Random(rnd).shuffle(order)
         for fmt, codec in order:

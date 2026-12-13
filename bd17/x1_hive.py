@@ -62,9 +62,13 @@ if __name__ == "__main__":
     dbs = {(s["fmt"], s["codec"]): setup(s) for s in settings}
     all_cols = ", ".join(f"`{n}`" for n, _ in M["store_sales_schema"])
     done = {}
-    if os.path.exists(RES):
-        for l in open(RES):
-            r = json.loads(l); done.setdefault((r["round"], r["fmt"], r["codec"]), set()).add(r["query"])
+    if os.path.exists(RES):  # keep only complete (round, setting) groups; a crashed one is redone
+        lines = [json.loads(l) for l in open(RES)]
+        for r in lines:
+            done.setdefault((r["round"], r["fmt"], r["codec"]), set()).add(r["query"])
+        done = {k: v for k, v in done.items() if v >= set(M["queries"])}
+        with open(RES, "w") as f:
+            f.writelines(json.dumps(r) + "\n" for r in lines if (r["round"], r["fmt"], r["codec"]) in done)
     for rnd in range(ROUNDS):
         order = settings[:]; random.Random(rnd).shuffle(order)
         for s in order:
