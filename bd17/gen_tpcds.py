@@ -7,7 +7,9 @@ sf = float(sys.argv[1])
 out = os.path.join(os.environ.get("BD17_DIR", "/tmp/bd17exp"), f"tpcds_sf{sys.argv[1]}")
 os.makedirs(out, exist_ok=True)
 
-con = duckdb.connect()
+# on-disk database so large scale factors spill to disk instead of running out of RAM
+db = f"{out}/_gen.duckdb"
+con = duckdb.connect(db)
 con.execute("INSTALL tpcds; LOAD tpcds;")
 con.execute(f"CALL dsdgen(sf={sf})")
 
@@ -17,6 +19,7 @@ for (t,) in con.execute("SHOW TABLES").fetchall():
     con.execute(f"COPY {t} TO '{out}/{t}.parquet' (FORMAT parquet, COMPRESSION uncompressed)")
     counts[t] = con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
 
+con.close(); os.remove(db)
 json.dump(counts, open(f"{out}/row_counts.json", "w"), indent=1, sort_keys=True)
 assert counts.get("store_sales", 0) > 0, "store_sales is empty"
 print(f"{len(counts)} tables -> {out}; store_sales rows = {counts['store_sales']}")
