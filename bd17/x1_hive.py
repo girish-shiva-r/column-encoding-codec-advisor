@@ -43,7 +43,8 @@ def restart_hive():
 
 def ddl(name, cols, stored, path):
     c = ", ".join(f"`{n}` {t}" for n, t in cols)
-    return f"CREATE EXTERNAL TABLE IF NOT EXISTS {name} ({c}) STORED AS {stored} LOCATION '{path}';"
+    # recreate so the table follows this manifest's SF; external, so DROP keeps the files
+    return f"DROP TABLE IF EXISTS {name}; CREATE EXTERNAL TABLE {name} ({c}) STORED AS {stored} LOCATION '{path}';"
 
 def setup(s):
     db = f"x1_{s['fmt']}_{s['codec']}"
