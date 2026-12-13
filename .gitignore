@@ -1,0 +1,6 @@
+.DS_Store
+data/
+*.parquet
+*.orc
+*.arrow
+__pycache__/
