@@ -76,6 +76,8 @@ if __name__ == "__main__":
             key = (rnd, s["fmt"], s["codec"]); db = dbs[key[1:]]
             if done.get(key, set()) >= set(M["queries"]):
                 continue
+            # fresh HiveServer2 per group: one long-lived Tez local-mode JVM slows 2-4x over hours
+            restart_hive()
             # warm-up over every column, doubling as the row-count check; not recorded
             ok, _, out, _, _ = beeline(f"SELECT count(*), sum(hash({all_cols})) FROM store_sales", db)
             n = int(out.split(",")[0]) if ok and out.strip() else -1
