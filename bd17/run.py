@@ -3,7 +3,7 @@ Both advisors use the SAME measured cost table and the SAME solver; the only dif
 is the per-column weight: data-only = every column equally important, workload-aware =
 how often the TRAINING queries read the column. Evaluation runs on Spark 3.5 with
 fresh query instances plus unseen query templates."""
-import json, os, sys, time, random, shutil
+import json, os, re, sys, time, random, shutil
 import numpy as np, pyarrow as pa, pyarrow.parquet as pq, pyarrow.feather as feather
 
 D = os.environ.get("BD17_DIR", "/tmp/bd17exp")
@@ -54,7 +54,7 @@ def time_job(fn, reps=3):
 # ---------------- workload ----------------
 from workload import DMIN, DMAX, TEMPLATES, UNSEEN, make_queries
 
-def columns_of(sql): return [c for c in COLS if c in sql]
+def columns_of(sql): return [c for c in COLS if re.search(rf"\b{c}\b", sql)]  # whole names only
 
 TRAIN = make_queries(TEMPLATES, 1, 3)               # used ONLY to derive weights
 TEST = make_queries(TEMPLATES, 2, 2)                # fresh parameters, same templates
