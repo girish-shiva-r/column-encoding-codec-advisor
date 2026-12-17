@@ -3,7 +3,7 @@
 # different codecs (none / snappy / gzip) and different encodings (dictionary on one column only)?
 # Run from the repo root in WSL:  bash bd17/check_percol_parquet.sh
 set -euo pipefail
-docker exec bd17-spark35 python3 - <<'EOF'
+docker exec -i bd17-spark35 python3 - <<'EOF'
 import os, pyarrow as pa, pyarrow.parquet as pq
 os.makedirs("/data/percol", exist_ok=True); os.chmod("/data/percol", 0o777)
 n = 100000
