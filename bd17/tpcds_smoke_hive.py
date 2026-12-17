@@ -11,7 +11,7 @@ import glob, json, os, re, subprocess, sys, time
 MAN = os.path.expanduser(sys.argv[1]); M = json.load(open(MAN)); OUT = os.path.dirname(MAN)
 QDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tpcds_queries")
 HIVE = os.environ.get("HIVE_CONTAINER", "bd17-hive3")
-ROWS = re.compile(r"(\d+|No) rows? selected")
+ROWS = re.compile(r"([\d,]+|No) rows? selected")  # beeline prints 1,031
 SESSION = "SET hive.vectorized.input.format.supports.enabled=none;"  # Hive 3.1 decimal64 bug, see archive/x1_hive.py
 
 def beeline(sql, db="tpcds_smoke", timeout=1800):
@@ -23,7 +23,7 @@ def beeline(sql, db="tpcds_smoke", timeout=1800):
     except subprocess.TimeoutExpired:
         return False, -1, "timeout", time.monotonic() - t0
     n = ROWS.findall(p.stdout + p.stderr)
-    rows = (0 if n[-1] == "No" else int(n[-1])) if n else -1
+    rows = (0 if n[-1] == "No" else int(n[-1].replace(",", ""))) if n else -1
     return p.returncode == 0 and "Error:" not in p.stderr, rows, p.stderr[-1500:], time.monotonic() - t0
 
 def restart_hive():
