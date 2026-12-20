@@ -4,10 +4,12 @@ Run inside bd17-spark35 with BD17_DIR=/data, after gen_tpcds.py <sf>:
     python3 tpcds_smoke_spark.py <sf>
 1. Rewrites every DuckDB table as Parquet that Hive 3.1 can read (legacy decimal layout) into
    $BD17_DIR/tpcds_sf<sf>_hive/<table>/, once; writes manifest.json there for tpcds_smoke_hive.py.
-2. Runs each query once and writes smoke_spark.jsonl: query, ok, rows, seconds, error.
+2. Runs each query once and writes smoke_spark.jsonl: query, ok, rows, seconds, error, result
+   (the rows as text, which tpcds_smoke_hive.py compares against).
 One pass, no timing claims: it only shows which queries run, before any cloud money is spent."""
 import glob, json, os, sys, time
 from pyspark.sql import SparkSession
+from compare_results import cell
 
 SF = sys.argv[1]
 D = os.environ.get("BD17_DIR", "/tmp/bd17exp")
@@ -39,10 +41,11 @@ with open(f"{OUT}/smoke_spark.jsonl", "w") as f:
     for p in qs:
         name, t0 = os.path.basename(p)[:-4], time.perf_counter()
         try:
-            rows, err = len(spark.sql(open(p).read()).collect()), None
+            result, err = [[cell(v) for v in r] for r in spark.sql(open(p).read()).collect()], None
+            rows = len(result)
         except Exception as e:
-            rows, err = -1, str(e)[:1500]  # the head holds the cause; the tail is the plan
-        r = {"query": name, "ok": err is None, "rows": rows, "seconds": round(time.perf_counter() - t0, 2), "error": err}
+            result, rows, err = None, -1, str(e)[:1500]  # the head holds the cause; the tail is the plan
+        r = {"query": name, "ok": err is None, "rows": rows, "seconds": round(time.perf_counter() - t0, 2), "error": err, "result": result}
         f.write(json.dumps(r) + "\n"); f.flush(); ok += r["ok"]
         print(f"{name:5s} {'ok ' if r['ok'] else 'FAIL'} {rows:6d} rows {r['seconds']:7.2f}s", flush=True)
 print(f"spark: {ok}/{len(qs)} queries ran")
