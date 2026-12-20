@@ -1,7 +1,7 @@
 """TPC-DS smoke test, Spark side: can Spark 3.5 run all 103 query files (99 queries, 4 split a/b)?
 
 Run inside bd17-spark35 with BD17_DIR=/data, after gen_tpcds.py <sf>:
-    python3 tpcds_smoke_spark.py <sf>
+    python3 tpcds_smoke_spark.py <sf> [manifest.json of a layout from make_layout.py]
 1. Rewrites every DuckDB table as Parquet that Hive 3.1 can read (legacy decimal layout) into
    $BD17_DIR/tpcds_sf<sf>_hive/<table>/, once; writes manifest.json there for tpcds_smoke_hive.py.
 2. Runs each query once and writes smoke_spark.jsonl: query, ok, rows, seconds, error, result
@@ -11,9 +11,9 @@ import glob, json, os, sys, time
 from pyspark.sql import SparkSession
 from compare_results import cell
 
-SF = sys.argv[1]
+SF, LAYOUT = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
 D = os.environ.get("BD17_DIR", "/tmp/bd17exp")
-SRC, OUT = f"{D}/tpcds_sf{SF}", f"{D}/tpcds_sf{SF}_hive"
+SRC, OUT = f"{D}/tpcds_sf{SF}", os.path.dirname(LAYOUT) if LAYOUT else f"{D}/tpcds_sf{SF}_hive"
 QDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tpcds_queries")
 
 spark = (SparkSession.builder.master("local[8]").config("spark.driver.memory", "6g")
@@ -23,7 +23,11 @@ spark.sparkContext.setLogLevel("ERROR")
 os.makedirs(OUT, exist_ok=True); os.chmod(OUT, 0o777)  # host-side Hive script writes results here
 
 tables = {}
-for p in sorted(glob.glob(f"{SRC}/*.parquet")):
+if LAYOUT:
+    m = json.load(open(LAYOUT)); tables = m["tables"]
+    for t, d in tables.items():
+        spark.read.format(m["format"]).load(d["path"]).createOrReplaceTempView(t)
+for p in [] if LAYOUT else sorted(glob.glob(f"{SRC}/*.parquet")):
     t = os.path.basename(p)[:-8]
     dst = f"{OUT}/{t}"
     if not os.path.exists(f"{dst}/_SUCCESS"):
@@ -32,7 +36,8 @@ for p in sorted(glob.glob(f"{SRC}/*.parquet")):
     df.createOrReplaceTempView(t)
     tables[t] = {"path": dst, "schema": [(f.name, f.dataType.simpleString()) for f in df.schema]}
 assert len(tables) == 24, f"expected 24 TPC-DS tables, found {len(tables)} in {SRC}"
-json.dump({"sf": SF, "tables": tables}, open(f"{OUT}/manifest.json", "w"), indent=1)
+if not LAYOUT:
+    json.dump({"sf": SF, "tables": tables}, open(f"{OUT}/manifest.json", "w"), indent=1)
 
 qs = sorted(glob.glob(f"{QDIR}/*.sql"), key=lambda p: (int(os.path.basename(p)[1:].rstrip(".sql").rstrip("ab")), p))
 assert len(qs) == 103, f"expected 103 query files, found {len(qs)}"
