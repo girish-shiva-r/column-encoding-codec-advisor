@@ -148,14 +148,15 @@ def run(q):
     return {"query": q, "status": "FAIL" if not ok else "DIFF" if diff else "ran" if q in KMEANS else "same", "seconds": secs,
             "rows": rows and len(rows), "expected": gold and len(gold), "diff": diff, "error": None if ok else out[-3000:]}
 
-has_py = sh("python3", "--version")[0]
-with open(f"{D}/bigbench_results/smoke_{ENGINE}{TAG}{'_some' if ONLY else ''}.jsonl", "w") as f:
-    R = []
-    for q in ONLY or [f"q{i:02d}" for i in range(1, 31)]:
-        r = run(q) if has_py or q not in PY else {"query": q, "status": "skip", "seconds": 0, "rows": None, "expected": None,
-                                                  "diff": None, "error": f"no python3 in {BOX}"}
-        R.append(r); f.write(json.dumps(r) + "\n"); f.flush()
-        print(f"{q} {r['status']:4s} {r['seconds']:7.1f}s rows {r['rows']} expected {r['expected']} {(r['diff'] or '')[:160]}", flush=True)
-        if r["status"] == "FAIL" and ENGINE == "hive":
-            restart_hive()
-print(f"{ENGINE}:", ", ".join(f"{s} {sum(r['status'] == s for r in R)}" for s in ("same", "DIFF", "ran", "FAIL", "skip")))
+if __name__ == "__main__":  # timed_run.py imports this file for the setup above and run()
+    has_py = sh("python3", "--version")[0]
+    with open(f"{D}/bigbench_results/smoke_{ENGINE}{TAG}{'_some' if ONLY else ''}.jsonl", "w") as f:
+        R = []
+        for q in ONLY or [f"q{i:02d}" for i in range(1, 31)]:
+            r = run(q) if has_py or q not in PY else {"query": q, "status": "skip", "seconds": 0, "rows": None, "expected": None,
+                                                      "diff": None, "error": f"no python3 in {BOX}"}
+            R.append(r); f.write(json.dumps(r) + "\n"); f.flush()
+            print(f"{q} {r['status']:4s} {r['seconds']:7.1f}s rows {r['rows']} expected {r['expected']} {(r['diff'] or '')[:160]}", flush=True)
+            if r["status"] == "FAIL" and ENGINE == "hive":
+                restart_hive()
+    print(f"{ENGINE}:", ", ".join(f"{s} {sum(r['status'] == s for r in R)}" for s in ("same", "DIFF", "ran", "FAIL", "skip")))
