@@ -16,7 +16,7 @@ ONLY = sys.argv[2:]
 MAPJOIN = os.environ.get("MAPJOIN", "true"); assert MAPJOIN in ("true", "false")
 SEP = "\x01"  # csv2 does not quote, so commas inside item descriptions would split a cell
 QDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tpcds_queries")
-HIVE = os.environ.get("HIVE_CONTAINER", "bd17-hive3")
+HIVE = os.environ.get("HIVE_CONTAINER", "bd17-hive3")  # empty on Dataproc: beeline runs on the master itself
 ROWS = re.compile(r"([\d,]+|No) rows? selected")  # beeline prints 1,031
 # supports.enabled=none: Hive 3.1 decimal64 bug
 # per query, on every layout: q2's shared-work plan is invalid in Hive 3.1.3 on ORC (Tez 1-1 edge, 2026-12-20)
@@ -24,7 +24,7 @@ QUERY_SETTINGS = {"q2": "SET hive.optimize.shared.work=false;"}
 SESSION = f"SET hive.vectorized.input.format.supports.enabled=none; SET hive.auto.convert.join={MAPJOIN};"
 
 def beeline(sql, db="tpcds_smoke", timeout=1800):
-    cmd = ["docker", "exec", HIVE, "beeline", "-u", f"jdbc:hive2://localhost:10000/{db}",
+    cmd = (["docker", "exec", HIVE] if HIVE else []) + ["beeline", "-u", f"jdbc:hive2://localhost:10000/{db}",
            "--outputformat=dsv", f"--delimiterForDSV={SEP}", "--showHeader=false", "-e", f"{SESSION} {sql}"]
     t0 = time.monotonic()
     try:
@@ -36,7 +36,7 @@ def beeline(sql, db="tpcds_smoke", timeout=1800):
     return p.returncode == 0 and "Error:" not in p.stderr, rows, p.stderr[-1500:], time.monotonic() - t0, p.stdout
 
 def restart_hive():
-    subprocess.run(["docker", "restart", HIVE], capture_output=True)
+    subprocess.run(["docker", "restart", HIVE] if HIVE else ["sudo", "systemctl", "restart", "hive-server2"], capture_output=True)
     for _ in range(90):
         if beeline("SELECT 1", "default", 60)[0]:
             return

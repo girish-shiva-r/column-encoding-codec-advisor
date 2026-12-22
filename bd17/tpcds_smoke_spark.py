@@ -16,8 +16,9 @@ D = os.environ.get("BD17_DIR", "/tmp/bd17exp")
 SRC, OUT = f"{D}/tpcds_sf{SF}", os.path.dirname(LAYOUT) if LAYOUT else f"{D}/tpcds_sf{SF}_hive"
 QDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tpcds_queries")
 
-spark = (SparkSession.builder.master("local[8]").config("spark.driver.memory", "6g")
-         .config("spark.sql.shuffle.partitions", "16").config("spark.ui.showConsoleProgress", "false")
+# BD17_CLUSTER=1 on Dataproc: spark-submit sets YARN and memory; the query settings stay the same as on the PC
+b = SparkSession.builder if os.environ.get("BD17_CLUSTER") == "1" else SparkSession.builder.master("local[8]").config("spark.driver.memory", "6g")
+spark = (b.config("spark.sql.shuffle.partitions", "16").config("spark.ui.showConsoleProgress", "false")
          .config("spark.sql.parquet.writeLegacyFormat", "true").getOrCreate())  # Hive-readable decimals
 spark.sparkContext.setLogLevel("ERROR")
 os.makedirs(OUT, exist_ok=True); os.chmod(OUT, 0o777)  # host-side Hive script writes results here
@@ -26,7 +27,7 @@ tables = {}
 if LAYOUT:
     m = json.load(open(LAYOUT)); tables = m["tables"]
     for t, d in tables.items():
-        spark.read.format(m["format"]).load(d["path"]).createOrReplaceTempView(t)
+        spark.read.format(m.get("format", "parquet")).load(d["path"]).createOrReplaceTempView(t)
 for p in [] if LAYOUT else sorted(glob.glob(f"{SRC}/*.parquet")):
     t = os.path.basename(p)[:-8]
     dst = f"{OUT}/{t}"
