@@ -18,7 +18,7 @@ SEP = "\x01"  # csv2 does not quote, so commas inside item descriptions would sp
 QDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tpcds_queries")
 HIVE = os.environ.get("HIVE_CONTAINER", "bd17-hive3")
 ROWS = re.compile(r"([\d,]+|No) rows? selected")  # beeline prints 1,031
-# supports.enabled=none: Hive 3.1 decimal64 bug, see archive/x1_hive.py
+# supports.enabled=none: Hive 3.1 decimal64 bug
 # per query, on every layout: q2's shared-work plan is invalid in Hive 3.1.3 on ORC (Tez 1-1 edge, 2026-12-20)
 QUERY_SETTINGS = {"q2": "SET hive.optimize.shared.work=false;"}
 SESSION = f"SET hive.vectorized.input.format.supports.enabled=none; SET hive.auto.convert.join={MAPJOIN};"
