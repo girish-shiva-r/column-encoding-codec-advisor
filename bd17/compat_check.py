@@ -1,15 +1,24 @@
 """Advisor step 3, part 1: which Parquet and ORC options do both Hive 3.1.3 and Spark 3.5.3 read correctly?
 
 Run on the WSL host (plain Python):  python3 compat_check.py ~/bd17-env/data
+On the Dataproc master:  BD17_CLUSTER=1 python3 compat_check.py ~/bd17   (Parquet from ~/pyarrow17, the PC's PyArrow;
+build_layouts.sh makes it; Hive reads the files from HDFS /bd17/compat)
 Writes one small table per option under <data>/advisor/compat/ (Parquet with PyArrow, as the advisor writes it;
 ORC with Spark, as make_layout.py writes it), reads each back in Spark and in Hive, and compares the results
 with the values written. Only options that both engines read correctly go into <data>/advisor/compat.json,
 which measure_costs.py and advise.py use as the option pool."""
-import json, os, subprocess, sys, time
+import glob, json, os, subprocess, sys, time
 from compare_results import cell, difference
 
 D = os.path.expanduser(sys.argv[1])
-OUT = "/data/advisor/compat"
+CLUSTER = os.environ.get("BD17_CLUSTER") == "1"
+OUT = os.path.expanduser("~/bd17/compat") if CLUSTER else "/data/advisor/compat"
+LOC = "/bd17/compat" if CLUSTER else OUT          # where Hive reads the tables
+FS = "file://" if CLUSTER else ""                 # Spark's default file system on Dataproc is HDFS
+HIVE = [] if CLUSTER else ["docker", "exec", "bd17-hive3"]
+SPARK_LIB = "/usr/lib/spark/python"
+SPARK = [os.path.expanduser("~/pyarrow17/bin/python"), "-"] if CLUSTER else ["docker", "exec", "-i", "bd17-spark35", "python3", "-"]
+SPARK_ENV = dict(os.environ, SPARK_HOME="/usr/lib/spark", PYTHONPATH=":".join([SPARK_LIB, *glob.glob(SPARK_LIB + "/lib/py4j-*.zip")])) if CLUSTER else None
 # the Hive session settings of every run (tpcds_smoke_hive.py)
 HIVE_SET = "SET hive.vectorized.input.format.supports.enabled=none; SET hive.auto.convert.join=false;"
 CHECK = "SELECT count(*), sum(i32), sum(i64), sum(length(s)), sum(d), count(DISTINCT dt) FROM {t}"
@@ -19,7 +28,7 @@ WRITE = r'''
 import json, os, shutil, sys, datetime, decimal
 import pyarrow as pa, pyarrow.parquet as pq
 from pyspark.sql import SparkSession
-OUT, CHECK = sys.argv[1], sys.argv[2]
+OUT, CHECK, FS = sys.argv[1], sys.argv[2], sys.argv[3]
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT); os.chmod(OUT, 0o777)
 n = 50000
 t = pa.table({"i32": pa.array(range(n), pa.int32()),
@@ -39,16 +48,16 @@ for name, kw in parquet.items():
     pq.write_table(t, "%s/parquet_%s/part-0.parquet" % (OUT, name), version="1.0", row_group_size=20000, **kw)
 spark = SparkSession.builder.master("local[2]").config("spark.ui.enabled", "false").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
-df = spark.read.parquet("%s/parquet_enc_plain" % OUT)
+df = spark.read.parquet("%s%s/parquet_enc_plain" % (FS, OUT))
 orc = {"codec_" + c: {"compression": c} for c in ("none", "zlib", "snappy", "lz4", "zstd")}
 orc["direct_s"] = {"compression": "zlib", "orc.column.encoding.direct": "s"}
 for name, opts in orc.items():
-    df.coalesce(1).write.options(**opts).orc("%s/orc_%s" % (OUT, name))
+    df.coalesce(1).write.options(**opts).orc("%s%s/orc_%s" % (FS, OUT, name))
 res = {}
 for name in sorted(os.listdir(OUT)):
     fmt = name.split("_")[0]
     try:
-        spark.read.format(fmt).load("%s/%s" % (OUT, name)).createOrReplaceTempView("t")
+        spark.read.format(fmt).load("%s%s/%s" % (FS, OUT, name)).createOrReplaceTempView("t")
         res[name] = [list(spark.sql(CHECK.format(t="t")).first())]
     except Exception as e:
         res[name] = "error: %s" % str(e).splitlines()[0][:300]
@@ -57,30 +66,33 @@ expected = [[n, sum(range(n)), sum(x for x in t["i64"].to_pylist() if x is not N
 print("JSON" + json.dumps({"expected": expected, "spark": res}, default=str))
 '''
 
-def sh(*cmd, inp=None):
-    p = subprocess.run(cmd, input=inp, capture_output=True, text=True)
+def sh(*cmd, inp=None, env=None):
+    p = subprocess.run(cmd, input=inp, capture_output=True, text=True, env=env)
     return p.returncode == 0 and "Error:" not in p.stderr, p.stdout, p.stderr
 
 def restart_hive():
     """After a query fails, this Hive process can return 0 rows for good files, so every failure needs a restart."""
-    subprocess.run(["docker", "restart", "bd17-hive3"], capture_output=True, check=True)
+    subprocess.run(["sudo", "systemctl", "restart", "hive-server2"] if CLUSTER else ["docker", "restart", "bd17-hive3"], capture_output=True, check=True)
     for _ in range(90):
-        if sh("docker", "exec", "bd17-hive3", "beeline", "-u", "jdbc:hive2://localhost:10000/default", "-e", "SELECT 1")[0]:
+        if sh(*HIVE, "beeline", "-u", "jdbc:hive2://localhost:10000/default", "-e", "SELECT 1")[0]:
             return
         time.sleep(1)
     sys.exit("Hive did not come back after a restart")
 
 restart_hive()  # an earlier failure may have left it returning 0 rows
-ok, out, err = sh("docker", "exec", "-i", "bd17-spark35", "python3", "-", OUT, CHECK, inp=WRITE)
+ok, out, err = sh(*SPARK, OUT, CHECK, FS, inp=WRITE, env=SPARK_ENV)
 assert ok and "JSON" in out, err[-3000:]
+if CLUSTER:  # Hive's tasks run on the workers, which cannot see the master's disk
+    for c in (["hdfs", "dfs", "-rm", "-r", "-f", "-skipTrash", LOC], ["hdfs", "dfs", "-mkdir", "-p", os.path.dirname(LOC)], ["hdfs", "dfs", "-put", OUT, LOC]):
+        subprocess.run(c, capture_output=True, check=c[2] != "-rm")
 r = json.loads(out.split("JSON", 1)[1])
 norm = lambda rows: [[cell(v) for v in row] for row in rows]
 expected, result = norm(r["expected"]), {}
 for name, spark_rows in sorted(r["spark"].items()):
     fmt = name.split("_")[0]
-    sql = f"{HIVE_SET} DROP TABLE IF EXISTS compat_t; CREATE EXTERNAL TABLE compat_t ({COLS}) STORED AS {fmt} LOCATION '{OUT}/{name}'; " \
+    sql = f"{HIVE_SET} DROP TABLE IF EXISTS compat_t; CREATE EXTERNAL TABLE compat_t ({COLS}) STORED AS {fmt} LOCATION '{LOC}/{name}'; " \
           f"{CHECK.format(t='compat_t')}; DROP TABLE compat_t;"
-    ok, out, err = sh("docker", "exec", "bd17-hive3", "beeline", "-u", "jdbc:hive2://localhost:10000/default",
+    ok, out, err = sh(*HIVE, "beeline", "-u", "jdbc:hive2://localhost:10000/default",
                       "--outputformat=csv2", "--showHeader=false", "--silent=true", "-e", sql)
     hive_rows = [l.split(",") for l in out.strip().splitlines()] if ok else None
     spark_diff = difference(norm(spark_rows), expected) if isinstance(spark_rows, list) else spark_rows
