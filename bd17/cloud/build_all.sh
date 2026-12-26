@@ -4,14 +4,15 @@
 # Starts after first_checks.sh and the codec check: the build measures disk speed and column costs with nothing else running.
 # Builds only if the cluster's codec check gives the same readable options as the PC's: advise.py plans from the PC's list.
 # Phone alerts at each step via the ntfy app, if NTFY_TOPIC is set (keep the topic out of the repo: anyone with it can read).
-# Before stopping, every log goes to <bucket>/logs/. Stopping needs roles/dataproc.editor on the VMs' service account.
+# At the end or on a failure, every log goes to <bucket>/logs/, then it waits GRACE minutes (10) before stopping. Stopping needs roles/dataproc.editor on the VMs' service account.
 set -uo pipefail
 B=${1:?gs:// bucket}; B=${B%/}; HERE=$(cd "$(dirname "$0")" && pwd); N=${NTFY_TOPIC:-}
 say() { echo "== $(date -u +%FT%TZ) $*"; [ -z "$N" ] || curl -s -m 20 -d "BD-17: $*" "https://ntfy.sh/$N" > /dev/null; true; }
-end() {
+end() {  # stop, never delete: HDFS, layouts and these logs stay; a person can keep it running with: touch ~/keep_running
   gcloud storage cp -q ~/first_checks.log ~/compat.log ~/build_all.log ~/build_sf*.log "$B/logs/" 2> /dev/null
-  say "$1. Stopping the cluster (HDFS kept). Logs: $B/logs/"
-  gcloud dataproc clusters stop "$(hostname -s | sed 's/-m$//')" --region="${REGION:-us-central1}" --async; exit
+  say "$1. Logs: $B/logs/. Stopping the cluster in ${GRACE:-10} min unless ~/keep_running exists (HDFS kept)"
+  for _ in $(seq "${GRACE:-10}"); do sleep 60; [ -f ~/keep_running ] && { say "kept running, not stopping"; exit; }; done
+  say "stopping the cluster now"; gcloud dataproc clusters stop "$(hostname -s | sed 's/-m$//')" --region="${REGION:-us-central1}" --async; exit
 }
 while pgrep -f '[f]irst_checks.sh|[c]ompat_check.py' > /dev/null; do sleep 60; done
 say "checks ended. $(grep -ho '^spark: .*' ~/first_checks.log | tail -1). $(grep -ho '^hive: .*' ~/first_checks.log | tail -1)"
