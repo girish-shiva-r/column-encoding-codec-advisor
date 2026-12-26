@@ -17,7 +17,8 @@ say "base copy"; [ -f "$W/base/manifest.json" ] || bash "$HERE/load_hdfs.sh" "$B
 for l in orc_default parquet_default orc_none parquet_none orc_snappy parquet_snappy; do layout $l; done
 
 PY=~/pyarrow17/bin/python  # the PC's PyArrow version
-[ -x "$PY" ] && "$PY" -c 'import pyarrow' || { python3 -m venv ~/pyarrow17; "$PY" -m pip -q install pyarrow==17.0.0 'numpy<2'; }
+# Dataproc's Debian Python needs python3-venv for a virtual environment (26 Dec 2026)
+[ -x "$PY" ] && "$PY" -c 'import pyarrow' || { sudo apt-get -qq update && sudo apt-get -qq install -y python3-venv >/dev/null; python3 -m venv --clear ~/pyarrow17; "$PY" -m pip -q install pyarrow==17.0.0 'numpy<2'; }
 if [ ! -f "$W/plan.json" ]; then
   say "disk speed"; spark-submit "$HERE/disk_speed.py" 2>/dev/null | tee "$W/disk.txt"; MBPS=$(awk '/^DISK_MBPS/ {print $2}' "$W/disk.txt"); : "${MBPS:?no disk speed}"
   say "column costs"; rm -rf "$L/base"; hdfs dfs -get "$H/base" "$L/base"; python3 "$HERE/repath.py" "$W/base/manifest.json" "$L/base" "$L/base.json"
