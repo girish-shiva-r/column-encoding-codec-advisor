@@ -53,20 +53,22 @@ A running cluster costs about ₹50 an hour: machines $0.39, Dataproc fee $0.08,
 
 **26 Dec: get ready**
 
-- [ ] Open the free trial in your own name and run `setup_gcp.sh`
-- [ ] Give Person 1's Google account permission to upload to your bucket
-- [ ] Get the latest scripts from GitHub (branch `main`)
-- [ ] Change `cluster.sh`: 2 HDFS copies, longer time limits so it cannot delete itself mid-test, and a stop and start option
-- [ ] Make the script that loads layouts from the bucket into HDFS
-- [ ] Start the cluster and run the TPC-DS check at scale factor 1 (`pilot.sh`)
-- [ ] Run the codec and encoding check on the cluster and send the result to Person 1
+- [x] Cloud: Dhanush's free-trial project `bd-17-518713` (credit ₹27,732, ends ~25 Mar), Owner access for deepakel176; bucket `gs://bd-17-518713-bd17`
+- [x] TPC-DS scale factor 1 and 10 base copies, advisor inputs and reference answers in the bucket
+- [x] Scripts: branch `deepak-tpcds-run` (from `tpcds-cloud`)
+- [x] `cluster.sh`: public addresses added (Dataproc 2.2 defaults to internal only: no GitHub or PyPI)
+- [x] Fixed: the PyArrow 17 environment needs `python3-venv` on the master (`build_layouts.sh`)
+- [x] TPC-DS check at scale factor 1 (26 Dec): Spark 103/103 ran; Hive 102/103 same as Spark with map joins on; q72 timed out (30 min), as on the PC, already skipped
+- [x] Codec check on the cluster (`compat_cluster.json`): every PC option works, plus zstd and LZ4 Parquet. The advisor keeps the PC's list
+
+**26 Dec night (unattended, `build_all.sh` then `after_build.sh`, phone alerts via ntfy): build, checks, timed sample; the cluster stops itself after, or 10 minutes after any failure**
 
 **27 Dec, morning: build and practise**
 
 - [ ] Measure disk speed and column costs on the cluster, then make the advisor's plan
 - [ ] Build all 8 layouts in HDFS and back them up to the bucket
 - [ ] Check row counts, codecs and storage sizes
-- [ ] Check answers on both engines
+- [ ] Check answers on both engines: the 2 advisor layouts only, at scale factor 10 (decided 26 Dec; the other 6 use the standard writers, and the timed run compares answers across layouts)
 - [ ] Time a sample of queries at scale factor 10, then decide 8 or 4 layouts at noon
 
 **27 Dec, noon, to 29 Dec: timed runs**
@@ -76,6 +78,8 @@ A running cluster costs about ₹50 an hour: machines $0.39, Dataproc fee $0.08,
 
 **30 to 31 Dec: finish**
 
+- [ ] Ablation (if time): build statistics-only advisor layouts (ORC, Parquet) with the others; at the end, time them together with the full advisor layouts again, mixed order, same session
+- [ ] Significance: paired Wilcoxon signed-rank test per query (advisor against each baseline), from round 1; analysis only
 - [ ] Rerun failures and report every attempt
 - [ ] Send results to Person 1, then delete the cluster
 - [ ] Write the TPC-DS, advisor method and limits sections
