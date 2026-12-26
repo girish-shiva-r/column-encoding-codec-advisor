@@ -5,15 +5,16 @@
 # TPC-DS only: BigBench data never leaves the licence holder's machines unless the licence allows it.
 set -euo pipefail
 MAN=${1:?manifest.json of a layout}; DST=${2:?gs:// prefix}; DST=${DST%/}
+TMP=$(mktemp); trap 'rm -f "$TMP"' EXIT  # own file, so two uploads can run at once
 # tables only: no results, manifests or Spark's hidden .crc files
 gcloud storage rsync -r "$(dirname "$MAN")" "$DST" --exclude='(^|.*/)\.|.*\.(jsonl|json|log)$'
-python3 - "$MAN" "$DST" > /tmp/bd17_manifest.json <<'EOF'
+python3 - "$MAN" "$DST" > "$TMP" <<'EOF'
 import json, sys
 m = json.load(open(sys.argv[1]))
 for t, d in m["tables"].items():
     d["path"] = f"{sys.argv[2]}/{t}"  # every layout keeps table t in <layout dir>/t
 print(json.dumps(m, indent=1))
 EOF
-gcloud storage cp /tmp/bd17_manifest.json "$DST/manifest.json"
+gcloud storage cp "$TMP" "$DST/manifest.json"
 echo "$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["tables"]))' "$MAN") tables -> $DST"
 gcloud storage du -s "$DST"
