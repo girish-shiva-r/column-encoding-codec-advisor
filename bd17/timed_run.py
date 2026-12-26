@@ -2,6 +2,10 @@
 
 Run on the WSL host with nothing else running (plain Python):
     python3 timed_run.py tpcds|bigbench hive|spark <sf> <rounds> <out dir> [--layouts a,b] [--queries q3,q7] [--timeout s]
+On the Dataproc master (TPC-DS only), after cloud/ssh_workers.sh, with nothing else running:
+    BD17_CLUSTER=1 python3 timed_run.py tpcds hive|spark <sf> <rounds> <out dir> ...
+  reads ~/bd17/tpcds_sf<sf>/<layout>/manifest.json (cloud/build_layouts.sh), empties the file cache on the master and
+  every worker (ssh), restarts hive-server2 with systemctl, and runs Spark on YARN with the cluster's metastore.
 Reads <data>/<benchmark>_sf<sf>_<layout>/manifest.json (make_layout.py, advise.py). Appends one line per attempt to
 <out dir>/<benchmark>_sf<sf>_<engine>.jsonl; run the same command again to continue after a stop.
   wall_s   seconds from starting the client to its exit (host clock), so it includes the client's start-up
@@ -17,7 +21,10 @@ Workloads derived from TPC-DS and TPCx-BB; not comparable to TPC Benchmark Resul
 import argparse, collections, glob, importlib, json, os, random, re, shutil, subprocess, sys, time
 from compare_results import cell, difference
 
-D = os.path.expanduser("~/bd17-env/data"); HERE = os.path.dirname(os.path.abspath(__file__))
+CLUSTER = os.environ.get("BD17_CLUSTER") == "1"
+D = os.path.expanduser("~/bd17" if CLUSTER else "~/bd17-env/data"); HERE = os.path.dirname(os.path.abspath(__file__))
+_C = os.uname().nodename.split(".")[0].removesuffix("-m")
+WORKERS = os.environ.get("BD17_WORKERS", " ".join(f"{_C}-w-{i}" for i in range(3))).split()  # cluster: their file cache too
 ALL = "orc_default parquet_default orc_none parquet_none orc_snappy parquet_snappy orc_advisor parquet_advisor".split()
 SKIP = {"tpcds": {"q72"}, "bigbench": set()}                    # did not finish on Hive at SF1
 HIVE_EXTRA = {"q2": "SET hive.optimize.shared.work=false;"}      # invalid Tez plan on ORC, tpcds_smoke_hive.py
@@ -30,23 +37,37 @@ def sh(*cmd, box, env=(), user="root", timeout=1800):
     """(ok, stdout, stderr)"""
     e = [x for kv in env for x in ("-e", kv)]
     try:
-        p = subprocess.run(["docker", "exec", "-u", user, *e, box, *cmd], capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run(list(cmd) if CLUSTER else ["docker", "exec", "-u", user, *e, box, *cmd], capture_output=True, text=True,
+                           timeout=timeout, env=dict(os.environ, **dict(kv.split("=", 1) for kv in env)) if CLUSTER else None)
     except subprocess.TimeoutExpired:
         if box == "bd17-spark35":  # the client is gone but its Spark job is not
-            subprocess.run(["docker", "exec", box, "pkill", "-f", "org.apache.spark.deploy.SparkSubmit"])
+            if CLUSTER:
+                subprocess.run("yarn application -list -appStates RUNNING 2>/dev/null | awk '/^application_/ && /SPARK/ {print $1}' "
+                               "| xargs -r -n1 yarn application -kill", shell=True, capture_output=True)
+            else:
+                subprocess.run(["docker", "exec", box, "pkill", "-f", "org.apache.spark.deploy.SparkSubmit"])
         return False, "", "timeout"
     return p.returncode == 0 and not re.search(r"^Error:", p.stderr, re.M), p.stdout, p.stderr
 
+DROP = "sync; echo 3 | sudo tee /proc/sys/vm/drop_caches > /dev/null"
+
 def drop_cache():
-    subprocess.run(["docker", "run", "--rm", "--privileged", "alpine", "sh", "-c", "sync; echo 3 > /proc/sys/vm/drop_caches"],
-                   check=True, capture_output=True)
+    if not CLUSTER:
+        subprocess.run(["docker", "run", "--rm", "--privileged", "alpine", "sh", "-c", "sync; echo 3 > /proc/sys/vm/drop_caches"],
+                       check=True, capture_output=True)
+        return
+    # the workers hold the HDFS blocks, so their cache matters most; all at once, every one must succeed
+    ps = [subprocess.Popen(["sh", "-c", DROP])] + [subprocess.Popen(["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=accept-new",
+          "-o", "ConnectTimeout=20", w, DROP], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) for w in WORKERS]
+    bad = [w for w, p in zip(["master"] + WORKERS, ps) if p.wait(120) != 0]
+    assert not bad, f"could not empty the file cache on {bad}: run cloud/ssh_workers.sh once for this cluster"
 
 def beeline(sql, db="default", timeout=1800):
     return sh("beeline", "-u", f"jdbc:hive2://localhost:10000/{db}", *HIVE_CONF, "--outputformat=dsv", f"--delimiterForDSV={SEP}",
               "--showHeader=false", "-e", f"{HIVE_SET} {sql}", box="bd17-hive3", user="hive", timeout=timeout)
 
 def restart_hive():
-    subprocess.run(["docker", "restart", "bd17-hive3"], capture_output=True, check=True)
+    subprocess.run(["sudo", "systemctl", "restart", "hive-server2"] if CLUSTER else ["docker", "restart", "bd17-hive3"], capture_output=True, check=True)
     for _ in range(90):
         if beeline("SELECT 1", timeout=60)[0]:  # also loads Hive's classes, so the next query does not pay for it
             return
@@ -79,16 +100,20 @@ def spark_metrics(folder):
 
 class Tpcds:
     def __init__(s, a, out):
-        s.a, s.res = a, f"{out}/spark_{a.bench}_{a.engine}"; s.box = s.res.replace(D, "/data")
+        s.a, s.res = a, f"{out}/spark_{a.bench}_{a.engine}"; s.box = s.res if CLUSTER else s.res.replace(D, "/data")
         s.queries = sorted((os.path.basename(p)[:-4] for p in glob.glob(f"{HERE}/tpcds_queries/*.sql")),
                            key=lambda q: (int(re.sub(r"\D", "", q)), q))
-        s.spark = ["--master", "local[8]", "--driver-memory", "6g", "--conf", "spark.sql.shuffle.partitions=16", "--conf", "spark.ui.enabled=false",
-                   "--conf", "spark.eventLog.enabled=true", "--conf", f"spark.eventLog.dir={s.box}/events", "--conf", f"spark.sql.warehouse.dir={s.box}/warehouse",
-                   "--conf", f"spark.hadoop.javax.jdo.option.ConnectionURL=jdbc:derby:;databaseName={s.box}/metastore;create=true"]
+        s.spark = ([] if CLUSTER else ["--master", "local[8]", "--driver-memory", "6g"]) + [
+            "--conf", "spark.sql.shuffle.partitions=16", "--conf", "spark.ui.enabled=false", "--conf", "spark.eventLog.enabled=true",
+            "--conf", f"spark.eventLog.dir={'file://' if CLUSTER else ''}{s.box}/events", "--conf", "spark.eventLog.compress=false"]
+        if not CLUSTER:  # own metastore in the container; on Dataproc (YARN) the cluster's, with own database names
+            s.spark += ["--conf", f"spark.sql.warehouse.dir={s.box}/warehouse",
+                        "--conf", f"spark.hadoop.javax.jdo.option.ConnectionURL=jdbc:derby:;databaseName={s.box}/metastore;create=true"]
     def call(s, sql, db="default", timeout=1800):
         return beeline(sql, db, timeout) if s.a.engine == "hive" else sh("spark-sql", *s.spark, "-e", sql, box="bd17-spark35", timeout=timeout)
     def setup(s, layout):
-        m = json.load(open(f"{D}/tpcds_sf{s.a.sf}_{layout}/manifest.json")); s.db = f"timed_tpcds_sf{s.a.sf}_{layout}".replace(".", "_")
+        m = json.load(open(f"{D}/tpcds_sf{s.a.sf}/{layout}/manifest.json" if CLUSTER else f"{D}/tpcds_sf{s.a.sf}_{layout}/manifest.json"))
+        s.db = f"timed_tpcds_sf{s.a.sf}_{layout}".replace(".", "_") + ("_spark" if CLUSTER and s.a.engine == "spark" else "")
         q = f"DROP DATABASE IF EXISTS {s.db} CASCADE; CREATE DATABASE {s.db}; USE {s.db}; "  # external tables: the files stay
         for t, d in m["tables"].items():
             cols = ", ".join(f"`{n}` {ty}" for n, ty in d["schema"])
@@ -142,7 +167,9 @@ def main():
     p = argparse.ArgumentParser(); p.add_argument("bench", choices=["tpcds", "bigbench"]); p.add_argument("engine", choices=["hive", "spark"])
     p.add_argument("sf"); p.add_argument("rounds", type=int); p.add_argument("out"); p.add_argument("--layouts", default=",".join(ALL))
     p.add_argument("--queries"); p.add_argument("--timeout", type=int, default=1800); a = p.parse_args()
-    out = os.path.abspath(os.path.expanduser(a.out)); assert out.startswith(D + "/"), f"the output must be under {D}, which the containers see"
+    out = os.path.abspath(os.path.expanduser(a.out))
+    assert CLUSTER or out.startswith(D + "/"), f"the output must be under {D}, which the containers see"
+    assert not (CLUSTER and a.bench == "bigbench"), "the cluster version is for TPC-DS only"
     b = (Tpcds if a.bench == "tpcds" else BigBench)(a, out)
     layouts = a.layouts.split(","); assert set(layouts) <= set(ALL), layouts
     queries = [q for q in (a.queries.split(",") if a.queries else b.queries) if q not in SKIP[a.bench]]; assert set(queries) <= set(b.queries), queries
@@ -153,6 +180,8 @@ def main():
     path = f"{out}/{a.bench}_sf{a.sf}_{a.engine}.jsonl"
     done = {(r["round"], r["layout"], r["query"]) for r in map(json.loads, open(path)) if r["ok"] and r["same"]} if os.path.exists(path) else set()
     def clear_events():  # Spark in the container writes them as root
+        if CLUSTER:
+            shutil.rmtree(events); os.makedirs(events); return
         assert sh("sh", "-c", f"rm -rf {b.box}/events/*", box="bd17-spark35")[0]
     bad = 0
     for rnd in range(1, a.rounds + 1):
@@ -174,7 +203,7 @@ def main():
                         restart_hive()
                     clear_events(); drop_cache()
                     ok, wall, rows, log = b.run(q)
-                    assert sh("chmod", "-R", "a+rX", f"{b.box}/events", box="bd17-spark35")[0]  # Spark writes them for root only
+                    assert CLUSTER or sh("chmod", "-R", "a+rX", f"{b.box}/events", box="bd17-spark35")[0]  # Spark writes them for root only
                     s_cpu, joins = spark_metrics(events) if ok else (None, {})
                     first, diff = f"{answers}/{a.bench}_sf{a.sf}_{a.engine}_{q}.json", None
                     if ok and not os.path.exists(first):
