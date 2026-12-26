@@ -1,6 +1,11 @@
 # BD-17 implementation plan
 
-Updated 22 December 2026. Submission: 31 December 2026. This replaces every earlier plan.
+Updated 26 December 2026. Submission: 31 December 2026. This replaces every earlier plan.
+
+The work is split between two people, each with their own Google Cloud account. Daily tasks, hours and credit are in the two personal plans:
+
+- [Person 1: BigBench](<Plan - Person 1 BigBench.md>)
+- [Person 2: TPC-DS](<Plan - Person 2 TPC-DS.md>)
 
 ## What we are asked to deliver
 
@@ -21,9 +26,9 @@ Metrics from the brief: storage size, query time, CPU decode cost.
 | --- | --- | --- |
 | Why | The base paper's only benchmark | Named in our brief |
 | Queries | All 30 | 102 of 103 files (q72 left out: it did not finish on Hive) |
-| Data size in the cloud | Scale factor chosen after the practice run, 30 as the starting choice | Scale factor 10 |
-| Rounds | 3, as in the paper; every round is reported | 1, more if time allows |
-| Layouts | All 8 (replication and advisor) | Our 2 and either all 6 or the 2 best of the paper's, decided after the practice run (advisor only) |
+| Data size in the cloud | Scale factor 30; drops to 10 if the practice run is too slow | Scale factor 10 |
+| Rounds | 3, as in the paper; every round is reported | 1, up to 3 if time allows |
+| Layouts | All 8 (replication and advisor) | All 8, the paper's 6 as the comparison; 4 if the practice run is too slow (advisor only) |
 
 The paper used scale factor 1000 on 4 larger machines. Ours is smaller, and the report says so. The file cache is cleared before every timed query, so data left in memory does not help a layout.
 
@@ -50,9 +55,9 @@ On BigBench, the same 6 replication layouts are the baselines for our 2, so noth
 | Correctness checks at scale factor 1 | All timed runs, both benchmarks, both engines |
 | Results tables and report | |
 
-Cloud: Dataproc 2.2.90 with Spark 3.5.3 and Hive 3.1.3, the PC's versions; 1 master and 3 workers, `n2-standard-2`. Scripts are in `bd17/cloud/`. Python and Hive's Java and Tez versions differ from the PC, so correctness is checked again there first.
+Cloud: Dataproc 2.2.90 with Spark 3.5.3 and Hive 3.1.3, the PC's versions; 1 master and 3 workers, `n2-standard-2`, one such cluster per account. The layouts are kept in HDFS with 2 copies, and backed up in each person's own bucket. Scripts are in `bd17/cloud/`. Python and Hive's Java and Tez versions differ from the PC, so correctness is checked again there first.
 
-## Status (22 December, evening)
+## Status (26 December)
 
 | Work | State |
 | --- | --- |
@@ -63,21 +68,19 @@ Cloud: Dataproc 2.2.90 with Spark 3.5.3 and Hive 3.1.3, the PC's versions; 1 mas
 | Data for the cloud: BigBench 30 (763 million rows), TPC-DS 10 (191.5 million rows) | Made, loaded and profiled |
 | Timed run script `timed_run.py`: time, CPU time, cache cleared before each query | Works on the PC on a few queries; needs its cloud version |
 | Column costs on large tables, from a sample | Works; checked against the full measurement |
-| Cloud account, practice run, timed runs, report | Not started |
+| Cloud version of the scripts, practice run, timed runs, report | Not started |
 
 ## Schedule
 
-| Date | Work |
-| --- | --- |
-| 23 Dec | Open the Google Cloud trial, cloud version of the timed run script |
-| 24 Dec | Practice run in the cloud: correctness, then real time and cost per run |
-| 25 Dec | Upload data, build the 8 layouts |
-| 26-28 Dec | BigBench timed runs |
-| 29 Dec | TPC-DS timed run, spare time for reruns |
-| 30 Dec | Results tables, charts, report |
-| 31 Dec | Final read and submission |
+| Date | Person 1: BigBench | Person 2: TPC-DS |
+| --- | --- | --- |
+| 26 Dec | Account, cloud timed run script, upload, small test | Account, cluster and HDFS scripts, small test |
+| 27 Dec, until noon | Build 8 layouts, practice run, decide the size | Build 8 layouts, practice run, decide 8 or 4 layouts |
+| 27 Dec, noon, to 29 Dec | 3 timed rounds | 1 timed round, more if time allows |
+| 30 Dec | Reruns, delete cluster, report | Reruns, delete cluster, report |
+| 31 Dec | Final read and submission | Final read and submission |
 
-If the practice run is too slow for these dates, the BigBench scale factor drops to 10 and the 3 rounds stay. One person carries the work for now; it will be split again when the second member joins.
+No timed run is done twice: each person runs only their own benchmark.
 
 ## Rules
 
@@ -87,7 +90,7 @@ If the practice run is too slow for these dates, the BigBench scale factor drops
 - Both engines read the same advisor files, so only options both can read are used. Hive 3.1.3 cannot read zstd, or the LZ4 Parquet files PyArrow writes.
 - Every script is tried on small data before a long or paid run. Only measured results are reported.
 - BigBench is licensed: the kit, its queries, and anything made from them (profiles, costs, results) stay out of this repository.
-- The cluster is deleted after every session. The trial account is never upgraded.
+- The cluster stays on during the tests, is stopped for long breaks, and is deleted only at the end, after the results are saved. Its auto-delete must be turned off first. The trial accounts are never upgraded.
 
 Our workloads are derived from TPC-DS and TPCx-BB. The results are not comparable to published TPC Benchmark Results, as they do not follow the full TPC specifications.
 
