@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Overnight, after build_all.sh: keeps the cluster on, times a sample of SF10 queries on all 8 layouts (1 round, Spark
 # then Hive), sends the hours a full round would take for 8 and for 4 layouts, builds the 2 ablation layouts
-# (build_stats.sh), times round 1 of the 4 layouts every plan keeps (Spark, then Hive), then stops the cluster. On the master:
+# (build_stats.sh), picks 8 or 4 layouts from the sample (sample_hours.py --pick), times round 1 (Spark, then Hive), then stops the cluster. On the master:
 #   (NTFY_TOPIC=<topic> nohup setsid bash bd17/cloud/after_build.sh gs://<project-id>-bd17 > ~/after_build.log 2>&1 < /dev/null &)
 # Needs cloud/ssh_workers.sh done for this cluster. If build_all.sh ended with a failure, does nothing (it stops the cluster).
 set -uo pipefail
@@ -23,10 +23,13 @@ if python3 -c 'import json, sys; r = [json.loads(l) for f in sys.argv[1:] for l 
 sys.exit(not (any(x["ok"] for x in r) and all(x["same"] for x in r if x["ok"])))' "$O"/*.jsonl; then
   say "building the ablation layouts orc_stats, parquet_stats"
   bash "$HERE/build_stats.sh" "$B" 10 > ~/build_stats.log 2>&1; say "ablation build: $(tail -2 ~/build_stats.log | tr '\n' ' ' | cut -c1-200)"
-  R=~/bd17/timed_runs; CORE=orc_default,parquet_default,orc_advisor,parquet_advisor
+  R=~/bd17/timed_runs; LAY=orc_default,parquet_default,orc_advisor,parquet_advisor
+  # 8 layouts if round 1 of all 8 on both engines ends before noon IST on 29 Dec (ablation and report after that)
+  [ "$(python3 "$HERE/sample_hours.py" --pick "${DEADLINE:-2026-12-29T12:00+05:30}" "$O"/*.jsonl)" = 8 ] && LAY=$LAY,orc_none,parquet_none,orc_snappy,parquet_snappy
+  say "decided: round 1 with $(echo "$LAY" | tr ',' '\n' | wc -l) layouts"
   for e in spark hive; do
-    say "timed round 1 on $e: $CORE, all queries"
-    (cd "$HERE/.." && BD17_CLUSTER=1 python3 timed_run.py tpcds "$e" 10 1 "$R" --layouts "$CORE") > ~/round1_$e.log 2>&1
+    say "timed round 1 on $e: $LAY, all queries"
+    (cd "$HERE/.." && BD17_CLUSTER=1 python3 timed_run.py tpcds "$e" 10 1 "$R" --layouts "$LAY") > ~/round1_$e.log 2>&1
     gcloud storage cp -q "$R"/*.jsonl ~/round1_*.log "$B/tpcds_sf10/timed_runs/" 2> /dev/null
     say "round 1 $e ended: $(tail -1 ~/round1_$e.log | cut -c1-150)"
   done
