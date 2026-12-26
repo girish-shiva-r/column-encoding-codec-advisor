@@ -25,11 +25,10 @@ for sf in 1 10; do
   else end "SF$sf build FAILED: $(grep -v '^\s*$' ~/build_sf$sf.log | tail -1 | cut -c1-200)"; fi
 done
 # answers on both engines for the 2 new layouts only: the other 6 come from the standard writers the PC checked
+bad=
 for l in orc_advisor parquet_advisor; do
-  M=~/bd17/tpcds_sf10/$l/manifest.json; say "SF10 $l: checking answers on Spark, then Hive"
-  (cd "$HERE/.." && BD17_CLUSTER=1 spark-submit tpcds_smoke_spark.py 10 "$M" > ~/check_$l.log 2>&1 \
-     && HIVE_CONTAINER= MAPJOIN=true python3 tpcds_smoke_hive.py "$M" >> ~/check_$l.log 2>&1)
-  gcloud storage cp -q "$(dirname "$M")"/smoke_*.jsonl "$B/tpcds_sf10/$l/results/" 2> /dev/null
-  say "SF10 $l answers. $(grep -ho '^spark: .*' ~/check_$l.log | tail -1). $(grep -ho '^hive: .*' ~/check_$l.log | tail -1)"
+  say "SF10 $l: checking answers on Spark, then Hive"
+  r=$(bash "$HERE/check_answers.sh" "$B" $l) || bad="$bad $l"; say "SF10 $l answers. $r"
 done
+[ -z "$bad" ] || end "Answer check did not finish for:$bad"
 end "All builds and checks done"

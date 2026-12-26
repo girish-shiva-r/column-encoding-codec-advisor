@@ -8,9 +8,18 @@ set -uo pipefail
 B=${1:?gs:// bucket}; B=${B%/}; HERE=$(cd "$(dirname "$0")" && pwd); N=${NTFY_TOPIC:-}; Q=${QUERIES:-q3,q7,q19,q42,q64,q93}
 O=~/bd17/timed_sample
 say() { echo "== $(date -u +%FT%TZ) $*"; [ -z "$N" ] || curl -s -m 20 -d "BD-17: $*" "https://ntfy.sh/$N" > /dev/null; true; }
-until grep -q 'Stopping the cluster in' ~/build_all.log 2> /dev/null; do sleep 60; done
-grep -q 'All builds and checks done' ~/build_all.log || exit 0
-touch ~/keep_running  # build_all.sh looks for it during its 10 minutes before stopping
+stop() { say "$1. Stopping the cluster in ${GRACE:-10} min unless ~/keep_running exists (HDFS kept)"; rm -f ~/keep_running
+  for _ in $(seq "${GRACE:-10}"); do sleep 60; [ -f ~/keep_running ] && { say "kept running, not stopping"; exit; }; done
+  say "stopping the cluster now"; gcloud dataproc clusters stop "$(hostname -s | sed 's/-m$//')" --region="${REGION:-us-central1}" --async; exit; }
+if [ -n "${RECHECK:-}" ]; then  # start again after a failed answer check: RECHECK=<layout> redoes that check first
+  touch ~/keep_running; say "SF10 $RECHECK: checking answers again"
+  r=$(bash "$HERE/check_answers.sh" "$B" "$RECHECK") || stop "SF10 $RECHECK answer check failed again: $r"
+  say "SF10 $RECHECK answers. $r"
+else
+  until grep -q 'Stopping the cluster in' ~/build_all.log 2> /dev/null; do sleep 60; done
+  grep -q 'All builds and checks done' ~/build_all.log || exit 0
+  touch ~/keep_running  # build_all.sh looks for it during its 10 minutes before stopping
+fi
 for e in spark hive; do
   say "timed sample on $e: queries $Q, 8 layouts"
   (cd "$HERE/.." && BD17_CLUSTER=1 python3 timed_run.py tpcds "$e" 10 1 "$O" --queries "$Q") > ~/sample_$e.log 2>&1
@@ -20,7 +29,8 @@ gcloud storage cp -q "$O"/*.jsonl ~/sample_*.log "$B/tpcds_sf10/timed_sample/" 2
 say "estimate: $(python3 "$HERE/sample_hours.py" "$O"/*.jsonl)"
 # go on only if the sample ran and every answer matched; otherwise stop and look in the morning
 if python3 -c 'import json, sys; r = [json.loads(l) for f in sys.argv[1:] for l in open(f)]
-sys.exit(not (any(x["ok"] for x in r) and all(x["same"] for x in r if x["ok"])))' "$O"/*.jsonl; then
+sys.exit(not (len(sys.argv) == 3 and all(any(json.loads(l)["ok"] for l in open(f)) for f in sys.argv[1:])
+             and all(x["same"] for x in r if x["ok"])))' "$O"/*.jsonl; then  # both engines, each with a successful run
   say "building the ablation layouts orc_stats, parquet_stats"
   bash "$HERE/build_stats.sh" "$B" 10 > ~/build_stats.log 2>&1; say "ablation build: $(tail -2 ~/build_stats.log | tr '\n' ' ' | cut -c1-200)"
   R=~/bd17/timed_runs; LAY=orc_default,parquet_default,orc_advisor,parquet_advisor
@@ -33,8 +43,6 @@ sys.exit(not (any(x["ok"] for x in r) and all(x["same"] for x in r if x["ok"])))
     gcloud storage cp -q "$R"/*.jsonl ~/round1_*.log "$B/tpcds_sf10/timed_runs/" 2> /dev/null
     say "round 1 $e ended: $(tail -1 ~/round1_$e.log | cut -c1-150)"
   done
-else say "the sample had no runs or a wrong answer: not going on"; fi
-rm -f ~/keep_running
-say "overnight work done. Stopping the cluster in ${GRACE:-10} min unless ~/keep_running exists (HDFS kept)"
-for _ in $(seq "${GRACE:-10}"); do sleep 60; [ -f ~/keep_running ] && { say "kept running, not stopping"; exit; }; done
-say "stopping the cluster now"; gcloud dataproc clusters stop "$(hostname -s | sed 's/-m$//')" --region="${REGION:-us-central1}" --async
+else say "the sample is missing an engine, or has a wrong answer: not going on"; fi
+gcloud storage cp -q ~/after_build.log ~/check_*.log ~/build_stats.log "$B/logs/" 2> /dev/null
+stop "overnight work done"
