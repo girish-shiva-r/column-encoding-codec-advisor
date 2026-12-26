@@ -76,7 +76,7 @@ No timed run is done twice: Person 1 runs only BigBench and Person 2 runs only T
 
 | Work | Who does it |
 | --- | --- |
-| Cloud version of `timed_run.py` | Person 1, once, for both |
+| Cloud version of `timed_run.py` | Done for TPC-DS by Person 2 (`BD17_CLUSTER=1`, branch `deepak-tpcds-run`); Person 1 adds the BigBench part |
 | `cluster.sh` changes and the script that loads HDFS | Person 2, once, for both |
 | Codec and encoding check on the cluster (`compat_check.py`) | Person 2, once; both clusters run the same software |
 | Cluster setup, disk speed, column costs | Each person, because each needs their own; a few hours at most (estimate) |
@@ -106,6 +106,37 @@ The buckets stay separate. Storage costs only a few rupees a day, and BigBench f
 - Keep the BigBench kit, queries, profiles, costs and result files out of GitHub and Person 2's bucket. The generator stays on the PC.
 
 The report must say: "Our workloads are derived from TPC-DS and TPCx-BB. The results are not comparable to published TPC Benchmark Results, as they do not follow the full TPC specifications."
+
+## Learned on the TPC-DS cluster (26 Dec), for BigBench too
+
+Scripts are on branch `deepak-tpcds-run`. Each line is something we hit or decided; adapt the TPC-DS names to BigBench.
+
+**Cluster**
+- Dataproc 2.2 gives internal addresses only, so no GitHub or PyPI: `cluster.sh` now adds `--public-ip-address`.
+- Trial quotas: SSD 250 GB (pd-balanced counts as SSD, so 40 + 3 × 70 GB), 4 public addresses, 12 CPUs in all regions.
+- The master's Python lacks `python3-venv`; `build_layouts.sh` now installs it before the PyArrow 17 environment.
+- **Stop, never delete, between sessions**: HDFS and layouts stay, start takes about 3 minutes. A stopped cluster costs only its disks, about ₹3 an hour (₹70–80 a day). Delete only after results are saved; rebuilding from the bucket takes 30–45 minutes once layouts exist, or hours if they are not backed up.
+- Use Cloud Shell (browser terminal, free) when the laptop's WSL is not at hand. Its login drops after a while: reload it and click Authorize.
+
+**Running unattended**
+- Long jobs run on the master detached (`nohup setsid … &`), so closing the laptop does not stop them.
+- `build_all.sh` chains the build, the answer checks and a stop. `after_build.sh` adds a timed sample. Both copy logs to `<bucket>/logs/` first, then wait 10 minutes before stopping, so a person can keep it running with `touch ~/keep_running`.
+- Phone alerts through the free ntfy app: set `NTFY_TOPIC` to a private topic; each step sends one line, and a failure sends its reason.
+- The cluster stops itself only after giving its service account `roles/dataproc.editor`.
+
+**Checks**
+- Correctness is checked again on the cluster (`first_checks.sh`): Tez on YARN, map joins and builds differ from the PC. TPC-DS at scale factor 1: 102/103 same with map joins on; q72 timed out, as on the PC.
+- Codec check on the cluster (`compat_check.py`, cluster mode): it reads more than the PC (zstd and LZ4 Parquet). The gate (`same_compat.py`) builds when every option the PC allows works on the cluster.
+- Answer check on both engines for the 2 advisor layouts only, at the timed scale factor: the other 6 come from the standard writers, and the timed run compares answers across layouts.
+- Hive takes 50–80 s per query even at scale factor 1, mostly starting a Tez session per query on YARN. Budget for it when deciding the size.
+
+**Timed runs**
+- `ssh_workers.sh`, once per cluster: lets the master empty the workers' file cache, which holds the HDFS blocks.
+- A timed sample (6 queries, all layouts, 1 round) gives the hours a full round takes (`sample_hours.py`), for the noon decision.
+
+**Brief items not in this plan before** (the brief asks for an ablation study and significance tests)
+- [ ] Ablation: statistics-only advisor layouts (ORC, Parquet), built with the others; timed at the end together with the full advisor layouts again, mixed order, same session. If time is short: Spark only
+- [ ] Significance: paired Wilcoxon signed-rank test per query, advisor against each baseline. With 30 queries it has less power than TPC-DS's 101, so report the effect sizes too
 
 ## Price sources
 
