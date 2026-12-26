@@ -2,6 +2,18 @@
 
 Updated 26 December 2026.
 
+## Progress (26 December)
+
+| Work | State |
+| --- | --- |
+| Google Cloud project, services and private bucket | Ready; who pays for it, and whether it is the free trial, is still to be confirmed |
+| TPC-DS 10 and TPC-DS 1 base copies in the bucket | Done: 91 and 56 files, counts and bytes match the PC |
+| Reference answers, column profiles and advisor inputs in the bucket | Done |
+| `cluster.sh`: 2 HDFS copies, no idle auto-delete, stop and start | Written, not yet run on a real cluster |
+| `load_hdfs.sh`: bucket to HDFS | Written, not yet run on a real cluster |
+| Cloud versions of the layout and timed run scripts | Not started |
+| Practice run and timed runs | Not started |
+
 ## The job
 
 Person 2 tests whether our advisor also works on a second benchmark, TPC-DS, on their own Google Cloud account.
@@ -14,7 +26,7 @@ Person 2 tests whether our advisor also works on a second benchmark, TPC-DS, on 
 | Rounds | 1 full round first, then up to 3 if time allows |
 | Timed runs | 102 × 2 × 8 = 1,632 per round |
 | Measured | Storage size, query time, CPU time |
-| Cluster | Dataproc 2.2.90, 1 master and 3 workers, `n2-standard-2`, 100 GB disk each |
+| Cluster | Dataproc 2.2.90, 1 master and 3 workers, `n2-standard-2`; disks 40 GB + 3 × 70 GB, the account's 250 GB limit |
 | Tables stored in | HDFS, 2 copies: about 57 GB for all 8 layouts (estimate) |
 | Brief objectives covered | Profiling, advisor, evaluation; the replication is on BigBench |
 
