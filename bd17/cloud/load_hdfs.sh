@@ -6,14 +6,8 @@ set -euo pipefail
 SRC=${1:?gs:// prefix of an uploaded layout}; SRC=${SRC%/}; REL=${SRC#gs://*/}; DST=/bd17/$REL; OUT=~/bd17/$REL
 mkdir -p "$OUT"; hdfs dfs -mkdir -p "$DST"
 hadoop distcp -update "$SRC" "hdfs://$DST"
-gcloud storage cp "$SRC/manifest.json" "$OUT/manifest.json"
-python3 - "$OUT/manifest.json" "$SRC" "hdfs://$DST" <<'EOF'
-import json, sys
-f, src, dst = sys.argv[1:]; m = json.load(open(f))
-for t, d in m["tables"].items():
-    assert d["path"] == f"{src}/{t}", d["path"]
-    d["path"] = f"{dst}/{t}"
-json.dump(m, open(f, "w"), indent=1)
-EOF
 A=$(hadoop fs -count "$SRC" | awk '{print $2, $3}'); B=$(hadoop fs -count "$DST" | awk '{print $2, $3}')
-[ "$A" = "$B" ] && echo "ok: $B (files, bytes) in $DST" || { echo "DIFFERS: bucket $A, HDFS $B"; exit 1; }
+[ "$A" = "$B" ] || { echo "DIFFERS: bucket $A, HDFS $B"; exit 1; }
+# last, so a manifest means the layout is complete
+gcloud storage cp "$SRC/manifest.json" "$OUT/manifest.tmp"; python3 "$(dirname "$0")/repath.py" "$OUT/manifest.tmp" "hdfs://$DST" "$OUT/manifest.json"; rm "$OUT/manifest.tmp"
+echo "ok: $B (files, bytes) in $DST"

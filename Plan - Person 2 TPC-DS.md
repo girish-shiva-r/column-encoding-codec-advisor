@@ -6,12 +6,13 @@ Updated 26 December 2026.
 
 | Work | State |
 | --- | --- |
-| Google Cloud project, services and private bucket | Ready; who pays for it, and whether it is the free trial, is still to be confirmed |
+| Google Cloud project, services and private bucket | Ready, on the free trial |
 | TPC-DS 10 and TPC-DS 1 base copies in the bucket | Done: 91 and 56 files, counts and bytes match the PC |
 | Reference answers, column profiles and advisor inputs in the bucket | Done |
 | `cluster.sh`: 2 HDFS copies, no idle auto-delete, stop and start | Written, not yet run on a real cluster |
 | `load_hdfs.sh`: bucket to HDFS | Written, not yet run on a real cluster |
-| Cloud versions of the layout and timed run scripts | Not started |
+| `build_layouts.sh`: all 8 layouts, column costs, plan, backup | Written; its changed `make_layout.py` gives the same bytes as before on the PC; not yet run on a cluster |
+| Cloud version of the timed run script | Person 1's job, not on this branch yet |
 | Practice run and timed runs | Not started |
 
 ## The job

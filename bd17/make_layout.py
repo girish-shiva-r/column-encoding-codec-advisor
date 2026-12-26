@@ -3,6 +3,8 @@
 Run inside bd17-spark35 after the Parquet base copy exists:
     python3 make_layout.py <base manifest.json> <output dir> <layout name>
     python3 make_layout.py <base manifest.json> <output dir> orc_advisor <plan.json>   # codec per table from advise.py
+On Dataproc: BD17_CLUSTER=1 BD17_MANIFEST_DIR=<local dir> spark-submit make_layout.py <manifest> hdfs:///... <layout>
+(cloud/build_layouts.sh does this): the tables go to HDFS, manifest.json to the local dir.
 Copies every table of the manifest, checks row counts and column types, and writes manifest.json in the output dir
 with the layout's name, format, codec and size settings; the smoke tests accept it.
 "default" means Hive's defaults, as in the paper: ORC zlib, Parquet uncompressed (Spark's own are Snappy for both).
@@ -21,15 +23,19 @@ LAYOUTS = {"orc_default": orc("zlib", 64 * MB, 256 * KB), "parquet_default": par
 
 BASE, OUT, NAME = sys.argv[1:4]
 assert NAME in LAYOUTS, f"unknown layout {NAME}, choose from {', '.join(LAYOUTS)}"
-assert os.path.abspath(OUT) != os.path.dirname(os.path.abspath(BASE)), "the output would overwrite the base copy"
+M = json.load(open(BASE)); MAN = os.environ.get("BD17_MANIFEST_DIR", OUT)
+assert "://" not in MAN, "an output outside the local disk needs BD17_MANIFEST_DIR"
+assert OUT.rstrip("/") not in {os.path.dirname(d["path"]) for d in M["tables"].values()} \
+    and os.path.abspath(MAN) != os.path.dirname(os.path.abspath(BASE)), "the output would overwrite the base copy"
 FMT, CODEC, SIZES = LAYOUTS[NAME]
 PLAN = json.load(open(sys.argv[4]))["orc"] if NAME == "orc_advisor" else None
-spark = (SparkSession.builder.master("local[8]").config("spark.driver.memory", "6g")
+b = SparkSession.builder if os.environ.get("BD17_CLUSTER") == "1" else SparkSession.builder.master("local[8]").config("spark.driver.memory", "6g")
+spark = (b.config("spark.sql.leafNodeDefaultParallelism", "8")  # fixed, so every layout is split into the same files
          .config("spark.ui.showConsoleProgress", "false")
          .config("spark.sql.parquet.writeLegacyFormat", "true").getOrCreate())  # Hive-readable decimals
 spark.sparkContext.setLogLevel("ERROR")
-os.makedirs(OUT, exist_ok=True); os.chmod(OUT, 0o777)  # host-side scripts write results here
-M = json.load(open(BASE)); size = 0
+os.makedirs(MAN, exist_ok=True); os.chmod(MAN, 0o777)  # host-side scripts write results here
+size = files = 0; Path = spark._jvm.org.apache.hadoop.fs.Path
 for t, d in M["tables"].items():
     src, dst = spark.read.parquet(d["path"]), f"{OUT}/{t}"
     # the advisor measured "dictionary" as always-dictionary (threshold 1.0) and lists the columns it wants direct
@@ -39,9 +45,10 @@ for t, d in M["tables"].items():
     new = spark.read.format(FMT).load(dst)
     assert new.count() == src.count(), f"{t}: row count changed"
     assert new.dtypes == src.dtypes, f"{t}: column types changed"
-    size += sum(e.stat().st_size for e in os.scandir(dst) if e.name.startswith("part-"))
+    parts = [e.getLen() for e in Path(dst).getFileSystem(spark._jsc.hadoopConfiguration()).listStatus(Path(dst)) if e.getPath().getName().startswith("part-")]
+    size += sum(parts); files += len(parts)
     d["path"] = dst
-with open(f"{OUT}/manifest.json.tmp", "w") as f:
+with open(f"{MAN}/manifest.json.tmp", "w") as f:
     json.dump({**M, "layout": NAME, "format": FMT, "codec": CODEC, "sizes": SIZES}, f, indent=1)
-os.replace(f"{OUT}/manifest.json.tmp", f"{OUT}/manifest.json")
-print(f"{NAME}: {len(M['tables'])} tables, {size / 1e6:.1f} MB")
+os.replace(f"{MAN}/manifest.json.tmp", f"{MAN}/manifest.json")
+print(f"{NAME}: {len(M['tables'])} tables, {files} files, {size / 1e6:.1f} MB")
