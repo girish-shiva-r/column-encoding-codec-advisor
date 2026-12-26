@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Overnight, after build_all.sh: keeps the cluster on, times a sample of SF10 queries on all 8 layouts (1 round, Spark
-# then Hive), sends the hours a full round would take for 8 and for 4 layouts, then stops the cluster. On the master:
+# then Hive), sends the hours a full round would take for 8 and for 4 layouts, builds the 2 ablation layouts
+# (build_stats.sh), times round 1 of the 4 layouts every plan keeps (Spark, then Hive), then stops the cluster. On the master:
 #   (NTFY_TOPIC=<topic> nohup setsid bash bd17/cloud/after_build.sh gs://<project-id>-bd17 > ~/after_build.log 2>&1 < /dev/null &)
 # Needs cloud/ssh_workers.sh done for this cluster. If build_all.sh ended with a failure, does nothing (it stops the cluster).
 set -uo pipefail
@@ -17,7 +18,20 @@ for e in spark hive; do
 done
 gcloud storage cp -q "$O"/*.jsonl ~/sample_*.log "$B/tpcds_sf10/timed_sample/" 2> /dev/null
 say "estimate: $(python3 "$HERE/sample_hours.py" "$O"/*.jsonl)"
+# go on only if the sample ran and every answer matched; otherwise stop and look in the morning
+if python3 -c 'import json, sys; r = [json.loads(l) for f in sys.argv[1:] for l in open(f)]
+sys.exit(not (any(x["ok"] for x in r) and all(x["same"] for x in r if x["ok"])))' "$O"/*.jsonl; then
+  say "building the ablation layouts orc_stats, parquet_stats"
+  bash "$HERE/build_stats.sh" "$B" 10 > ~/build_stats.log 2>&1; say "ablation build: $(tail -2 ~/build_stats.log | tr '\n' ' ' | cut -c1-200)"
+  R=~/bd17/timed_runs; CORE=orc_default,parquet_default,orc_advisor,parquet_advisor
+  for e in spark hive; do
+    say "timed round 1 on $e: $CORE, all queries"
+    (cd "$HERE/.." && BD17_CLUSTER=1 python3 timed_run.py tpcds "$e" 10 1 "$R" --layouts "$CORE") > ~/round1_$e.log 2>&1
+    gcloud storage cp -q "$R"/*.jsonl ~/round1_*.log "$B/tpcds_sf10/timed_runs/" 2> /dev/null
+    say "round 1 $e ended: $(tail -1 ~/round1_$e.log | cut -c1-150)"
+  done
+else say "the sample had no runs or a wrong answer: not going on"; fi
 rm -f ~/keep_running
-say "timed sample done. Stopping the cluster in ${GRACE:-10} min unless ~/keep_running exists (HDFS kept)"
+say "overnight work done. Stopping the cluster in ${GRACE:-10} min unless ~/keep_running exists (HDFS kept)"
 for _ in $(seq "${GRACE:-10}"); do sleep 60; [ -f ~/keep_running ] && { say "kept running, not stopping"; exit; }; done
 say "stopping the cluster now"; gcloud dataproc clusters stop "$(hostname -s | sed 's/-m$//')" --region="${REGION:-us-central1}" --async

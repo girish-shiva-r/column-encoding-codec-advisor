@@ -2,7 +2,7 @@
 
 Run inside bd17-spark35 after the Parquet base copy exists:
     python3 make_layout.py <base manifest.json> <output dir> <layout name>
-    python3 make_layout.py <base manifest.json> <output dir> orc_advisor <plan.json>   # codec per table from advise.py
+    python3 make_layout.py <base manifest.json> <output dir> orc_advisor|orc_stats <plan.json>   # codec per table from advise.py
 On Dataproc: BD17_CLUSTER=1 BD17_MANIFEST_DIR=<local dir> spark-submit make_layout.py <manifest> hdfs:///... <layout>
 (cloud/build_layouts.sh does this): the tables go to HDFS, manifest.json to the local dir.
 Copies every table of the manifest, checks row counts and column types, and writes manifest.json in the output dir
@@ -19,7 +19,7 @@ parquet = lambda codec, block: ("parquet", codec, {"parquet.block.size": block, 
 LAYOUTS = {"orc_default": orc("zlib", 64 * MB, 256 * KB), "parquet_default": parquet("none", 128 * MB),
            "orc_none": orc("none", 256 * MB, MB), "parquet_none": parquet("none", 256 * MB),
            "orc_snappy": orc("snappy", 256 * MB, MB), "parquet_snappy": parquet("snappy", 256 * MB),
-           "orc_advisor": orc("per table", 256 * MB, MB)}
+           "orc_advisor": orc("per table", 256 * MB, MB), "orc_stats": orc("per table", 256 * MB, MB)}  # orc_stats: ablation, plan without the workload
 
 BASE, OUT, NAME = sys.argv[1:4]
 assert NAME in LAYOUTS, f"unknown layout {NAME}, choose from {', '.join(LAYOUTS)}"
@@ -28,7 +28,7 @@ assert "://" not in MAN, "an output outside the local disk needs BD17_MANIFEST_D
 assert OUT.rstrip("/") not in {os.path.dirname(d["path"]) for d in M["tables"].values()} \
     and os.path.abspath(MAN) != os.path.dirname(os.path.abspath(BASE)), "the output would overwrite the base copy"
 FMT, CODEC, SIZES = LAYOUTS[NAME]
-PLAN = json.load(open(sys.argv[4]))["orc"] if NAME == "orc_advisor" else None
+PLAN = json.load(open(sys.argv[4]))["orc"] if NAME in ("orc_advisor", "orc_stats") else None
 b = SparkSession.builder if os.environ.get("BD17_CLUSTER") == "1" else SparkSession.builder.master("local[8]").config("spark.driver.memory", "6g")
 spark = (b.config("spark.sql.leafNodeDefaultParallelism", "8")  # fixed, so every layout is split into the same files
          .config("spark.ui.showConsoleProgress", "false")
