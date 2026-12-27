@@ -1,20 +1,20 @@
 # BigBench progress
 
-Updated 27 Dec 2026, 22:00 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 27 Dec 2026, 22:30 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
-**Timed runs:** 81 of 1800 (4%)
+**Timed runs:** 100 of 1800 (6%)
 
-**Last finished:** round 1, spark, `orc_stats`, at 27 Dec, 21:59 IST
+**Last finished:** round 1, spark, `parquet_stats`, at 27 Dec, 22:29 IST
 
-**Expected end:** 29 Dec, 23:30 IST (estimate from the speed so far)
+**Expected end:** 29 Dec, 22:39 IST (estimate from the speed so far)
 
 ## Layouts finished
 
 | Round | Engine | Layouts (30 queries each) |
 | --- | --- | --- |
-| 1 | spark | 1 of 10: `orc_advisor` |
+| 1 | spark | 2 of 10: `orc_advisor`, `orc_stats` |
 | 1 | hive | 1 of 10: `orc_advisor` |
 | 2 | spark | 0 of 10 |
 | 2 | hive | 0 of 10 |
@@ -23,9 +23,9 @@ Updated 27 Dec 2026, 22:00 IST. Written automatically about every 30 minutes whi
 
 ## Problems
 
-Queries that needed a second try: 0.
+Queries that needed a second try: 1.
 
-No query has failed twice.
+- Round 1, spark, `parquet_stats`: q05 failed or gave a different answer twice
 
 ## Steps
 
