@@ -34,7 +34,7 @@ sys.exit(not (len(sys.argv) == 3 and all(any(json.loads(l)["ok"] for l in open(f
              and all(x["same"] for x in r if x["ok"])))' "$O"/*.jsonl; then  # both engines, each with a successful run
   say "building the ablation layouts orc_stats, parquet_stats"
   bash "$HERE/build_stats.sh" "$B" 10 > ~/build_stats.log 2>&1; say "ablation build: $(tail -2 ~/build_stats.log | tr '\n' ' ' | cut -c1-200)"
-  # priority order, so a delay costs only the last steps: core 4 (default and advisor), ablation on Spark, other 4
+  # priority order, so a delay costs only the last steps: core 4 (+ ablation on Spark), then the other 4
   CORE=orc_default,parquet_default,orc_advisor,parquet_advisor; REST=orc_none,parquet_none,orc_snappy,parquet_snappy
   timed() {  # engine layouts out-dir label
     say "timed $4 on $1: $2"
@@ -43,9 +43,8 @@ sys.exit(not (len(sys.argv) == 3 and all(any(json.loads(l)["ok"] for l in open(f
     say "timed $4 on $1 ended: $(tail -1 ~/$4_$1.log | cut -c1-150)"
   }
   R=~/bd17/timed_runs
-  timed spark $CORE $R round1_core; timed hive $CORE $R round1_core
-  # ablation: the statistics-only layouts timed together with the full advisor layouts again, same session, mixed order
-  timed spark orc_advisor,parquet_advisor,orc_stats,parquet_stats ~/bd17/timed_ablation ablation
+  # ablation inside the Spark core run: statistics-only layouts in the same session, mixed order, advisor timed once
+  timed spark $CORE,orc_stats,parquet_stats $R round1_core; timed hive $CORE $R round1_core
   timed spark $REST $R round1_rest; timed hive $REST $R round1_rest
 else say "the sample is missing an engine, or has a wrong answer: not going on"; fi
 stop "overnight work done"
