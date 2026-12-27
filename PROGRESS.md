@@ -1,6 +1,6 @@
 # BigBench progress
 
-Updated 27 Dec 2026, 18:30 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 27 Dec 2026, 19:00 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
@@ -9,6 +9,8 @@ Updated 27 Dec 2026, 18:30 IST. Written automatically about every 30 minutes whi
 ## Steps
 
 - 27 Dec, 18:11: Rehearsal started (scale factor 1)
+- 27 Dec, 18:58: Rehearsal finished
+- 27 Dec, 18:58: Building our layouts at scale factor 30
 
 ## What is being run
 
