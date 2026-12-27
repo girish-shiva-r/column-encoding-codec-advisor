@@ -106,6 +106,8 @@ class Tpcds:
         s.spark = (["--driver-memory", "4g"] if CLUSTER else ["--master", "local[8]", "--driver-memory", "6g"]) + [  # Dataproc default 2 GB is too small for broadcasts of the compressed layouts
             "--conf", "spark.sql.shuffle.partitions=16", "--conf", "spark.ui.enabled=false", "--conf", "spark.eventLog.enabled=true",
             "--conf", f"spark.eventLog.dir={'file://' if CLUSTER else ''}{s.box}/events", "--conf", "spark.eventLog.compress=false"]
+        if CLUSTER:  # Spark's default warehouse is a local folder the Hive metastore cannot write to (27 Dec)
+            s.spark += ["--conf", "spark.sql.warehouse.dir=hdfs:///user/hive/warehouse"]
         if not CLUSTER:  # own metastore in the container; on Dataproc (YARN) the cluster's, with own database names
             s.spark += ["--conf", f"spark.sql.warehouse.dir={s.box}/warehouse",
                         "--conf", f"spark.hadoop.javax.jdo.option.ConnectionURL=jdbc:derby:;databaseName={s.box}/metastore;create=true"]
