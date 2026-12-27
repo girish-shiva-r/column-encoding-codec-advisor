@@ -8,7 +8,8 @@ set -uo pipefail
 B=${1:?gs:// bucket}; B=${B%/}; HERE=$(cd "$(dirname "$0")" && pwd); N=${NTFY_TOPIC:-}; Q=${QUERIES:-q3,q7,q19,q42,q64,q93}
 O=~/bd17/timed_sample
 say() { echo "== $(date -u +%FT%TZ) $*"; [ -z "$N" ] || curl -s -m 20 -d "BD-17: $*" "https://ntfy.sh/$N" > /dev/null; true; }
-stop() { say "$1. Stopping the cluster in ${GRACE:-10} min unless ~/keep_running exists (HDFS kept)"; rm -f ~/keep_running
+stop() { gcloud storage cp -q ~/after_build.log ~/check_*.log ~/sample_*.log ~/build_stats.log ~/round1_*.log "$B/logs/" 2> /dev/null
+  say "$1. Stopping the cluster in ${GRACE:-10} min unless ~/keep_running exists (HDFS kept)"; rm -f ~/keep_running
   for _ in $(seq "${GRACE:-10}"); do sleep 60; [ -f ~/keep_running ] && { say "kept running, not stopping"; exit; }; done
   say "stopping the cluster now"; gcloud dataproc clusters stop "$(hostname -s | sed 's/-m$//')" --region="${REGION:-us-central1}" --async; exit; }
 if [ -n "${RECHECK:-}" ]; then  # start again after a failed answer check: RECHECK=<layout> redoes that check first
@@ -44,5 +45,4 @@ sys.exit(not (len(sys.argv) == 3 and all(any(json.loads(l)["ok"] for l in open(f
     say "round 1 $e ended: $(tail -1 ~/round1_$e.log | cut -c1-150)"
   done
 else say "the sample is missing an engine, or has a wrong answer: not going on"; fi
-gcloud storage cp -q ~/after_build.log ~/check_*.log ~/build_stats.log "$B/logs/" 2> /dev/null
 stop "overnight work done"
