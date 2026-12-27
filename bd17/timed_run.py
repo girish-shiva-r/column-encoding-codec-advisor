@@ -2,9 +2,9 @@
 
 Run on the WSL host with nothing else running (plain Python):
     python3 timed_run.py tpcds|bigbench hive|spark <sf> <rounds> <out dir> [--layouts a,b] [--queries q3,q7] [--timeout s]
-On the Dataproc master (TPC-DS only), after cloud/ssh_workers.sh, with nothing else running:
-    BD17_CLUSTER=1 python3 timed_run.py tpcds hive|spark <sf> <rounds> <out dir> ...
-  reads ~/bd17/tpcds_sf<sf>/<layout>/manifest.json (cloud/build_layouts.sh), empties the file cache on the master and
+On the Dataproc master, after cloud/ssh_workers.sh, with nothing else running:
+    BD17_CLUSTER=1 python3 timed_run.py tpcds|bigbench hive|spark <sf> <rounds> <out dir> ...
+  reads ~/bd17/<benchmark>_sf<sf>/<layout>/manifest.json (cloud/build_layouts.sh), empties the file cache on the master and
   every worker (ssh), restarts hive-server2 with systemctl, and runs Spark on YARN with the cluster's metastore.
 Reads <data>/<benchmark>_sf<sf>_<layout>/manifest.json (make_layout.py, advise.py). Appends one line per attempt to
 <out dir>/<benchmark>_sf<sf>_<engine>.jsonl; run the same command again to continue after a stop.
@@ -33,6 +33,13 @@ HIVE_SET = "SET hive.vectorized.input.format.supports.enabled=none; SET hive.aut
 HIVE_CONF = ["--hiveconf", "hive.tez.exec.print.summary=true", "--hiveconf", "hive.server2.logging.operation.level=EXECUTION"]
 SEP = "\x01"
 
+def stop_spark():
+    if CLUSTER:
+        subprocess.run("yarn application -list -appStates RUNNING 2>/dev/null | awk '/^application_/ && /SPARK/ {print $1}' "
+                       "| xargs -r -n1 yarn application -kill", shell=True, capture_output=True)
+    else:
+        subprocess.run(["docker", "exec", "bd17-spark35", "pkill", "-f", "org.apache.spark.deploy.SparkSubmit"])
+
 def sh(*cmd, box, env=(), user="root", timeout=1800):
     """(ok, stdout, stderr)"""
     e = [x for kv in env for x in ("-e", kv)]
@@ -41,11 +48,7 @@ def sh(*cmd, box, env=(), user="root", timeout=1800):
                            timeout=timeout, env=dict(os.environ, **dict(kv.split("=", 1) for kv in env)) if CLUSTER else None)
     except subprocess.TimeoutExpired:
         if box == "bd17-spark35":  # the client is gone but its Spark job is not
-            if CLUSTER:
-                subprocess.run("yarn application -list -appStates RUNNING 2>/dev/null | awk '/^application_/ && /SPARK/ {print $1}' "
-                               "| xargs -r -n1 yarn application -kill", shell=True, capture_output=True)
-            else:
-                subprocess.run(["docker", "exec", box, "pkill", "-f", "org.apache.spark.deploy.SparkSubmit"])
+            stop_spark()
         return False, "", "timeout"
     return p.returncode == 0 and not re.search(r"^Error:", p.stderr, re.M), p.stdout, p.stderr
 
@@ -132,13 +135,13 @@ class Tpcds:
 
 class BigBench:
     def __init__(s, a, out):
-        s.a, s.res = a, f"{out}/spark_{a.bench}_{a.engine}"; s.box = s.res.replace(D, "/data"); s.bb = None
+        s.a, s.res = a, f"{out}/spark_{a.bench}_{a.engine}"; s.box = s.res if CLUSTER else s.res.replace(D, "/data"); s.bb = None
         s.queries = [f"q{i:02d}" for i in range(1, 31)]
     def call(s, sql, *_):
         ok, out = s.bb.engine(["-e", sql]); return ok, out, out
     def setup(s, layout):
         """bigbench_smoke.py recreates its database over the layout when it loads; its run() is then used as it is."""
-        os.environ["LAYOUT"] = f"bigbench_sf{s.a.sf}_{layout}"; sys.argv = ["bigbench_smoke.py", s.a.engine, D]
+        os.environ["LAYOUT"] = f"bigbench_sf{s.a.sf}{'/' if CLUSTER else '_'}{layout}"; sys.argv = ["bigbench_smoke.py", s.a.engine, D]
         s.bb = importlib.reload(s.bb) if s.bb else importlib.import_module("bigbench_smoke")
         plain, s.log = s.bb.sh, []
         def logged(*cmd, **kw):
@@ -148,12 +151,12 @@ class BigBench:
                 kw["timeout"] = s.a.timeout
             r = plain(*cmd, **kw)
             if r[1] == "timeout":
-                subprocess.run(["docker", "exec", "bd17-spark35", "pkill", "-f", "org.apache.spark.deploy.SparkSubmit"])
+                stop_spark()
             s.log.append(r[1]); return r
         s.bb.sh = logged
-        s.bb.SPARK += ["--conf", "spark.eventLog.enabled=true", "--conf", f"spark.eventLog.dir={s.box}/events"]
+        s.bb.SPARK += ["--conf", "spark.eventLog.enabled=true", "--conf", f"spark.eventLog.dir={'file://' if CLUSTER else ''}{s.box}/events", "--conf", "spark.eventLog.compress=false"]
     def run(s, q):
-        s.log.clear(); t0 = time.monotonic(); r = s.bb.run(q); wall = time.monotonic() - t0
+        s.log.clear(); r = s.bb.run(q); wall = r["wall"]  # the query and its ML step, without clearing or fetching result files
         ok = r["status"] != "FAIL"
         fs = [f for f in glob.glob(f"{D}/bigbench_results/{s.a.engine}/{q}/**", recursive=True) if os.path.isfile(f) and os.path.basename(f)[0] not in "._"]
         rows = [l.split(",") for f in sorted(fs) for l in open(f, encoding="utf-8", newline="\n").read().splitlines()] if ok else None
@@ -169,7 +172,6 @@ def main():
     p.add_argument("--queries"); p.add_argument("--timeout", type=int, default=1800); a = p.parse_args()
     out = os.path.abspath(os.path.expanduser(a.out))
     assert CLUSTER or out.startswith(D + "/"), f"the output must be under {D}, which the containers see"
-    assert not (CLUSTER and a.bench == "bigbench"), "the cluster version is for TPC-DS only"
     b = (Tpcds if a.bench == "tpcds" else BigBench)(a, out)
     layouts = a.layouts.split(","); assert set(layouts) <= set(ALL + ["orc_stats", "parquet_stats"]), layouts  # the 2 ablation layouts are timed only when named
     queries = [q for q in (a.queries.split(",") if a.queries else b.queries) if q not in SKIP[a.bench]]; assert set(queries) <= set(b.queries), queries
