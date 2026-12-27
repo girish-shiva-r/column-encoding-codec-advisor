@@ -79,7 +79,7 @@ A running cluster costs about ₹50 an hour: machines $0.39, Dataproc fee $0.08,
 **30 to 31 Dec: finish**
 
 - [ ] Ablation (if time): build statistics-only advisor layouts (ORC, Parquet) with the others; at the end, time them together with the full advisor layouts again, mixed order, same session
-- [ ] Significance: paired Wilcoxon signed-rank test per query (advisor against each baseline), from round 1; analysis only
+- [x] Significance: paired Wilcoxon signed-rank test per query (advisor against each baseline and the ablation), Holm-corrected, rank-biserial effect size: `bd17/significance.py` (27 Dec)
 - [ ] Rerun failures and report every attempt
 - [ ] Send results to Person 1, then delete the cluster
 - [ ] Write the TPC-DS, advisor method and limits sections
