@@ -1,6 +1,6 @@
 # BigBench progress
 
-Updated 27 Dec 2026, 18:00 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 27 Dec 2026, 18:30 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
@@ -8,7 +8,7 @@ Updated 27 Dec 2026, 18:00 IST. Written automatically about every 30 minutes whi
 
 ## Steps
 
-- Checking all 30 queries on Spark and Hive
+- 27 Dec, 18:11: Rehearsal started (scale factor 1)
 
 ## What is being run
 
