@@ -1,21 +1,21 @@
 # BigBench progress
 
-Updated 27 Dec 2026, 21:30 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 27 Dec 2026, 22:00 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
-**Timed runs:** 59 of 1800 (3%)
+**Timed runs:** 81 of 1800 (4%)
 
-**Last finished:** round 1, hive, `orc_advisor`, at 27 Dec, 21:27 IST
+**Last finished:** round 1, spark, `orc_stats`, at 27 Dec, 21:59 IST
 
-**Expected end:** 30 Dec, 02:40 IST (estimate from the speed so far)
+**Expected end:** 29 Dec, 23:30 IST (estimate from the speed so far)
 
 ## Layouts finished
 
 | Round | Engine | Layouts (30 queries each) |
 | --- | --- | --- |
 | 1 | spark | 1 of 10: `orc_advisor` |
-| 1 | hive | 0 of 10 |
+| 1 | hive | 1 of 10: `orc_advisor` |
 | 2 | spark | 0 of 10 |
 | 2 | hive | 0 of 10 |
 | 3 | spark | 0 of 10 |
@@ -36,6 +36,8 @@ No query has failed twice.
 - 27 Dec, 19:39: Timed rounds started: 3 rounds, 10 layouts, 1800 runs
 - 27 Dec, 19:39: round 1 spark
 - 27 Dec, 20:19: First Hive layout, ahead of its turn, to test Hive at scale factor 30
+- 27 Dec, 21:32: Timed rounds started: 3 rounds, 10 layouts, 1800 runs
+- 27 Dec, 21:32: round 1 spark
 
 ## What is being run
 
