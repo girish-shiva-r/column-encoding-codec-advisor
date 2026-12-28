@@ -1,7 +1,7 @@
 """Is the advisor layout faster than each baseline of the same format? Paired Wilcoxon signed-rank test over queries.
     python3 significance.py [--metric wall|query|cpu] <timed_run jsonl files>...   # e.g. timed_runs/tpcds_sf10_spark.jsonl
-metric: wall = wall_s (default); query = wall_s - start_s (engine start-up removed: the fastest "SELECT 1" of that
-layout's session); cpu = cpu_s (Spark: executor CPU from the event log; Hive: CPU of the query's DAGs).
+metric: wall = wall_s (default); query = wall_s minus the engine's start-up (the median start_s, the fastest
+"SELECT 1" of each layout's session, over all of that engine's runs: one constant per engine, so it adds no noise); cpu = cpu_s (Spark: executor CPU from the event log; Hive: CPU of the query's DAGs).
     python3 significance.py                                      # self-check
 Per engine and query: the median wall time over rounds of runs that worked and gave the same answer. A pair uses the
 queries both layouts have. Pairs: <fmt>_advisor against <fmt>_default/_none/_snappy, and the ablation <fmt>_advisor
@@ -11,11 +11,15 @@ import json, statistics, sys
 from collections import defaultdict
 from scipy.stats import rankdata, wilcoxon
 
-METRICS = {"wall": lambda r: r["wall_s"], "query": lambda r: r["wall_s"] - r["start_s"], "cpu": lambda r: r["cpu_s"]}
+METRICS = {"wall": lambda r: r["wall_s"], "query": lambda r: r["wall_s"] - r["start_med"], "cpu": lambda r: r["cpu_s"]}
 
 def medians(rows, metric="wall"):
+    start = defaultdict(list)
+    for r in rows:
+        start[r["engine"]].append(r.get("start_s") or 0)
     t = defaultdict(list)  # (engine, layout, query) -> values of the metric
     for r in rows:
+        r = {**r, "start_med": statistics.median(start[r["engine"]])}
         if r["ok"] and r["same"] and METRICS[metric](r) is not None:
             t[r["engine"], r["layout"], r["query"]].append(METRICS[metric](r))
     return {k: statistics.median(v) for k, v in t.items()}
