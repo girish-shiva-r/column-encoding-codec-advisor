@@ -1,14 +1,14 @@
 # BigBench progress
 
-Updated 28 Dec 2026, 16:30 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 28 Dec 2026, 17:00 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
 **Timed runs:** 600 of 1800 (33%)
 
-**Last finished:** round 1, spark, `parquet_advisor`, at 28 Dec, 16:29 IST
+**Last finished:** round 1, hive, `parquet_advisor`, at 28 Dec, 16:59 IST
 
-**Expected end:** 30 Dec, 10:08 IST (estimate from the speed so far)
+**Expected end:** 30 Dec, 11:38 IST (estimate from the speed so far)
 
 ## Layouts finished
 
@@ -23,7 +23,7 @@ Updated 28 Dec 2026, 16:30 IST. Written automatically about every 30 minutes whi
 
 ## Problems
 
-Queries that needed a second try: 10.
+Queries that needed a second try: 12.
 
 - Round 1, hive, `parquet_advisor`: q05 failed or gave a different answer twice
 - Round 1, hive, `parquet_default`: q05 failed or gave a different answer twice
@@ -51,6 +51,7 @@ Queries that needed a second try: 10.
 - 28 Dec, 16:10: Pause: checking q05 inside Hive
 - 28 Dec, 16:19: Timed rounds started: 3 rounds, 10 layouts, 1800 runs
 - 28 Dec, 16:19: round 1 spark
+- 28 Dec, 16:33: round 1 hive
 
 ## What is being run
 
