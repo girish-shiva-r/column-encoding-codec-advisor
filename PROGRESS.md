@@ -1,14 +1,48 @@
 # BigBench progress
 
-Updated 28 Dec 2026, 07:30 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 28 Dec 2026, 08:00 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
-**Timed runs:** not started
+**Timed runs:** 421 of 1800 (23%)
+
+**Last finished:** round 1, hive, `parquet_snappy`, at 28 Dec, 07:59 IST
+
+**Expected end:** 30 Dec, 00:22 IST (estimate from the speed so far)
+
+## Layouts finished
+
+| Round | Engine | Layouts (30 queries each) |
+| --- | --- | --- |
+| 1 | spark | 10 of 10: `orc_advisor`, `orc_default`, `orc_none`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_default`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
+| 1 | hive | 4 of 10: `orc_advisor`, `orc_stats`, `parquet_advisor`, `parquet_stats` |
+| 2 | spark | 0 of 10 |
+| 2 | hive | 0 of 10 |
+| 3 | spark | 0 of 10 |
+| 3 | hive | 0 of 10 |
+
+## Problems
+
+Queries that needed a second try: 5.
+
+- Round 1, hive, `parquet_advisor`: q05 failed or gave a different answer twice
+- Round 1, hive, `parquet_stats`: q05 failed or gave a different answer twice
+- Round 1, spark, `orc_default`: q05 failed or gave a different answer twice
+- Round 1, spark, `parquet_advisor`: q05 failed or gave a different answer twice
+- Round 1, spark, `parquet_stats`: q05 failed or gave a different answer twice
 
 ## Steps
 
-- Checking all 30 queries on Spark and Hive
+- 27 Dec, 18:11: Rehearsal started (scale factor 1)
+- 27 Dec, 18:58: Rehearsal finished
+- 27 Dec, 18:58: Building our layouts at scale factor 30
+- 27 Dec, 19:39: All 10 layouts are built and backed up
+- 27 Dec, 19:39: Timed rounds started: 3 rounds, 10 layouts, 1800 runs
+- 27 Dec, 19:39: round 1 spark
+- 27 Dec, 20:19: First Hive layout, ahead of its turn, to test Hive at scale factor 30
+- 27 Dec, 21:32: Timed rounds started: 3 rounds, 10 layouts, 1800 runs
+- 27 Dec, 21:32: round 1 spark
+- 28 Dec, 03:29: round 1 hive
 
 ## What is being run
 
