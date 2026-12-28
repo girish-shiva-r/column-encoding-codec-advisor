@@ -1,21 +1,21 @@
 # BigBench progress
 
-Updated 28 Dec 2026, 16:00 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 28 Dec 2026, 16:30 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
-**Timed runs:** 597 of 1800 (33%)
+**Timed runs:** 600 of 1800 (33%)
 
-**Last finished:** round 1, hive, `orc_none`, at 28 Dec, 15:59 IST
+**Last finished:** round 1, spark, `parquet_advisor`, at 28 Dec, 16:29 IST
 
-**Expected end:** 30 Dec, 08:58 IST (estimate from the speed so far)
+**Expected end:** 30 Dec, 10:08 IST (estimate from the speed so far)
 
 ## Layouts finished
 
 | Round | Engine | Layouts (30 queries each) |
 | --- | --- | --- |
 | 1 | spark | 10 of 10: `orc_advisor`, `orc_default`, `orc_none`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_default`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
-| 1 | hive | 9 of 10: `orc_advisor`, `orc_default`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_default`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
+| 1 | hive | 10 of 10: `orc_advisor`, `orc_default`, `orc_none`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_default`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
 | 2 | spark | 0 of 10 |
 | 2 | hive | 0 of 10 |
 | 3 | spark | 0 of 10 |
@@ -23,7 +23,7 @@ Updated 28 Dec 2026, 16:00 IST. Written automatically about every 30 minutes whi
 
 ## Problems
 
-Queries that needed a second try: 8.
+Queries that needed a second try: 10.
 
 - Round 1, hive, `parquet_advisor`: q05 failed or gave a different answer twice
 - Round 1, hive, `parquet_default`: q05 failed or gave a different answer twice
@@ -46,6 +46,11 @@ Queries that needed a second try: 8.
 - 27 Dec, 21:32: Timed rounds started: 3 rounds, 10 layouts, 1800 runs
 - 27 Dec, 21:32: round 1 spark
 - 28 Dec, 03:29: round 1 hive
+- 28 Dec, 16:07: Round 1 of 3 is finished on both engines 4
+- 28 Dec, 16:07: round 2 spark
+- 28 Dec, 16:10: Pause: checking q05 inside Hive
+- 28 Dec, 16:19: Timed rounds started: 3 rounds, 10 layouts, 1800 runs
+- 28 Dec, 16:19: round 1 spark
 
 ## What is being run
 
