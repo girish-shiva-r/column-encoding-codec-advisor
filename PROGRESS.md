@@ -1,14 +1,14 @@
 # BigBench progress
 
-Updated 29 Dec 2026, 00:00 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 29 Dec 2026, 00:30 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
-**Timed runs:** 866 of 1800 (48%)
+**Timed runs:** 887 of 1800 (49%)
 
-**Last finished:** round 2, spark, `parquet_default`, at 28 Dec, 23:59 IST
+**Last finished:** round 2, spark, `orc_default`, at 29 Dec, 00:30 IST
 
-**Expected end:** 30 Dec, 06:33 IST (estimate from the speed so far)
+**Expected end:** 30 Dec, 06:11 IST (estimate from the speed so far)
 
 ## Layouts finished
 
@@ -16,14 +16,14 @@ Updated 29 Dec 2026, 00:00 IST. Written automatically about every 30 minutes whi
 | --- | --- | --- |
 | 1 | spark | 10 of 10: `orc_advisor`, `orc_default`, `orc_none`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_default`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
 | 1 | hive | 10 of 10: `orc_advisor`, `orc_default`, `orc_none`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_default`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
-| 2 | spark | 8 of 10: `orc_advisor`, `orc_none`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
+| 2 | spark | 9 of 10: `orc_advisor`, `orc_none`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_default`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
 | 2 | hive | 0 of 10 |
 | 3 | spark | 0 of 10 |
 | 3 | hive | 0 of 10 |
 
 ## Problems
 
-Queries that needed a second try: 21.
+Queries that needed a second try: 22.
 
 - Round 1, hive, `parquet_advisor`: q05 failed or gave a different answer twice
 - Round 1, hive, `parquet_default`: q05 failed or gave a different answer twice
@@ -33,6 +33,7 @@ Queries that needed a second try: 21.
 - Round 1, spark, `orc_default`: q05 failed or gave a different answer twice
 - Round 1, spark, `parquet_advisor`: q05 failed or gave a different answer twice
 - Round 1, spark, `parquet_stats`: q05 failed or gave a different answer twice
+- Round 2, spark, `orc_default`: q05 failed or gave a different answer twice
 - Round 2, spark, `parquet_stats`: q05 failed or gave a different answer twice
 
 ## Steps
