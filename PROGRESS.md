@@ -1,14 +1,14 @@
 # BigBench progress
 
-Updated 29 Dec 2026, 21:30 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 29 Dec 2026, 22:00 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
-**Timed runs:** 1441 of 1800 (80%)
+**Timed runs:** 1464 of 1800 (81%)
 
-**Last finished:** round 3, spark, `orc_stats`, at 29 Dec, 21:29 IST
+**Last finished:** round 3, spark, `orc_stats`, at 29 Dec, 21:58 IST
 
-**Expected end:** 30 Dec, 09:54 IST (estimate from the speed so far)
+**Expected end:** 30 Dec, 09:31 IST (estimate from the speed so far)
 
 ## Layouts finished
 
