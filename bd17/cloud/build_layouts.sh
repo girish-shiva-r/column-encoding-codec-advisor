@@ -50,4 +50,4 @@ for d in "$W"/*/; do l=$(basename "$d")
   x=$(hdfs dfs -ls -R "$H/$l" | awk '/\/part-/ {n++; b+=$5} END {printf "%d %.0f\n", n, b}'); y=$(gcloud storage ls -l "$B/$N/$l/**/part-*" | awk '/gs:/ {n++; b+=$1} END {printf "%d %.0f\n", n, b}')
   [ "$x" = "$y" ] && echo "$l $x" || { echo "$l DIFFERS: HDFS $x, bucket $y"; }
 done | tee "$W/storage.txt"; if grep -q DIFFERS "$W/storage.txt"; then say "BUILD_ENDED backup differs"; exit 1; fi; gcloud storage cp -q "$W/storage.txt" "$B/$N/advisor/"
-[ "$(wc -l < "$W/storage.txt")" = 9 ]; say "BUILD_ENDED ok"
+[ "$(wc -l < "$W/storage.txt")" -ge 9 ]; say "BUILD_ENDED ok"

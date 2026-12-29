@@ -14,7 +14,7 @@ Reads <data>/<benchmark>_sf<sf>_<layout>/manifest.json (make_layout.py, advise.p
            reports 0 there, so the CPU time of the whole Hive process while the query's DAGs ran. Compare layouts within
            an engine, never Hive's number with Spark's. ml_cpu_s: the Spark ML step after BigBench q05 q20 q25 q26 q28
   joins    Spark's join types: file sizes differ per layout and can change the plan
-  same     the answer equals the first one seen for this engine and query (k-means queries: not empty)
+  same     the answer equals the first one seen for this engine and query (k-means queries: not empty; BigBench q05: AUC within 2%)
 Layout order is shuffled per round (seed = round). Hive restarts at fixed points, the same for every layout, and after
 any failure; a failed query is tried once more and both attempts are kept.
 Workloads derived from TPC-DS and TPCx-BB; not comparable to TPC Benchmark Results."""
@@ -133,6 +133,15 @@ class Tpcds:
     def differs(s, q, rows, first):
         return difference(rows, first)
 
+def q05_good(diff):
+    """BigBench q05 is judged by its AUC alone, within 2% (changed on 29 Dec 2026, during round 2). Its training step gives other
+    Precision and Recall values for the same rows: ORC and Parquet input had the same rows on both engines, and the scores moved."""
+    return diff is None or not (diff.startswith("metrics") or "AUC" in diff or "empty" in diff)
+
+def good(r):
+    """Did this saved run work and give the right answer? Also applies the q05 rule to runs saved before the change."""
+    return r["ok"] and (r["same"] or (r["bench"] == "bigbench" and r["query"] == "q05" and q05_good(r["diff"])))
+
 class BigBench:
     def __init__(s, a, out):
         s.a, s.res = a, f"{out}/spark_{a.bench}_{a.engine}"; s.box = s.res if CLUSTER else s.res.replace(D, "/data"); s.bb = None
@@ -164,7 +173,8 @@ class BigBench:
     def differs(s, q, rows, first):
         if q in s.bb.KMEANS:
             return None if rows else "empty k-means result"
-        return s.bb.metric_difference(rows, first) if q in s.bb.ML else difference(rows, first)
+        d = s.bb.metric_difference(rows, first) if q in s.bb.ML else difference(rows, first)
+        return None if q == "q05" and q05_good(d) else d
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("bench", choices=["tpcds", "bigbench"]); p.add_argument("engine", choices=["hive", "spark"])
@@ -180,7 +190,7 @@ def main():
         os.makedirs(d, exist_ok=True); os.chmod(d, 0o777)
     os.chmod(b.res, 0o777)
     path = f"{out}/{a.bench}_sf{a.sf}_{a.engine}.jsonl"
-    done = {(r["round"], r["layout"], r["query"]) for r in map(json.loads, open(path)) if r["ok"] and r["same"]} if os.path.exists(path) else set()
+    done = {(r["round"], r["layout"], r["query"]) for r in map(json.loads, open(path)) if good(r)} if os.path.exists(path) else set()
     def clear_events():  # Spark in the container writes them as root
         if CLUSTER:
             shutil.rmtree(events); os.makedirs(events); return
@@ -215,7 +225,7 @@ def main():
                     r = {"bench": a.bench, "sf": a.sf, "engine": a.engine, "round": rnd, "layout": layout, "query": q, "attempt": attempt,
                          "ok": ok, "same": ok and diff is None, "wall_s": round(wall, 3), "start_s": round(min(starts), 3),
                          "cpu_s": s_cpu if a.engine == "spark" else hive_cpu(log), "ml_cpu_s": s_cpu if a.engine == "hive" else None,
-                         "joins": joins, "rows": None if rows is None else len(rows), "diff": diff, "error": None if ok else log[-2000:], "ts": time.time()}
+                         "joins": joins, "rows": None if rows is None else len(rows), "diff": diff, "scores": rows[:4] if ok and a.bench == "bigbench" and q == "q05" else None, "error": None if ok else log[-2000:], "ts": time.time()}
                     with open(path, "a") as f:
                         f.write(json.dumps(r) + "\n")
                     print(f"r{rnd} {layout:16} {q:5} {'ok  ' if r['same'] else 'DIFF' if ok else 'FAIL'} wall {wall:7.1f}s cpu {r['cpu_s'] if r['cpu_s'] is not None else '-'}", flush=True)
