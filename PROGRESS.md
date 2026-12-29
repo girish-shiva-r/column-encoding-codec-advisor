@@ -1,14 +1,14 @@
 # BigBench progress
 
-Updated 29 Dec 2026, 09:14 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 29 Dec 2026, 09:30 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
-**Timed runs:** 1048 of 1800 (58%)
+**Timed runs:** 1051 of 1800 (58%)
 
-**Last finished:** round 2, hive, `orc_advisor`, at 29 Dec, 09:13 IST
+**Last finished:** round 2, hive, `parquet_advisor`, at 29 Dec, 09:25 IST
 
-**Expected end:** 30 Dec, 12:10 IST (estimate from the speed so far)
+**Expected end:** 30 Dec, 12:19 IST (estimate from the speed so far)
 
 ## Layouts finished
 
@@ -17,7 +17,7 @@ Updated 29 Dec 2026, 09:14 IST. Written automatically about every 30 minutes whi
 | 1 | spark | 10 of 10: `orc_advisor`, `orc_default`, `orc_none`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_default`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
 | 1 | hive | 10 of 10: `orc_advisor`, `orc_default`, `orc_none`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_default`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
 | 2 | spark | 10 of 10: `orc_advisor`, `orc_default`, `orc_none`, `orc_snappy`, `orc_stats`, `parquet_advisor`, `parquet_default`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
-| 2 | hive | 4 of 10: `orc_snappy`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
+| 2 | hive | 5 of 10: `orc_advisor`, `orc_snappy`, `parquet_none`, `parquet_snappy`, `parquet_stats` |
 | 3 | spark | 0 of 10 |
 | 3 | hive | 0 of 10 |
 
