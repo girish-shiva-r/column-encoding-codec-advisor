@@ -1,14 +1,14 @@
 # BigBench progress
 
-Updated 29 Dec 2026, 10:00 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 29 Dec 2026, 10:30 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
-**Timed runs:** 1057 of 1800 (59%)
+**Timed runs:** 1072 of 1800 (60%)
 
-**Last finished:** round 2, hive, `parquet_advisor`, at 29 Dec, 09:58 IST
+**Last finished:** round 2, hive, `parquet_advisor`, at 29 Dec, 10:28 IST
 
-**Expected end:** 30 Dec, 12:53 IST (estimate from the speed so far)
+**Expected end:** 30 Dec, 12:50 IST (estimate from the speed so far)
 
 ## Layouts finished
 
