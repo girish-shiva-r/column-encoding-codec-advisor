@@ -1,14 +1,14 @@
 # BigBench progress
 
-Updated 29 Dec 2026, 09:00 IST. Written automatically about every 30 minutes while the PC is on.
+Updated 29 Dec 2026, 09:14 IST. Written automatically about every 30 minutes while the PC is on.
 
 **Cluster:** running
 
-**Timed runs:** 1042 of 1800 (58%)
+**Timed runs:** 1048 of 1800 (58%)
 
-**Last finished:** round 2, hive, `orc_advisor`, at 29 Dec, 08:59 IST
+**Last finished:** round 2, hive, `orc_advisor`, at 29 Dec, 09:13 IST
 
-**Expected end:** 30 Dec, 12:09 IST (estimate from the speed so far)
+**Expected end:** 30 Dec, 12:10 IST (estimate from the speed so far)
 
 ## Layouts finished
 
@@ -25,19 +25,7 @@ Updated 29 Dec 2026, 09:00 IST. Written automatically about every 30 minutes whi
 
 Queries that needed a second try: 30.
 
-- Round 1, hive, `parquet_advisor`: q05 failed or gave a different answer twice
-- Round 1, hive, `parquet_default`: q05 failed or gave a different answer twice
-- Round 1, hive, `parquet_none`: q05 failed or gave a different answer twice
-- Round 1, hive, `parquet_snappy`: q05 failed or gave a different answer twice
-- Round 1, hive, `parquet_stats`: q05 failed or gave a different answer twice
-- Round 1, spark, `orc_default`: q05 failed or gave a different answer twice
-- Round 1, spark, `parquet_advisor`: q05 failed or gave a different answer twice
-- Round 1, spark, `parquet_stats`: q05 failed or gave a different answer twice
-- Round 2, hive, `parquet_none`: q05 failed or gave a different answer twice
-- Round 2, hive, `parquet_snappy`: q05 failed or gave a different answer twice
-- Round 2, hive, `parquet_stats`: q05 failed or gave a different answer twice
-- Round 2, spark, `orc_default`: q05 failed or gave a different answer twice
-- Round 2, spark, `parquet_stats`: q05 failed or gave a different answer twice
+No query has failed twice.
 
 ## Steps
 
