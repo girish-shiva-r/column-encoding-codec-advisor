@@ -1,0 +1,9 @@
+base 91 4220576149
+orc_advisor 90 3202089864
+orc_default 90 2580129382
+orc_none 90 3395245421
+orc_snappy 90 3032773903
+parquet_advisor 90 2945362615
+parquet_default 90 4565628157
+parquet_none 90 4565628157
+parquet_snappy 90 4221383269
