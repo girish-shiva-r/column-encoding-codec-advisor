@@ -183,7 +183,7 @@ def main():
     out = os.path.abspath(os.path.expanduser(a.out))
     assert CLUSTER or out.startswith(D + "/"), f"the output must be under {D}, which the containers see"
     b = (Tpcds if a.bench == "tpcds" else BigBench)(a, out)
-    layouts = a.layouts.split(","); assert set(layouts) <= set(ALL + ["orc_stats", "parquet_stats"]), layouts  # the 2 ablation layouts are timed only when named
+    layouts = a.layouts.split(","); assert set(layouts) <= set(ALL + ["orc_stats", "parquet_stats", "parquet_codec_only"]), layouts  # these 3 (ablation, encoding test) are timed only when named
     queries = [q for q in (a.queries.split(",") if a.queries else b.queries) if q not in SKIP[a.bench]]; assert set(queries) <= set(b.queries), queries
     events, answers = f"{b.res}/events", f"{out}/answers"
     for d in (events, answers):
