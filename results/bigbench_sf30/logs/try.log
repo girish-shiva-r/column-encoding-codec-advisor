@@ -1,0 +1,17 @@
+Copying gs://<project-id>-bd17/wheels/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl to file://~/pyarrow17/whl/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Copying gs://<project-id>-bd17/wheels/pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl to file://~/pyarrow17/whl/pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl
+  
+..
+
+Average throughput: 222.8MiB/s
+pyarrow 17.0.0
+ok: 101 337794803 (files, bytes) in /bd17/bigbench_sf1/base
+ok: 298 9599627854 (files, bytes) in /bd17/bigbench_sf30/base
+PREP_ENDED
+q05 same   105.9s rows 7 expected 7 
+q06 same    40.9s rows 100 expected 100 
+hive: same 2, DIFF 0, ran 0, FAIL 0, skip 0
+q06 same    28.9s rows 100 expected 100 
+q05 same    73.8s rows 7 expected 7 
+spark: same 2, DIFF 0, ran 0, FAIL 0, skip 0
+TRY_ENDED

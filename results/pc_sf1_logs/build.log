@@ -1,0 +1,15 @@
+END tpcds_sf1_orc_default exit=0 14:59:51 orc_default: 24 tables, 251.1 MB
+END tpcds_sf1_parquet_default exit=0 15:00:11 parquet_default: 24 tables, 435.8 MB
+END tpcds_sf1_orc_none exit=0 15:00:28 orc_none: 24 tables, 339.9 MB
+END tpcds_sf1_parquet_none exit=0 15:00:46 parquet_none: 24 tables, 435.8 MB
+END tpcds_sf1_orc_snappy exit=0 15:01:03 orc_snappy: 24 tables, 295.8 MB
+END tpcds_sf1_parquet_snappy exit=0 15:01:22 parquet_snappy: 24 tables, 396.2 MB
+END tpcds_sf1_orc_advisor exit=0 15:01:42 orc_advisor: 24 tables, 301.4 MB
+END bigbench_sf1_orc_default exit=0 15:01:55 orc_default: 23 tables, 176.7 MB
+END bigbench_sf1_parquet_default exit=0 15:02:09 parquet_default: 23 tables, 511.4 MB
+END bigbench_sf1_orc_none exit=0 15:02:26 orc_none: 23 tables, 259.9 MB
+END bigbench_sf1_parquet_none exit=0 15:02:40 parquet_none: 23 tables, 511.4 MB
+END bigbench_sf1_orc_snappy exit=0 15:02:56 orc_snappy: 23 tables, 220.3 MB
+END bigbench_sf1_parquet_snappy exit=0 15:03:10 parquet_snappy: 23 tables, 337.8 MB
+END bigbench_sf1_orc_advisor exit=0 15:03:26 orc_advisor: 23 tables, 252.5 MB
+ALL_LAYOUTS_FINISHED

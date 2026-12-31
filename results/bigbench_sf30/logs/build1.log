@@ -1,0 +1,106 @@
+== 2026-12-27T12:41:47Z base copy
+== 2026-12-27T12:41:47Z orc_default
+orc_default: 23 tables, 77 files, 176.7 MB
+== 2026-12-27T12:42:36Z parquet_default
+parquet_default: 23 tables, 77 files, 511.4 MB
+== 2026-12-27T12:43:24Z orc_none
+orc_none: 23 tables, 77 files, 259.9 MB
+== 2026-12-27T12:44:13Z parquet_none
+parquet_none: 23 tables, 77 files, 511.4 MB
+== 2026-12-27T12:45:00Z orc_snappy
+orc_snappy: 23 tables, 77 files, 220.3 MB
+== 2026-12-27T12:45:48Z parquet_snappy
+parquet_snappy: 23 tables, 77 files, 337.8 MB
+== 2026-12-27T12:46:36Z disk speed
+DISK_MBPS 185 [187, 185, 185]
+== 2026-12-27T12:47:39Z column costs
+Copying gs://<project-id>-bd17/bigbench_advisor/compat.json to file://~/bd17_local/bigbench_sf1/compat.json
+Copying gs://<project-id>-bd17/bigbench_advisor/profiles/bigbench_sf1.json to file://~/bd17_local/bigbench_sf1/bigbench_sf1.json
+  
+
+
+Average throughput: 24.4MiB/s
+customer                  18 columns 100% of rows    7.2s
+customer_address          13 columns 100% of rows    2.6s
+customer_demographics      9 columns 100% of rows   25.6s
+date_dim                  28 columns 100% of rows    4.3s
+household_demographics     5 columns 100% of rows    0.1s
+income_band                3 columns 100% of rows    0.0s
+item                      22 columns 100% of rows    2.2s
+promotion                 19 columns 100% of rows    0.2s
+reason                     3 columns 100% of rows    0.0s
+ship_mode                  6 columns 100% of rows    0.0s
+store                     29 columns 100% of rows    0.2s
+time_dim                  10 columns 100% of rows    1.3s
+warehouse                 14 columns 100% of rows    0.1s
+web_site                  26 columns 100% of rows    0.2s
+web_page                  14 columns 100% of rows    0.1s
+inventory                  4 columns  13% of rows   11.4s
+store_sales               23 columns 100% of rows   33.0s
+store_returns             20 columns 100% of rows    1.8s
+web_sales                 34 columns 100% of rows   45.6s
+web_returns               24 columns 100% of rows    2.1s
+item_marketprices          6 columns 100% of rows    1.0s
+web_clickstreams           6 columns  38% of rows   16.9s
+product_reviews            8 columns 100% of rows   15.6s
+23 tables -> ~/bd17/bigbench_sf1/costs.json
+Copying gs://<project-id>-bd17/bigbench_advisor/reads.json to file://~/bd17/bigbench_sf1/reads.json
+  
+
+ORC codecs: {'customer': 'snappy', 'customer_address': 'snappy', 'customer_demographics': 'lz4', 'date_dim': 'snappy', 'household_demographics': 'lz4', 'income_band': 'none', 'item': 'snappy', 'promotion': 'lz4', 'reason': 'zlib', 'ship_mode': 'zlib', 'store': 'none', 'time_dim': 'lz4', 'warehouse': 'none', 'web_site': 'zlib', 'web_page': 'lz4', 'inventory': 'snappy', 'store_sales': 'none', 'store_returns': 'none', 'web_sales': 'lz4', 'web_returns': 'none', 'item_marketprices': 'lz4', 'web_clickstreams': 'none', 'product_reviews': 'lz4'}
+== 2026-12-27T12:50:38Z orc_advisor
+orc_advisor: 23 tables, 77 files, 226.2 MB
+== 2026-12-27T12:51:27Z parquet_advisor
+parquet_advisor: 23 tables, 77 files, 212.3 MB
+== 2026-12-27T12:51:51Z backup
+		Bytes Copied=2793775946
+		Files Copied=855
+Copying file://~/bd17_local/bigbench_sf1/base.bucket.json to gs://<project-id>-bd17/bigbench_sf1/base/manifest.json
+  
+
+Copying file://~/bd17_local/bigbench_sf1/orc_advisor.bucket.json to gs://<project-id>-bd17/bigbench_sf1/orc_advisor/manifest.json
+  
+
+Copying file://~/bd17_local/bigbench_sf1/orc_default.bucket.json to gs://<project-id>-bd17/bigbench_sf1/orc_default/manifest.json
+  
+
+Copying file://~/bd17_local/bigbench_sf1/orc_none.bucket.json to gs://<project-id>-bd17/bigbench_sf1/orc_none/manifest.json
+  
+
+Copying file://~/bd17_local/bigbench_sf1/orc_snappy.bucket.json to gs://<project-id>-bd17/bigbench_sf1/orc_snappy/manifest.json
+  
+
+Copying file://~/bd17_local/bigbench_sf1/parquet_advisor.bucket.json to gs://<project-id>-bd17/bigbench_sf1/parquet_advisor/manifest.json
+  
+
+Copying file://~/bd17_local/bigbench_sf1/parquet_default.bucket.json to gs://<project-id>-bd17/bigbench_sf1/parquet_default/manifest.json
+  
+
+Copying file://~/bd17_local/bigbench_sf1/parquet_none.bucket.json to gs://<project-id>-bd17/bigbench_sf1/parquet_none/manifest.json
+  
+
+Copying file://~/bd17_local/bigbench_sf1/parquet_snappy.bucket.json to gs://<project-id>-bd17/bigbench_sf1/parquet_snappy/manifest.json
+  
+
+Copying file://~/bd17/bigbench_sf1/costs.json to gs://<project-id>-bd17/bigbench_sf1/advisor/costs.json
+Copying file://~/bd17/bigbench_sf1/reads.json to gs://<project-id>-bd17/bigbench_sf1/advisor/reads.json
+  
+Copying file://~/bd17/bigbench_sf1/plan.json to gs://<project-id>-bd17/bigbench_sf1/advisor/plan.json
+Copying file://~/bd17/bigbench_sf1/disk.txt to gs://<project-id>-bd17/bigbench_sf1/advisor/disk.txt
+
+
+Average throughput: 6.8MiB/s
+== 2026-12-27T12:52:57Z check: files and bytes, HDFS against the bucket
+base 77 337771537
+orc_advisor 77 226203793
+orc_default 77 176728311
+orc_none 77 259882966
+orc_snappy 77 220256228
+parquet_advisor 77 212284889
+parquet_default 77 511426132
+parquet_none 77 511426132
+parquet_snappy 77 337772692
+Copying file://~/bd17/bigbench_sf1/storage.txt to gs://<project-id>-bd17/bigbench_sf1/advisor/storage.txt
+  
+
+== 2026-12-27T12:53:34Z BUILD_ENDED ok

@@ -1,0 +1,14 @@
+== 2026-12-27T11:39:27Z base copy
+== 2026-12-27T11:39:27Z orc_default
+orc_default: 23 tables, 167 files, 5487.5 MB
+== 2026-12-27T11:42:07Z parquet_default
+parquet_default: 23 tables, 167 files, 14491.9 MB
+== 2026-12-27T11:44:35Z orc_none
+orc_none: 23 tables, 167 files, 7134.1 MB
+== 2026-12-27T11:46:47Z parquet_none
+parquet_none: 23 tables, 167 files, 14811.2 MB
+== 2026-12-27T11:49:38Z orc_snappy
+orc_snappy: 23 tables, 167 files, 6645.5 MB
+== 2026-12-27T11:52:32Z parquet_snappy
+parquet_snappy: 23 tables, 167 files, 9620.8 MB
+== 2026-12-27T11:55:26Z UNIFORM_ENDED

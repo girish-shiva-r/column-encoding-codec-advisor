@@ -2,9 +2,9 @@
 
 Run on the WSL host with nothing else running (plain Python):
     python3 timed_run.py tpcds|bigbench hive|spark <sf> <rounds> <out dir> [--layouts a,b] [--queries q3,q7] [--timeout s]
-On the Dataproc master (TPC-DS only), after cloud/ssh_workers.sh, with nothing else running:
-    BD17_CLUSTER=1 python3 timed_run.py tpcds hive|spark <sf> <rounds> <out dir> ...
-  reads ~/bd17/tpcds_sf<sf>/<layout>/manifest.json (cloud/build_layouts.sh), empties the file cache on the master and
+On the Dataproc master, after cloud/ssh_workers.sh, with nothing else running:
+    BD17_CLUSTER=1 python3 timed_run.py tpcds|bigbench hive|spark <sf> <rounds> <out dir> ...
+  reads ~/bd17/<benchmark>_sf<sf>/<layout>/manifest.json (cloud/build_layouts.sh), empties the file cache on the master and
   every worker (ssh), restarts hive-server2 with systemctl, and runs Spark on YARN with the cluster's metastore.
 Reads <data>/<benchmark>_sf<sf>_<layout>/manifest.json (make_layout.py, advise.py). Appends one line per attempt to
 <out dir>/<benchmark>_sf<sf>_<engine>.jsonl; run the same command again to continue after a stop.
@@ -14,7 +14,7 @@ Reads <data>/<benchmark>_sf<sf>_<layout>/manifest.json (make_layout.py, advise.p
            reports 0 there, so the CPU time of the whole Hive process while the query's DAGs ran. Compare layouts within
            an engine, never Hive's number with Spark's. ml_cpu_s: the Spark ML step after BigBench q05 q20 q25 q26 q28
   joins    Spark's join types: file sizes differ per layout and can change the plan
-  same     the answer equals the first one seen for this engine and query (k-means queries: not empty)
+  same     the answer equals the first one seen for this engine and query (k-means queries: not empty; BigBench q05: AUC within 2%)
 Layout order is shuffled per round (seed = round). Hive restarts at fixed points, the same for every layout, and after
 any failure; a failed query is tried once more and both attempts are kept.
 Workloads derived from TPC-DS and TPCx-BB; not comparable to TPC Benchmark Results."""
@@ -33,6 +33,13 @@ HIVE_SET = "SET hive.vectorized.input.format.supports.enabled=none; SET hive.aut
 HIVE_CONF = ["--hiveconf", "hive.tez.exec.print.summary=true", "--hiveconf", "hive.server2.logging.operation.level=EXECUTION"]
 SEP = "\x01"
 
+def stop_spark():
+    if CLUSTER:
+        subprocess.run("yarn application -list -appStates RUNNING 2>/dev/null | awk '/^application_/ && /SPARK/ {print $1}' "
+                       "| xargs -r -n1 yarn application -kill", shell=True, capture_output=True)
+    else:
+        subprocess.run(["docker", "exec", "bd17-spark35", "pkill", "-f", "org.apache.spark.deploy.SparkSubmit"])
+
 def sh(*cmd, box, env=(), user="root", timeout=1800):
     """(ok, stdout, stderr)"""
     e = [x for kv in env for x in ("-e", kv)]
@@ -41,11 +48,7 @@ def sh(*cmd, box, env=(), user="root", timeout=1800):
                            timeout=timeout, env=dict(os.environ, **dict(kv.split("=", 1) for kv in env)) if CLUSTER else None)
     except subprocess.TimeoutExpired:
         if box == "bd17-spark35":  # the client is gone but its Spark job is not
-            if CLUSTER:
-                subprocess.run("yarn application -list -appStates RUNNING 2>/dev/null | awk '/^application_/ && /SPARK/ {print $1}' "
-                               "| xargs -r -n1 yarn application -kill", shell=True, capture_output=True)
-            else:
-                subprocess.run(["docker", "exec", box, "pkill", "-f", "org.apache.spark.deploy.SparkSubmit"])
+            stop_spark()
         return False, "", "timeout"
     return p.returncode == 0 and not re.search(r"^Error:", p.stderr, re.M), p.stdout, p.stderr
 
@@ -132,15 +135,24 @@ class Tpcds:
     def differs(s, q, rows, first):
         return difference(rows, first)
 
+def q05_good(diff):
+    """BigBench q05 is judged by its AUC alone, within 2% (changed on 29 Dec 2026, during round 2). Its training step gives other
+    Precision and Recall values for the same rows: ORC and Parquet input had the same rows on both engines, and the scores moved."""
+    return diff is None or not (diff.startswith("metrics") or "AUC" in diff or "empty" in diff)
+
+def good(r):
+    """Did this saved run work and give the right answer? Also applies the q05 rule to runs saved before the change."""
+    return r["ok"] and (r["same"] or (r["bench"] == "bigbench" and r["query"] == "q05" and q05_good(r["diff"])))
+
 class BigBench:
     def __init__(s, a, out):
-        s.a, s.res = a, f"{out}/spark_{a.bench}_{a.engine}"; s.box = s.res.replace(D, "/data"); s.bb = None
+        s.a, s.res = a, f"{out}/spark_{a.bench}_{a.engine}"; s.box = s.res if CLUSTER else s.res.replace(D, "/data"); s.bb = None
         s.queries = [f"q{i:02d}" for i in range(1, 31)]
     def call(s, sql, *_):
         ok, out = s.bb.engine(["-e", sql]); return ok, out, out
     def setup(s, layout):
         """bigbench_smoke.py recreates its database over the layout when it loads; its run() is then used as it is."""
-        os.environ["LAYOUT"] = f"bigbench_sf{s.a.sf}_{layout}"; sys.argv = ["bigbench_smoke.py", s.a.engine, D]
+        os.environ["LAYOUT"] = f"bigbench_sf{s.a.sf}{'/' if CLUSTER else '_'}{layout}"; sys.argv = ["bigbench_smoke.py", s.a.engine, D]
         s.bb = importlib.reload(s.bb) if s.bb else importlib.import_module("bigbench_smoke")
         plain, s.log = s.bb.sh, []
         def logged(*cmd, **kw):
@@ -150,12 +162,12 @@ class BigBench:
                 kw["timeout"] = s.a.timeout
             r = plain(*cmd, **kw)
             if r[1] == "timeout":
-                subprocess.run(["docker", "exec", "bd17-spark35", "pkill", "-f", "org.apache.spark.deploy.SparkSubmit"])
+                stop_spark()
             s.log.append(r[1]); return r
         s.bb.sh = logged
-        s.bb.SPARK += ["--conf", "spark.eventLog.enabled=true", "--conf", f"spark.eventLog.dir={s.box}/events"]
+        s.bb.SPARK += ["--conf", "spark.eventLog.enabled=true", "--conf", f"spark.eventLog.dir={'file://' if CLUSTER else ''}{s.box}/events", "--conf", "spark.eventLog.compress=false"]
     def run(s, q):
-        s.log.clear(); t0 = time.monotonic(); r = s.bb.run(q); wall = time.monotonic() - t0
+        s.log.clear(); r = s.bb.run(q); wall = r["wall"]  # the query and its ML step, without clearing or fetching result files
         ok = r["status"] != "FAIL"
         fs = [f for f in glob.glob(f"{D}/bigbench_results/{s.a.engine}/{q}/**", recursive=True) if os.path.isfile(f) and os.path.basename(f)[0] not in "._"]
         rows = [l.split(",") for f in sorted(fs) for l in open(f, encoding="utf-8", newline="\n").read().splitlines()] if ok else None
@@ -163,7 +175,8 @@ class BigBench:
     def differs(s, q, rows, first):
         if q in s.bb.KMEANS:
             return None if rows else "empty k-means result"
-        return s.bb.metric_difference(rows, first) if q in s.bb.ML else difference(rows, first)
+        d = s.bb.metric_difference(rows, first) if q in s.bb.ML else difference(rows, first)
+        return None if q == "q05" and q05_good(d) else d
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("bench", choices=["tpcds", "bigbench"]); p.add_argument("engine", choices=["hive", "spark"])
@@ -171,16 +184,15 @@ def main():
     p.add_argument("--queries"); p.add_argument("--timeout", type=int, default=1800); a = p.parse_args()
     out = os.path.abspath(os.path.expanduser(a.out))
     assert CLUSTER or out.startswith(D + "/"), f"the output must be under {D}, which the containers see"
-    assert not (CLUSTER and a.bench == "bigbench"), "the cluster version is for TPC-DS only"
     b = (Tpcds if a.bench == "tpcds" else BigBench)(a, out)
-    layouts = a.layouts.split(","); assert set(layouts) <= set(ALL + ["orc_stats", "parquet_stats"]), layouts  # the 2 ablation layouts are timed only when named
+    layouts = a.layouts.split(","); assert set(layouts) <= set(ALL + ["orc_stats", "parquet_stats", "parquet_codec_only"]), layouts  # these 3 (ablation, encoding test) are timed only when named
     queries = [q for q in (a.queries.split(",") if a.queries else b.queries) if q not in SKIP[a.bench]]; assert set(queries) <= set(b.queries), queries
     events, answers = f"{b.res}/events", f"{out}/answers"
     for d in (events, answers):
         os.makedirs(d, exist_ok=True); os.chmod(d, 0o777)
     os.chmod(b.res, 0o777)
     path = f"{out}/{a.bench}_sf{a.sf}_{a.engine}.jsonl"
-    done = {(r["round"], r["layout"], r["query"]) for r in map(json.loads, open(path)) if r["ok"] and r["same"]} if os.path.exists(path) else set()
+    done = {(r["round"], r["layout"], r["query"]) for r in map(json.loads, open(path)) if good(r)} if os.path.exists(path) else set()
     def clear_events():  # Spark in the container writes them as root
         if CLUSTER:
             shutil.rmtree(events); os.makedirs(events); return
@@ -215,7 +227,7 @@ def main():
                     r = {"bench": a.bench, "sf": a.sf, "engine": a.engine, "round": rnd, "layout": layout, "query": q, "attempt": attempt,
                          "ok": ok, "same": ok and diff is None, "wall_s": round(wall, 3), "start_s": round(min(starts), 3),
                          "cpu_s": s_cpu if a.engine == "spark" else hive_cpu(log), "ml_cpu_s": s_cpu if a.engine == "hive" else None,
-                         "joins": joins, "rows": None if rows is None else len(rows), "diff": diff, "error": None if ok else log[-2000:], "ts": time.time()}
+                         "joins": joins, "rows": None if rows is None else len(rows), "diff": diff, "scores": rows[:4] if ok and a.bench == "bigbench" and q == "q05" else None, "error": None if ok else log[-2000:], "ts": time.time()}
                     with open(path, "a") as f:
                         f.write(json.dumps(r) + "\n")
                     print(f"r{rnd} {layout:16} {q:5} {'ok  ' if r['same'] else 'DIFF' if ok else 'FAIL'} wall {wall:7.1f}s cpu {r['cpu_s'] if r['cpu_s'] is not None else '-'}", flush=True)

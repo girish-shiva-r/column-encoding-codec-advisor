@@ -1,0 +1,90 @@
+orc_codec_lz4            spark ok     hive ok
+orc_codec_none           spark ok     hive ok
+orc_codec_snappy         spark ok     hive ok
+orc_codec_zlib           spark ok     hive ok
+orc_codec_zstd           spark ok     hive error: Error: Error while processing statement: FAILED: Execution Error, return code 2 from org.apache.hadoop.hive.ql.exec.tez.TezTask. Vertex failed, vertexName=Map 1, vertexId=vertex_1798370919446_0
+orc_direct_s             spark ok     hive ok
+parquet_codec_gzip       spark ok     hive ok
+parquet_codec_lz4        spark ok     hive ok
+parquet_codec_none       spark ok     hive ok
+parquet_codec_snappy     spark ok     hive ok
+parquet_codec_zstd       spark ok     hive ok
+parquet_enc_delta        spark ok     hive ok
+parquet_enc_dictionary   spark ok     hive ok
+parquet_enc_plain        spark ok     hive ok
+parquet_mixed            spark ok     hive ok
+{"parquet": {"codecs": ["none", "snappy", "gzip", "zstd", "lz4"], "encodings": ["plain", "dictionary", "delta"], "mixed_per_column": true}, "orc": {"codecs": ["none", "zlib", "snappy", "lz4"], "direct_encoding": true}}
+Copying file://~/bd17/advisor/compat.json to gs://<project-id>-bd17/bigbench_advisor/compat_cluster.json
+  
+
+Copying gs://<project-id>-bd17/bigbench_advisor/compat.json to file:///tmp/compat_pc.json
+  
+
+PC: {'parquet': {'codecs': ['none', 'snappy', 'gzip'], 'encodings': ['plain', 'dictionary', 'delta'], 'mixed_per_column': True}, 'orc': {'codecs': ['none', 'zlib', 'snappy', 'lz4'], 'direct_encoding': True}} 
+cluster: {'parquet': {'codecs': ['none', 'snappy', 'gzip', 'zstd', 'lz4'], 'encodings': ['plain', 'dictionary', 'delta'], 'mixed_per_column': True}, 'orc': {'codecs': ['none', 'zlib', 'snappy', 'lz4'], 'direct_encoding': True}}
+every PC option works on the cluster
+== spark 11:48:40
+q01 same    25.9s rows 3 expected 3 
+q02 same    37.6s rows 30 expected 30 
+q03 same    30.2s rows 100 expected 100 
+q04 same    38.9s rows 1 expected 1 
+q05 same    72.2s rows 7 expected 7 
+q06 same    26.4s rows 100 expected 100 
+q07 same    26.1s rows 10 expected 10 
+q08 same    32.2s rows 1 expected 1 
+q09 same    24.3s rows 1 expected 1 
+q10 same    32.6s rows 277021 expected 277021 
+q11 same    23.3s rows 1 expected 1 
+q12 same    23.4s rows 403 expected 403 
+q13 same    25.8s rows 100 expected 100 
+q14 same    23.7s rows 1 expected 1 
+q15 same    24.4s rows 1 expected 1 
+q16 same    24.1s rows 100 expected 100 
+q17 same    25.5s rows 1 expected 1 
+q18 same    32.7s rows 734 expected 734 
+q19 same    32.0s rows 954 expected 954 
+q20 ran     68.7s rows 37349 expected 37348 
+q21 same    27.8s rows 13 expected 13 
+q22 same    25.3s rows 100 expected 100 
+q23 same    29.1s rows 5 expected 5 
+q24 same    28.3s rows 1 expected 1 
+q25 ran     78.8s rows 51887 expected 51886 
+q26 ran     72.7s rows 4833 expected 4832 
+q27 same    29.5s rows 338 expected 338 
+q28 DIFF    72.9s rows 9008 expected 9008 Precision 0.8702 vs 0.8976; F1-score 0.7230 vs 0.7391
+q29 same    25.1s rows 36 expected 36 
+q30 same    35.6s rows 36 expected 36 
+spark: same 26, DIFF 1, ran 3, FAIL 0, skip 0
+== hive 12:11:38
+q01 same    26.9s rows 3 expected 3 
+q02 same    42.4s rows 30 expected 30 
+q03 same    36.3s rows 100 expected 100 
+q04 same    49.2s rows 1 expected 1 
+q05 same    96.5s rows 7 expected 7 
+q06 same    43.1s rows 100 expected 100 
+q07 same    44.5s rows 10 expected 10 
+q08 same    44.9s rows 1 expected 1 
+q09 same    38.2s rows 1 expected 1 
+q10 same    38.9s rows 277021 expected 277021 
+q11 same    33.3s rows 1 expected 1 
+q12 same    31.9s rows 403 expected 403 
+q13 same    40.9s rows 100 expected 100 
+q14 same    33.9s rows 1 expected 1 
+q15 same    29.6s rows 1 expected 1 
+q16 same    40.4s rows 100 expected 100 
+q17 same    40.2s rows 1 expected 1 
+q18 same    41.0s rows 734 expected 734 
+q19 same    39.7s rows 954 expected 954 
+q20 ran     75.1s rows 37349 expected 37348 
+q21 same    41.5s rows 13 expected 13 
+q22 same    70.9s rows 100 expected 100 
+q23 same    75.6s rows 5 expected 5 
+q24 same    34.7s rows 1 expected 1 
+q25 ran     86.2s rows 51887 expected 51886 
+q26 ran     73.1s rows 4833 expected 4832 
+q27 same    29.5s rows 338 expected 338 
+q28 DIFF    74.9s rows 9008 expected 9008 Precision 0.8702 vs 0.8976; F1-score 0.7230 vs 0.7391
+q29 same    29.1s rows 36 expected 36 
+q30 same    52.8s rows 36 expected 36 
+hive: same 26, DIFF 1, ran 3, FAIL 0, skip 0
+CHECK1_ENDED

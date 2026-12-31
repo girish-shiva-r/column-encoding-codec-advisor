@@ -2,9 +2,9 @@
 # Ablation layouts orc_stats and parquet_stats: the advisor's plan without the workload. Every column counts as read
 # by one query, so the choice uses only the measured sizes and decode times. Run on the master after build_layouts.sh
 # for the same scale factor (it needs its costs.json, disk.txt and parquet_none):
-#   bash bd17/cloud/build_stats.sh gs://<project-id>-bd17 10
+#   bash bd17/cloud/build_stats.sh gs://<project-id>-bd17 10      (BigBench: BENCH=bigbench bash ...)
 set -euo pipefail
-B=${1:?gs:// bucket}; B=${B%/}; SF=${2:?scale factor}; N=tpcds_sf$SF
+B=${1:?gs:// bucket}; B=${B%/}; SF=${2:?scale factor}; N=${BENCH:-tpcds}_sf$SF
 W=~/bd17/$N; H=hdfs:///bd17/$N; L=~/bd17_local/$N; HERE=$(cd "$(dirname "$0")" && pwd); S=$HERE/..; PY=~/pyarrow17/bin/python
 say() { echo "== $(date -u +%FT%TZ) $*"; }
 MBPS=$(awk '/^DISK_MBPS/ {print $2}' "$W/disk.txt"); : "${MBPS:?no disk speed}"

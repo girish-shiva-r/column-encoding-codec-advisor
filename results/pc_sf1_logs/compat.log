@@ -1,0 +1,16 @@
+orc_codec_lz4            spark ok     hive ok
+orc_codec_none           spark ok     hive ok
+orc_codec_snappy         spark ok     hive ok
+orc_codec_zlib           spark ok     hive ok
+orc_codec_zstd           spark ok     hive error: Error: Error while processing statement: FAILED: Execution Error, return code 2 from org.apache.hadoop.hive.ql.exec.tez.TezTask. Vertex failed, vertexName=Map 1, vertexId=vertex_1797951008401_0
+orc_direct_s             spark ok     hive ok
+parquet_codec_gzip       spark ok     hive ok
+parquet_codec_lz4        spark ok     hive error: Error: Error while processing statement: FAILED: Execution Error, return code 2 from org.apache.hadoop.hive.ql.exec.tez.TezTask. Vertex failed, vertexName=Map 1, vertexId=vertex_1797951026591_0
+parquet_codec_none       spark ok     hive ok
+parquet_codec_snappy     spark ok     hive ok
+parquet_codec_zstd       spark ok     hive error: Error: Error while processing statement: FAILED: Execution Error, return code 2 from org.apache.hadoop.hive.ql.exec.tez.TezTask. Vertex failed, vertexName=Map 1, vertexId=vertex_1797951042352_0
+parquet_enc_delta        spark ok     hive ok
+parquet_enc_dictionary   spark ok     hive ok
+parquet_enc_plain        spark ok     hive ok
+parquet_mixed            spark ok     hive ok
+{"parquet": {"codecs": ["none", "snappy", "gzip"], "encodings": ["plain", "dictionary", "delta"], "mixed_per_column": true}, "orc": {"codecs": ["none", "zlib", "snappy", "lz4"], "direct_encoding": true}}

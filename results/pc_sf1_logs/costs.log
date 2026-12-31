@@ -1,0 +1,54 @@
+START tpcds 14:52:39
+call_center               31 columns    0.5s
+catalog_page               9 columns    0.4s
+catalog_returns           27 columns    4.1s
+catalog_sales             34 columns   45.6s
+customer                  18 columns    2.3s
+customer_address          13 columns    0.9s
+customer_demographics      9 columns    7.7s
+date_dim                  28 columns    1.1s
+household_demographics     5 columns    0.1s
+income_band                3 columns    0.0s
+inventory                  4 columns   20.9s
+item                      22 columns    0.8s
+promotion                 19 columns    0.2s
+reason                     3 columns    0.0s
+ship_mode                  6 columns    0.1s
+store                     29 columns    0.2s
+store_returns             20 columns    6.3s
+store_sales               23 columns   67.5s
+time_dim                  10 columns    0.6s
+warehouse                 14 columns    0.1s
+web_page                  14 columns    0.1s
+web_returns               24 columns    2.0s
+web_sales                 34 columns   21.4s
+web_site                  26 columns    0.2s
+24 tables -> /data/advisor/tpcds_sf1_costs.json
+END_COSTS_tpcds exit=0 14:56:00
+START bigbench 14:56:00
+customer                  18 columns    3.1s
+customer_address          13 columns    1.2s
+customer_demographics      9 columns   11.9s
+date_dim                  28 columns    1.9s
+household_demographics     5 columns    0.1s
+income_band                3 columns    0.0s
+item                      22 columns    1.1s
+promotion                 19 columns    0.2s
+reason                     3 columns    0.0s
+ship_mode                  6 columns    0.1s
+store                     29 columns    0.2s
+time_dim                  10 columns    0.6s
+warehouse                 14 columns    0.1s
+web_site                  26 columns    0.2s
+web_page                  14 columns    0.1s
+inventory                  4 columns   47.5s
+store_sales               23 columns   15.2s
+store_returns             20 columns    0.9s
+web_sales                 34 columns   21.0s
+web_returns               24 columns    1.1s
+item_marketprices          6 columns    0.5s
+web_clickstreams           6 columns   22.4s
+product_reviews            8 columns    8.1s
+23 tables -> /data/advisor/bigbench_sf1_costs.json
+END_COSTS_bigbench exit=0 14:58:32
+ALL_COSTS_FINISHED

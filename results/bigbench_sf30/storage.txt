@@ -1,0 +1,12 @@
+base 274 9599604239
+orc_advisor 167 6937998904
+orc_default 167 5487482459
+orc_none 167 7134089040
+orc_snappy 167 6645515454
+parquet_advisor 167 5850821633
+parquet_default 167 14491928165
+parquet_none 167 14811186050
+parquet_snappy 167 9620771537
+orc_stats - 6680552000
+parquet_stats - 6217281136
+parquet_codec_only - 7054635463

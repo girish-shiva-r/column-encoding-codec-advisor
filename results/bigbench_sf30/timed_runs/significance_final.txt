@@ -1,0 +1,17 @@
+engine advisor          baseline           n speedup  wins      r        p   p_holm
+hive   orc_advisor      orc_stats         30   0.989    13  -0.22     0.31        1
+hive   orc_advisor      orc_snappy        30   0.995    11  -0.21     0.32        1
+hive   parquet_advisor  parquet_none      30   0.993    12  -0.20     0.35        1
+hive   parquet_advisor  parquet_default   30   0.996    14  -0.18     0.39        1
+hive   parquet_advisor  parquet_snappy    30   0.998    14   0.08      0.7        1
+hive   orc_advisor      orc_default       30   0.997    12  -0.02     0.92        1
+hive   orc_advisor      orc_none          30   0.997    13  -0.02     0.92        1
+hive   parquet_advisor  parquet_stats     30   0.991    12  -0.01     0.98        1
+spark  orc_advisor      orc_snappy        30   1.035    24   0.78  7.1e-05  0.00056
+spark  orc_advisor      orc_default       30   1.021    23   0.67  0.00087   0.0061
+spark  parquet_advisor  parquet_snappy    30   1.024    22   0.66  0.00095   0.0061
+spark  parquet_advisor  parquet_none      30   1.020    20   0.58   0.0043    0.022
+spark  parquet_advisor  parquet_default   30   1.004    18   0.34     0.11     0.44
+spark  orc_advisor      orc_stats         30   1.000    15   0.21     0.33     0.99
+spark  orc_advisor      orc_none          30   0.993    13  -0.15     0.48     0.99
+spark  parquet_advisor  parquet_stats     30   1.002    16  -0.00        1        1

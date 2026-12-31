@@ -1,0 +1,7 @@
+Engine,Format,Codec setting,Time saved against none,Queries faster,Queries,p
+hive,orc,default,-3.0%,20,102,6.2e-12
+hive,orc,snappy,-1.2%,31,102,2e-05
+hive,parquet,snappy,+1.6%,63,102,0.026
+spark,orc,default,-8.9%,19,102,1.6e-10
+spark,orc,snappy,-3.5%,29,102,8.7e-05
+spark,parquet,snappy,-2.3%,38,102,0.0083

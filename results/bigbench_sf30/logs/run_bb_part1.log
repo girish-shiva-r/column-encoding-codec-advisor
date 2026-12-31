@@ -1,0 +1,56 @@
+== 2026-12-27T12:41:47Z Rehearsal started (scale factor 1)
+r1 orc_advisor      q05   ok   wall    77.2s cpu 90.499149101
+r1 orc_advisor      q18   ok   wall    36.1s cpu 20.946904035
+r1 orc_advisor      q30   ok   wall    39.9s cpu 51.682954938
+r1 orc_stats        q05   ok   wall    75.2s cpu 87.470201389
+r1 orc_stats        q18   ok   wall    34.4s cpu 21.762434286
+r1 orc_stats        q30   ok   wall    41.7s cpu 50.312138121
+r1 parquet_advisor  q05   ok   wall    82.7s cpu 83.79116999
+r1 parquet_advisor  q18   ok   wall    35.1s cpu 20.194186644
+r1 parquet_advisor  q30   ok   wall    42.5s cpu 54.43108268
+TIMED_RUN_ENDED bigbench spark: 0 queries still wrong or failed after a second try
+r1 orc_advisor      q05   ok   wall   104.0s cpu 230.48
+r1 orc_advisor      q18   ok   wall    48.4s cpu 79.12
+r1 orc_advisor      q30   ok   wall    58.2s cpu 138.22
+r1 orc_stats        q05   ok   wall   102.3s cpu 235.18
+r1 orc_stats        q18   ok   wall    51.9s cpu 83.92
+r1 orc_stats        q30   ok   wall    58.3s cpu 131.49
+r1 parquet_advisor  q05   ok   wall   103.7s cpu 93.58
+r1 parquet_advisor  q18   ok   wall    45.6s cpu 45.55
+r1 parquet_advisor  q30   ok   wall    54.3s cpu 69.58
+TIMED_RUN_ENDED bigbench hive: 0 queries still wrong or failed after a second try
+== 2026-12-27T13:28:02Z Rehearsal finished
+== 2026-12-27T13:28:02Z Building our layouts at scale factor 30
+== 2026-12-27T14:09:38Z All 10 layouts are built and backed up
+== 2026-12-27T14:09:38Z Timed rounds started: 3 rounds, 10 layouts, 1800 runs
+== 2026-12-27T14:09:38Z round 1 spark
+r1 orc_advisor      q01   ok   wall    36.7s cpu 44.938275393
+r1 orc_advisor      q02   ok   wall   162.8s cpu 1665.279273036
+r1 orc_advisor      q03   ok   wall    87.8s cpu 319.252649584
+r1 orc_advisor      q04   ok   wall   124.0s cpu 742.067280028
+r1 orc_advisor      q05   ok   wall    94.1s cpu 237.602315249
+r1 orc_advisor      q06   ok   wall    49.4s cpu 137.43907967
+r1 orc_advisor      q07   ok   wall    31.4s cpu 19.309544992
+r1 orc_advisor      q08   ok   wall    62.3s cpu 161.608029112
+r1 orc_advisor      q09   ok   wall    35.3s cpu 37.196087985
+r1 orc_advisor      q10   ok   wall    61.4s cpu 259.340435844
+r1 orc_advisor      q11   ok   wall    28.0s cpu 22.598055125
+r1 orc_advisor      q12   ok   wall    28.5s cpu 12.632317302
+r1 orc_advisor      q13   ok   wall    39.2s cpu 64.021579773
+r1 orc_advisor      q14   ok   wall    30.8s cpu 16.368738593
+r1 orc_advisor      q15   ok   wall    32.9s cpu 18.57627994
+r1 orc_advisor      q16   ok   wall    39.5s cpu 56.726584918
+r1 orc_advisor      q17   ok   wall    35.3s cpu 24.989825956
+r1 orc_advisor      q18   ok   wall    76.0s cpu 375.343258067
+r1 orc_advisor      q19   ok   wall    59.6s cpu 43.576654677
+r1 orc_advisor      q20   ok   wall    86.2s cpu 164.026127814
+r1 orc_advisor      q21   ok   wall    38.1s cpu 54.566762562
+r1 orc_advisor      q22   ok   wall    36.6s cpu 51.133960432
+r1 orc_advisor      q23   ok   wall    41.1s cpu 59.373576481
+r1 orc_advisor      q24   ok   wall    32.1s cpu 18.129334045
+r1 orc_advisor      q25   ok   wall    95.9s cpu 207.541808561
+r1 orc_advisor      q26   ok   wall    81.9s cpu 137.673210701
+r1 orc_advisor      q27   ok   wall    37.6s cpu 54.501449195
+r1 orc_advisor      q28   ok   wall    87.7s cpu 313.701415093
+r1 orc_advisor      q29   ok   wall    37.5s cpu 64.818962972
+r1 orc_advisor      q30   ok   wall   141.4s cpu 1215.284223266

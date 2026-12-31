@@ -42,6 +42,9 @@ space for speed. All 3,816 timed runs gave accepted answers. Details, tables and
 | `bd17/tpcds_queries/` | The 103 TPC-DS query files used (q72 is skipped in the timed runs) |
 | `results/tpcds_sf10/` | TPC-DS SF10 timed results, advisor inputs and plans, storage sizes ([its README](results/tpcds_sf10/README.md)) |
 | `results/bucket/` | Every other small file from the project's Cloud Storage bucket: cluster logs, codec checks, reference answers, layout manifests, answer checks, SF1 advisor files ([its README](results/bucket/README.md)) |
+| `results/bigbench_sf30/` | BigBench SF30: every timed run, the encoding test, logs, sizes, result tables and figures ([its README](results/bigbench_sf30/README.md)) |
+| `results/pc_sf1_logs/` | Logs of the layout builds, correctness checks and cost measurement on the PC |
+| `bd17/analysis/` | Scripts that turn the raw runs into the tables and figures of the report |
 | `docs/` | Report, BigBench progress log |
 | `BD-17 implementation plan.md`, `Plan - Person 1 BigBench.md`, `Plan - Person 2 TPC-DS.md` | The plans the work followed, with progress notes |
 | `Paper_Notes.md` | Notes on the base paper |
@@ -81,6 +84,7 @@ python3 bd17/significance.py --metric query results/tpcds_sf10/timed_runs/*.json
 
 ## BigBench licence note
 
-The BigBench (TPCx-BB) kit, its queries, generated data and results are not in this repository because of the kit's
-licence. `docs/bigbench_progress.md` records what was run. Our workloads are derived from TPC-DS and TPCx-BB; the
+The BigBench (TPCx-BB) kit, its data generator, its queries, the generated data and the query answers are not in this
+repository because of the kit's licence. Our own measurements (run times, CPU times, sizes, logs) are in
+`results/bigbench_sf30/`, and `docs/bigbench_progress.md` records what was run. Our workloads are derived from TPC-DS and TPCx-BB; the
 results are not comparable to published TPC Benchmark Results, as they do not follow the full TPC specifications.

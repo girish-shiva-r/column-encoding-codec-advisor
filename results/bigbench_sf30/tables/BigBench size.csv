@@ -1,0 +1,12 @@
+Layout,GB,Against the smallest of the paper's 3
+orc_default,5.49,+0.0%
+orc_none,7.13,+30.0%
+orc_snappy,6.65,+21.1%
+orc_advisor,6.94,+26.4%
+orc_stats,6.68,+21.7%
+parquet_default,14.49,+50.6%
+parquet_none,14.81,+54.0%
+parquet_snappy,9.62,+0.0%
+parquet_advisor,5.85,-39.2%
+parquet_stats,6.22,-35.4%
+parquet_codec_only,7.05,-26.7%

@@ -1,0 +1,27 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/22 16:50:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+customer                    542,246 rows
+customer_address            271,124 rows
+customer_demographics     1,920,800 rows
+date_dim                    109,573 rows
+household_demographics        7,200 rows
+income_band                      20 rows
+item                         97,605 rows
+promotion                     2,817 rows
+reason                          329 rows
+ship_mode                        20 rows
+store                            66 rows
+time_dim                     86,400 rows
+warehouse                        16 rows
+web_site                         30 rows
+web_page                        563 rows
+inventory                407,594,722 rows
+store_sales              28,691,178 rows
+store_returns             1,623,584 rows
+web_sales                28,685,263 rows
+web_returns               1,628,434 rows
+item_marketprices           488,021 rows
+web_clickstreams         290,825,953 rows
+product_reviews             526,287 rows
+bigbench sf30: 23 tables loaded

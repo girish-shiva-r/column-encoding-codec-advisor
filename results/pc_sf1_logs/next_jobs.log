@@ -1,0 +1,65 @@
+== whole 18:39:29
+store_sales               23 columns 100% of rows   51.7s
+inventory                  4 columns 100% of rows   17.4s
+web_sales                 34 columns 100% of rows   17.2s
+3 tables -> /data/advisor/tiny/big3_full.json
+== sample 18:41:05
+store_sales               23 columns  26% of rows   14.4s
+inventory                  4 columns  14% of rows    2.7s
+web_sales                 34 columns 100% of rows   17.3s
+3 tables -> /data/advisor/tiny/big3_sample.json
+SAMPLE_ENDED
+== profile TPC size 10 18:41:42
+call_center                      24 rows  31 columns    0.1s
+catalog_page                  12000 rows   9 columns    0.0s
+catalog_returns             1441224 rows  27 columns    2.4s
+catalog_sales              14401261 rows  34 columns   32.6s
+customer                     500000 rows  18 columns    0.5s
+customer_address             250000 rows  13 columns    0.2s
+customer_demographics       1920800 rows   9 columns    0.5s
+date_dim                      73049 rows  28 columns    0.1s
+household_demographics         7200 rows   5 columns    0.0s
+income_band                      20 rows   3 columns    0.0s
+inventory                 133110000 rows   4 columns   11.6s
+item                         102000 rows  22 columns    0.2s
+promotion                       500 rows  19 columns    0.0s
+reason                           45 rows   3 columns    0.0s
+ship_mode                        20 rows   6 columns    0.0s
+store                           102 rows  29 columns    0.0s
+store_returns               2877532 rows  20 columns    3.7s
+store_sales                28800991 rows  23 columns   45.9s
+time_dim                      86400 rows  10 columns    0.1s
+warehouse                        10 rows  14 columns    0.0s
+web_page                        200 rows  14 columns    0.0s
+web_returns                  719222 rows  24 columns    1.3s
+web_sales                   7197566 rows  34 columns   15.7s
+web_site                         42 rows  26 columns    0.0s
+24 tables, 425 columns -> /data/profiles/tpcds_sf10.json
+exit 0
+== profile BigBench size 30 18:43:48
+customer                     542246 rows  18 columns    1.3s
+customer_address             271124 rows  13 columns    0.2s
+customer_demographics       1920800 rows   9 columns    0.8s
+date_dim                     109573 rows  28 columns    0.1s
+household_demographics         7200 rows   5 columns    0.0s
+income_band                      20 rows   3 columns    0.0s
+item                          97605 rows  22 columns    0.2s
+promotion                      2817 rows  19 columns    0.0s
+reason                          329 rows   3 columns    0.0s
+ship_mode                        20 rows   6 columns    0.0s
+store                            66 rows  29 columns    0.0s
+time_dim                      86400 rows  10 columns    0.0s
+warehouse                        16 rows  14 columns    0.0s
+web_site                         30 rows  26 columns    0.0s
+web_page                        563 rows  14 columns    0.0s
+inventory                 407594722 rows   4 columns   37.4s
+store_sales                28691178 rows  23 columns   39.8s
+store_returns               1623584 rows  20 columns    1.3s
+web_sales                  28685263 rows  34 columns   60.6s
+web_returns                 1628434 rows  24 columns    1.6s
+item_marketprices            488021 rows   6 columns    0.2s
+web_clickstreams          290825953 rows   6 columns   64.4s
+product_reviews              526287 rows   8 columns    6.1s
+23 tables, 344 columns -> /data/profiles/bigbench_sf30.json
+exit 0 18:47:41
+JOBS_ENDED

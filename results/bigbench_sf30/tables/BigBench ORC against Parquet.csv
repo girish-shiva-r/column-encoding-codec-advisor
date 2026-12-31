@@ -1,0 +1,7 @@
+Engine,Configuration,"ORC, s","Parquet, s",ORC saves,Queries ORC won,Queries,p
+hive,default,"3,563","4,280",+16.8%,16,30,0.2
+hive,none,"3,547","4,379",+19.0%,15,30,0.21
+hive,snappy,"3,508","4,439",+21.0%,18,30,0.1
+spark,default,"1,466","1,430",-2.5%,9,30,0.05
+spark,none,"1,399","1,453",+3.7%,19,30,0.017
+spark,snappy,"1,478","1,447",-2.1%,13,30,0.05

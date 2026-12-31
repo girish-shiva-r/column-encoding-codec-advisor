@@ -1,0 +1,22 @@
+ORC codecs: {'customer': 'snappy', 'customer_address': 'snappy', 'customer_demographics': 'none', 'date_dim': 'snappy', 'household_demographics': 'none', 'income_band': 'none', 'item': 'snappy', 'promotion': 'snappy', 'reason': 'snappy', 'ship_mode': 'none', 'store': 'lz4', 'time_dim': 'zlib', 'warehouse': 'lz4', 'web_site': 'none', 'web_page': 'snappy', 'inventory': 'snappy', 'store_sales': 'lz4', 'store_returns': 'lz4', 'web_sales': 'lz4', 'web_returns': 'none', 'item_marketprices': 'none', 'web_clickstreams': 'none', 'product_reviews': 'snappy'}
+== 2026-12-27T14:01:38Z orc_stats
+orc_stats: 23 tables, 167 files, 6680.6 MB
+== 2026-12-27T14:04:00Z parquet_stats
+parquet_advisor: 23 tables, 167 files, 6217.3 MB
+== 2026-12-27T14:07:57Z backup
+		Bytes Copied=6680552000
+Copying file://~/bd17_local/bigbench_sf30/orc_stats.bucket.json to gs://<project-id>-bd17/bigbench_sf30/orc_stats/manifest.json
+  
+
+		Bytes Copied=6217281136
+Copying file://~/bd17_local/bigbench_sf30/parquet_stats.bucket.json to gs://<project-id>-bd17/bigbench_sf30/parquet_stats/manifest.json
+  
+
+Copying file://~/bd17/bigbench_sf30/reads_stats.json to gs://<project-id>-bd17/bigbench_sf30/advisor/reads_stats.json
+Copying file://~/bd17/bigbench_sf30/plan_stats.json to gs://<project-id>-bd17/bigbench_sf30/advisor/plan_stats.json
+  
+
+
+Average throughput: 2.2MiB/s
+parquet columns that differ from the advisor: 208; ORC tables with another codec: 9
+== 2026-12-27T14:09:36Z STATS_ENDED ok

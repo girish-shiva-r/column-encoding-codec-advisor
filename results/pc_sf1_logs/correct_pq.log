@@ -1,0 +1,186 @@
+== TPC-DS Spark 16:58:36
+spark: 103/103 queries ran
+Spark advisor vs Spark base: 103 of 103 same {}
+== trial Hive TPC-DS 17:00:11
+q3    same hive     89 / spark     89 rows     6.0s
+q54   same hive      1 / spark      1 rows   202.3s
+q64   same hive      2 / spark      2 rows    22.9s
+hive: 3/3 queries gave the same result as Spark (map joins false)
+== trial BigBench spark 17:05:13
+q06 same     8.7s rows 100 expected 100 
+q30 same    10.9s rows 36 expected 36 
+spark: same 2, DIFF 0, ran 0, FAIL 0, skip 0
+== trial BigBench hive 17:05:40
+q06 same     7.1s rows 100 expected 100 
+q30 same    17.4s rows 36 expected 36 
+hive: same 2, DIFF 0, ran 0, FAIL 0, skip 0
+== full TPC-DS Hive, all but q72 17:06:39
+q1    same hive    100 / spark    100 rows     3.4s
+q2    same hive   2513 / spark   2513 rows     9.1s
+q3    same hive     89 / spark     89 rows     5.1s
+q4    same hive      6 / spark      6 rows    25.9s
+q5    same hive    100 / spark    100 rows    13.3s
+q6    same hive     46 / spark     46 rows     9.2s
+q7    same hive    100 / spark    100 rows    12.4s
+q8    same hive      5 / spark      5 rows     6.1s
+q9    same hive      1 / spark      1 rows     6.7s
+q10   same hive      6 / spark      6 rows    10.5s
+q11   same hive     90 / spark     90 rows    13.7s
+q12   same hive    100 / spark    100 rows     3.5s
+q13   same hive      1 / spark      1 rows     5.4s
+q14a  same hive    100 / spark    100 rows    57.4s
+q14b  same hive    100 / spark    100 rows    38.8s
+q15   same hive    100 / spark    100 rows     4.5s
+q16   same hive      1 / spark      1 rows     6.4s
+q17   same hive      0 / spark      0 rows     8.6s
+q18   same hive    100 / spark    100 rows     8.9s
+q19   same hive    100 / spark    100 rows     7.4s
+q20   same hive    100 / spark    100 rows     4.8s
+q21   same hive    100 / spark    100 rows    13.8s
+q22   same hive    100 / spark    100 rows    20.8s
+q23a  same hive      1 / spark      1 rows    23.4s
+q23b  same hive      4 / spark      4 rows    23.0s
+q24a  same hive     10 / spark     10 rows    11.6s
+q24b  same hive      1 / spark      1 rows    11.0s
+q25   same hive      1 / spark      1 rows     9.0s
+q26   same hive    100 / spark    100 rows     7.8s
+q27   same hive    100 / spark    100 rows     7.9s
+q28   same hive      1 / spark      1 rows     5.2s
+q29   same hive      1 / spark      1 rows     9.5s
+q30   same hive    100 / spark    100 rows     3.5s
+q31   same hive     44 / spark     44 rows    16.2s
+q32   same hive      1 / spark      1 rows     5.8s
+q33   same hive    100 / spark    100 rows     9.6s
+q34   same hive    223 / spark    223 rows     5.7s
+q35   same hive    100 / spark    100 rows    10.5s
+q36   same hive    100 / spark    100 rows     7.5s
+q37   same hive      1 / spark      1 rows     6.8s
+q38   same hive      1 / spark      1 rows     8.9s
+q39a  same hive    243 / spark    243 rows    28.1s
+q39b  same hive     14 / spark     14 rows    27.2s
+q40   same hive    100 / spark    100 rows     6.9s
+q41   same hive      4 / spark      4 rows     1.9s
+q42   same hive     10 / spark     10 rows     4.8s
+q43   same hive      6 / spark      6 rows     5.4s
+q44   same hive     10 / spark     10 rows   517.1s
+q45   same hive     19 / spark     19 rows     6.1s
+q46   same hive    100 / spark    100 rows    10.8s
+q47   same hive    100 / spark    100 rows     9.4s
+q48   same hive      1 / spark      1 rows     5.9s
+q49   same hive     34 / spark     34 rows     7.6s
+q50   same hive      6 / spark      6 rows     7.4s
+q51   same hive    100 / spark    100 rows    10.7s
+q52   same hive    100 / spark    100 rows     5.0s
+q53   same hive    100 / spark    100 rows     5.7s
+q54   same hive      1 / spark      1 rows   217.7s
+q55   same hive    100 / spark    100 rows     5.4s
+q56   same hive    100 / spark    100 rows    12.2s
+q57   same hive    100 / spark    100 rows     6.5s
+q58   same hive      5 / spark      5 rows    15.7s
+q59   same hive    100 / spark    100 rows     6.6s
+q60   same hive    100 / spark    100 rows    10.3s
+q61   same hive      1 / spark      1 rows    10.4s
+q62   same hive    100 / spark    100 rows     3.8s
+q63   same hive    100 / spark    100 rows     5.6s
+q64   same hive      2 / spark      2 rows    23.1s
+q65   same hive    100 / spark    100 rows     7.9s
+q66   same hive      5 / spark      5 rows     8.2s
+q67   same hive    100 / spark    100 rows    13.7s
+q68   same hive    100 / spark    100 rows     8.2s
+q69   same hive    100 / spark    100 rows    10.2s
+q70   same hive      3 / spark      3 rows     7.2s
+q71   same hive   1031 / spark   1031 rows     9.0s
+q73   same hive      1 / spark      1 rows     5.3s
+q74   same hive     92 / spark     92 rows    11.8s
+q75   same hive    100 / spark    100 rows    24.0s
+q76   same hive    100 / spark    100 rows     4.3s
+q77   same hive     44 / spark     44 rows    17.8s
+q78   same hive      0 / spark      0 rows    24.0s
+q79   same hive    100 / spark    100 rows     7.5s
+q80   same hive    100 / spark    100 rows    24.5s
+q81   same hive    100 / spark    100 rows     3.7s
+q82   same hive      2 / spark      2 rows     7.8s
+q83   same hive     24 / spark     24 rows     5.9s
+q84   same hive     16 / spark     16 rows     4.8s
+q85   same hive      1 / spark      1 rows     5.0s
+q86   same hive    100 / spark    100 rows     3.0s
+q87   same hive      1 / spark      1 rows     8.8s
+q88   same hive      1 / spark      1 rows    39.0s
+q89   same hive    100 / spark    100 rows     5.9s
+q90   same hive      1 / spark      1 rows     3.4s
+q91   same hive      2 / spark      2 rows     3.5s
+q92   same hive      1 / spark      1 rows     4.1s
+q93   same hive    100 / spark    100 rows     7.2s
+q94   same hive      1 / spark      1 rows     4.3s
+q95   same hive      1 / spark      1 rows    14.0s
+q96   same hive      1 / spark      1 rows     4.8s
+q97   same hive      1 / spark      1 rows     8.2s
+q98   same hive   2521 / spark   2521 rows     7.2s
+q99   same hive     90 / spark     90 rows     5.1s
+hive: 102/102 queries gave the same result as Spark (map joins false)
+== full BigBench spark 17:39:55
+q01 same     7.7s rows 3 expected 3 
+q02 same    12.8s rows 30 expected 30 
+q03 same     8.4s rows 100 expected 100 
+q04 same     9.3s rows 1 expected 1 
+q05 same    17.5s rows 7 expected 7 
+q06 same     8.2s rows 100 expected 100 
+q07 same     7.7s rows 10 expected 10 
+q08 same     9.0s rows 1 expected 1 
+q09 same     6.9s rows 1 expected 1 
+q10 same    10.7s rows 277021 expected 277021 
+q11 same     7.1s rows 1 expected 1 
+q12 same     6.7s rows 403 expected 403 
+q13 same     8.0s rows 100 expected 100 
+q14 same     6.8s rows 1 expected 1 
+q15 same     7.0s rows 1 expected 1 
+q16 same     7.0s rows 100 expected 100 
+q17 same     7.2s rows 1 expected 1 
+q18 same     9.0s rows 734 expected 734 
+q19 same     7.9s rows 954 expected 954 
+q20 ran     15.7s rows 37349 expected 37348 
+q21 same     7.2s rows 13 expected 13 
+q22 same     7.1s rows 100 expected 100 
+q23 same     8.0s rows 5 expected 5 
+q24 same     7.6s rows 1 expected 1 
+q25 ran     17.2s rows 51887 expected 51886 
+q26 ran     14.9s rows 4833 expected 4832 
+q27 same     9.4s rows 338 expected 338 
+q28 DIFF    19.8s rows 9008 expected 9008 Precision 0.8702 vs 0.8976; F1-score 0.7230 vs 0.7391
+q29 same     7.7s rows 36 expected 36 
+q30 same    11.1s rows 36 expected 36 
+spark: same 26, DIFF 1, ran 3, FAIL 0, skip 0
+== full BigBench hive 17:45:29
+q01 same     3.6s rows 3 expected 3 
+q02 same    11.9s rows 30 expected 30 
+q03 same     8.5s rows 100 expected 100 
+q04 same    15.6s rows 1 expected 1 
+q05 same    32.2s rows 7 expected 7 
+q06 same     7.0s rows 100 expected 100 
+q07 same     6.4s rows 10 expected 10 
+q08 same    12.2s rows 1 expected 1 
+q09 same     4.0s rows 1 expected 1 
+q10 same    10.3s rows 277021 expected 277021 
+q11 same     4.0s rows 1 expected 1 
+q12 same     3.3s rows 403 expected 403 
+q13 same     5.6s rows 100 expected 100 
+q14 same     3.9s rows 1 expected 1 
+q15 same     3.1s rows 1 expected 1 
+q16 same     5.9s rows 100 expected 100 
+q17 same     5.6s rows 1 expected 1 
+q18 same     7.6s rows 734 expected 734 
+q19 FAIL     4.5s rows None expected None 
+q20 ran     19.7s rows 37349 expected 37348 
+q21 same     7.0s rows 13 expected 13 
+q22 same    25.1s rows 100 expected 100 
+q23 same    27.8s rows 5 expected 5 
+q24 same     5.3s rows 1 expected 1 
+q25 ran     21.2s rows 51887 expected 51886 
+q26 ran     17.5s rows 4833 expected 4832 
+q27 same     6.3s rows 338 expected 338 
+q28 DIFF    29.7s rows 9008 expected 9008 Precision 0.8702 vs 0.8976; F1-score 0.7230 vs 0.7391
+q29 same     4.2s rows 36 expected 36 
+q30 same    18.5s rows 36 expected 36 
+hive: same 25, DIFF 1, ran 3, FAIL 1, skip 0
+== end 17:52:35
+ALL_CORRECT_ENDED
