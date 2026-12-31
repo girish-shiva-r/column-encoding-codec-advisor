@@ -1,0 +1,88 @@
+{
+ "parquet": {
+  "codecs": [
+   "none",
+   "snappy",
+   "gzip",
+   "zstd",
+   "lz4"
+  ],
+  "encodings": [
+   "plain",
+   "dictionary",
+   "delta"
+  ],
+  "mixed_per_column": true
+ },
+ "orc": {
+  "codecs": [
+   "none",
+   "zlib",
+   "snappy",
+   "lz4"
+  ],
+  "direct_encoding": true
+ },
+ "detail": {
+  "orc_codec_lz4": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "orc_codec_none": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "orc_codec_snappy": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "orc_codec_zlib": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "orc_codec_zstd": {
+   "spark": "ok",
+   "hive": "error: Error: Error while processing statement: FAILED: Execution Error, return code 2 from org.apache.hadoop.hive.ql.exec.tez.TezTask. Vertex failed, vertexName=Map 1, vertexId=vertex_1798274777227_0110_1_00, diagnostics=[Vertex vertex_1798274777227_0110_1_00 [Map 1] killed/failed due to:ROOT_INPUT_INIT_F"
+  },
+  "orc_direct_s": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "parquet_codec_gzip": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "parquet_codec_lz4": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "parquet_codec_none": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "parquet_codec_snappy": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "parquet_codec_zstd": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "parquet_enc_delta": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "parquet_enc_dictionary": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "parquet_enc_plain": {
+   "spark": "ok",
+   "hive": "ok"
+  },
+  "parquet_mixed": {
+   "spark": "ok",
+   "hive": "ok"
+  }
+ }
+}

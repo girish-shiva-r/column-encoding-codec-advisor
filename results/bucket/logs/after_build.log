@@ -1,0 +1,15 @@
+== 2026-12-27T12:07:53Z timed sample on spark: queries q3,q7,q19,q42,q64,q93, 8 layouts
+== 2026-12-27T12:47:15Z timed sample spark ended: TIMED_RUN_ENDED tpcds spark: 0 queries still wrong or failed after a second try
+== 2026-12-27T12:47:15Z timed sample on hive: queries q3,q7,q19,q42,q64,q93, 8 layouts
+== 2026-12-27T12:47:15Z timed sample hive ended: TIMED_RUN_ENDED tpcds hive: 0 queries still wrong or failed after a second try
+== 2026-12-27T12:47:19Z estimate: hive 154s/query, 48/48 ok: round of 8 layouts ~34.5h, 4 layouts ~17.3h; spark 70s/query, 48/48 ok: round of 8 layouts ~15.7h, 4 layouts ~7.9h
+== 2026-12-27T12:47:19Z building the ablation layouts orc_stats, parquet_stats
+== 2026-12-27T13:00:05Z ablation build: parquet columns that differ from the advisor: 153; ORC tables with another codec: 6 == 2026-12-27T13:00:05Z STATS_ENDED ok 
+== 2026-12-27T13:00:05Z timed round1_core on spark: orc_default,parquet_default,orc_advisor,parquet_advisor,orc_stats,parquet_stats
+== 2026-12-28T01:31:42Z timed round1_core on spark ended: TIMED_RUN_ENDED tpcds spark: 0 queries still wrong or failed after a second try
+== 2026-12-28T01:31:42Z timed round1_core on hive: orc_default,parquet_default,orc_advisor,parquet_advisor
+== 2026-12-28T19:50:48Z timed round1_core on hive ended: TIMED_RUN_ENDED tpcds hive: 0 queries still wrong or failed after a second try
+== 2026-12-28T19:50:49Z timed round1_rest on spark: orc_none,parquet_none,orc_snappy,parquet_snappy
+== 2026-12-29T04:02:05Z timed round1_rest on spark ended: TIMED_RUN_ENDED tpcds spark: 0 queries still wrong or failed after a second try
+== 2026-12-29T04:02:05Z timed round1_rest on hive: orc_none,parquet_none,orc_snappy,parquet_snappy
+== 2026-12-29T22:06:53Z timed round1_rest on hive ended: TIMED_RUN_ENDED tpcds hive: 0 queries still wrong or failed after a second try

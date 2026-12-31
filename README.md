@@ -41,6 +41,7 @@ space for speed. All 3,816 timed runs gave accepted answers. Details, tables and
 | `bd17/cloud/` | Google Cloud / Dataproc scripts: project setup, cluster, HDFS loading, layout builds, unattended run chain with phone alerts |
 | `bd17/tpcds_queries/` | The 103 TPC-DS query files used (q72 is skipped in the timed runs) |
 | `results/tpcds_sf10/` | TPC-DS SF10 timed results, advisor inputs and plans, storage sizes ([its README](results/tpcds_sf10/README.md)) |
+| `results/bucket/` | Every other small file from the project's Cloud Storage bucket: cluster logs, codec checks, reference answers, layout manifests, answer checks, SF1 advisor files ([its README](results/bucket/README.md)) |
 | `docs/` | Report, BigBench progress log |
 | `BD-17 implementation plan.md`, `Plan - Person 1 BigBench.md`, `Plan - Person 2 TPC-DS.md` | The plans the work followed, with progress notes |
 | `Paper_Notes.md` | Notes on the base paper |

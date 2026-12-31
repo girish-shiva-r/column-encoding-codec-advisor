@@ -1,0 +1,254 @@
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.11-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /home/deepakel176/pyarrow17/bin/python3
+
+/home/deepakel176/pyarrow17/bin/python: No module named pip
+== 2026-12-26T08:50:18Z codec check
+Traceback (most recent call last):
+  File "/home/deepakel176/bd/bd17/compat_check.py", line 84, in <module>
+    assert ok and "JSON" in out, err[-3000:]
+                  ^^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+ModuleNotFoundError: No module named 'pyarrow'
+
+CODEC CHECK FAILED
+== 2026-12-26T08:50:45Z pilot
+Copying gs://bd-17-518713-bd17/tpcds_sf1/base/manifest.json to file:///home/deepakel176/bd17/base/manifest.json
+  
+
+== 2026-12-26T08:50:46Z versions
+   /___/ .__/\_,_/_/ /_/\_\   version 3.5.3
+Hive 3.1.3
+== 2026-12-26T08:50:58Z spark
+q1    ok     100 rows   15.96s
+q2    ok    2513 rows   18.13s
+q3    ok      89 rows    4.79s
+q4    ok       6 rows   29.32s
+q5    ok     100 rows   11.75s
+q6    ok      46 rows    6.46s
+q7    ok     100 rows    5.71s
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+q8    ok       5 rows    5.87s
+q9    ok       1 rows    8.65s
+q10   ok       6 rows    8.59s
+q11   ok      90 rows   11.47s
+q12   ok     100 rows    3.67s
+q13   ok       1 rows    6.03s
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+q14a  ok     100 rows   28.96s
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+q14b  ok     100 rows   21.85s
+q15   ok     100 rows    3.18s
+q16   ok       1 rows    5.97s
+q17   ok       0 rows    9.02s
+q18   ok     100 rows    7.74s
+q19   ok     100 rows    3.99s
+q20   ok     100 rows    3.81s
+q21   ok     100 rows    4.27s
+q22   ok     100 rows    7.16s
+q23a  ok       1 rows   16.72s
+q23b  ok       4 rows   16.63s
+q24a  ok      10 rows   10.71s
+q24b  ok       1 rows    8.95s
+q25   ok       1 rows    9.93s
+q26   ok     100 rows    3.63s
+q27   ok     100 rows    5.56s
+q28   ok       1 rows    9.52s
+q29   ok       1 rows    6.13s
+q30   ok     100 rows    2.06s
+q31   ok      44 rows    6.03s
+q32   ok       1 rows    2.67s
+q33   ok     100 rows    4.04s
+q34   ok     223 rows    2.32s
+q35   ok     100 rows    5.16s
+q36   ok     100 rows    3.15s
+q37   ok       1 rows    4.62s
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+q38   ok       1 rows    3.98s
+q39a  ok     243 rows    5.55s
+q39b  ok      14 rows    3.96s
+q40   ok     100 rows    2.30s
+q41   ok       4 rows    1.14s
+q42   ok      10 rows    1.60s
+q43   ok       6 rows    2.42s
+q44   ok      10 rows    3.84s
+q45   ok      19 rows    1.93s
+q46   ok     100 rows    2.77s
+q47   ok     100 rows    7.71s
+q48   ok       1 rows    3.09s
+q49   ok      34 rows    4.77s
+q50   ok       6 rows    3.54s
+q51   ok     100 rows   10.17s
+q52   ok     100 rows    1.89s
+q53   ok     100 rows    2.34s
+q54   ok       1 rows    4.78s
+q55   ok     100 rows    2.00s
+q56   ok     100 rows    4.35s
+q57   ok     100 rows    5.04s
+q58   ok       5 rows    4.37s
+q59   ok     100 rows    3.42s
+q60   ok     100 rows    4.14s
+q61   ok       1 rows    4.31s
+q62   ok     100 rows    2.22s
+q63   ok     100 rows    2.32s
+q64   ok       2 rows    9.83s
+q65   ok     100 rows    3.66s
+q66   ok       5 rows    4.43s
+q67   ok     100 rows   12.06s
+q68   ok     100 rows    2.42s
+q69   ok     100 rows    4.20s
+q70   ok       3 rows    4.01s
+q71   ok    1031 rows    3.18s
+q72   ok     100 rows   43.74s
+q73   ok       1 rows    2.38s
+q74   ok      92 rows    5.26s
+q75   ok     100 rows    8.21s
+q76   ok     100 rows    3.30s
+q77   ok      44 rows    4.59s
+q78   ok       0 rows    8.89s
+q79   ok     100 rows    3.04s
+q80   ok     100 rows    5.84s
+q81   ok     100 rows    1.95s
+q82   ok       2 rows    4.41s
+q83   ok      24 rows    3.40s
+q84   ok      16 rows    2.35s
+q85   ok       1 rows    6.66s
+q86   ok     100 rows    1.90s
+q87   ok       1 rows    4.40s
+q88   ok       1 rows    7.13s
+q89   ok     100 rows    3.05s
+q90   ok       1 rows    2.05s
+q91   ok       2 rows    2.37s
+q92   ok       1 rows    2.32s
+q93   ok     100 rows    2.98s
+q94   ok       1 rows    2.49s
+q95   ok       1 rows   12.49s
+q96   ok       1 rows    1.81s
+q97   ok       1 rows    5.85s
+q98   ok    2521 rows    4.59s
+q99   ok      90 rows    2.18s
+spark: 103/103 queries ran
+== 2026-12-26T09:02:42Z hive
+q1    same hive    100 / spark    100 rows    52.1s
+q2    same hive   2513 / spark   2513 rows    58.8s
+q3    same hive     89 / spark     89 rows    47.7s
+q4    same hive      6 / spark      6 rows    82.0s
+q5    same hive    100 / spark    100 rows    59.3s
+q6    same hive     46 / spark     46 rows    52.9s
+q7    same hive    100 / spark    100 rows    58.5s
+q8    same hive      5 / spark      5 rows    50.9s
+q9    same hive      1 / spark      1 rows    49.1s
+q10   same hive      6 / spark      6 rows    53.8s
+q11   same hive     90 / spark     90 rows    62.6s
+q12   same hive    100 / spark    100 rows    39.0s
+q13   same hive      1 / spark      1 rows    54.6s
+q14a  same hive    100 / spark    100 rows    95.7s
+q14b  same hive    100 / spark    100 rows   120.9s
+q15   same hive    100 / spark    100 rows    48.1s
+q16   same hive      1 / spark      1 rows    54.7s
+q17   same hive      0 / spark      0 rows    53.0s
+q18   same hive    100 / spark    100 rows    58.8s
+q19   same hive    100 / spark    100 rows    52.3s
+q20   same hive    100 / spark    100 rows    49.0s
+q21   same hive    100 / spark    100 rows    52.6s
+q22   same hive    100 / spark    100 rows    60.6s
+q23a  same hive      1 / spark      1 rows    76.5s
+q23b  same hive      4 / spark      4 rows    77.3s
+q24a  same hive     10 / spark     10 rows    58.8s
+q24b  same hive      1 / spark      1 rows    59.4s
+q25   same hive      1 / spark      1 rows    52.1s
+q26   same hive    100 / spark    100 rows    54.7s
+q27   same hive    100 / spark    100 rows    54.6s
+q28   same hive      1 / spark      1 rows    54.9s
+q29   same hive      1 / spark      1 rows    53.5s
+q30   same hive    100 / spark    100 rows    47.5s
+q31   same hive     44 / spark     44 rows    58.0s
+q32   same hive      1 / spark      1 rows    49.3s
+q33   same hive    100 / spark    100 rows    55.5s
+q34   same hive    223 / spark    223 rows    50.2s
+q35   same hive    100 / spark    100 rows    55.2s
+q36   same hive    100 / spark    100 rows    53.0s
+q37   same hive      1 / spark      1 rows    52.2s
+q38   same hive      1 / spark      1 rows    55.9s
+q39a  same hive    243 / spark    243 rows    55.8s
+q39b  same hive     14 / spark     14 rows    61.9s
+q40   same hive    100 / spark    100 rows    53.9s
+q41   same hive      4 / spark      4 rows    34.5s
+q42   same hive     10 / spark     10 rows    47.1s
+q43   same hive      6 / spark      6 rows    48.8s
+q44   same hive     10 / spark     10 rows   253.6s
+q45   same hive     19 / spark     19 rows    51.7s
+q46   same hive    100 / spark    100 rows    54.5s
+q47   same hive    100 / spark    100 rows    65.1s
+q48   same hive      1 / spark      1 rows    56.0s
+q49   same hive     34 / spark     34 rows    57.3s
+q50   same hive      6 / spark      6 rows    54.6s
+q51   same hive    100 / spark    100 rows    68.7s
+q52   same hive    100 / spark    100 rows    48.1s
+q53   same hive    100 / spark    100 rows    50.2s
+q54   same hive      1 / spark      1 rows   160.9s
+q55   same hive    100 / spark    100 rows    46.2s
+q56   same hive    100 / spark    100 rows    59.5s
+q57   same hive    100 / spark    100 rows    57.4s
+q58   same hive      5 / spark      5 rows    76.3s
+q59   same hive    100 / spark    100 rows    53.8s
+q60   same hive    100 / spark    100 rows    65.2s
+q61   same hive      1 / spark      1 rows    52.8s
+q62   same hive    100 / spark    100 rows    48.5s
+q63   same hive    100 / spark    100 rows    49.1s
+q64   same hive      2 / spark      2 rows    81.2s
+q65   same hive    100 / spark    100 rows    55.2s
+q66   same hive      5 / spark      5 rows    56.7s
+q67   same hive    100 / spark    100 rows    69.6s
+q68   same hive    100 / spark    100 rows    51.5s
+q69   same hive    100 / spark    100 rows    53.8s
+q70   same hive      3 / spark      3 rows    57.6s
+q71   same hive   1031 / spark   1031 rows    55.7s
+q72   FAIL hive     -1 / spark    100 rows  1800.0s
+q73   same hive      1 / spark      1 rows    53.1s
+q74   same hive     92 / spark     92 rows    63.0s
+q75   same hive    100 / spark    100 rows    72.0s
+q76   same hive    100 / spark    100 rows    54.1s
+q77   same hive     44 / spark     44 rows    58.0s
+q78   same hive      0 / spark      0 rows    82.3s
+q79   same hive    100 / spark    100 rows    52.0s
+q80   same hive    100 / spark    100 rows    71.6s
+q81   same hive    100 / spark    100 rows    50.3s
+q82   same hive      2 / spark      2 rows    56.1s
+q83   same hive     24 / spark     24 rows    50.8s
+q84   same hive     16 / spark     16 rows    48.3s
+q85   same hive      1 / spark      1 rows    55.7s
+q86   same hive    100 / spark    100 rows    39.8s
+q87   same hive      1 / spark      1 rows    59.7s
+q88   same hive      1 / spark      1 rows    57.0s
+q89   same hive    100 / spark    100 rows    50.2s
+q90   same hive      1 / spark      1 rows    48.3s
+q91   same hive      2 / spark      2 rows    47.3s
+q92   same hive      1 / spark      1 rows    47.4s
+q93   same hive    100 / spark    100 rows    56.6s
+q94   same hive      1 / spark      1 rows    49.3s
+q95   same hive      1 / spark      1 rows    70.8s
+q96   same hive      1 / spark      1 rows    46.5s
+q97   same hive      1 / spark      1 rows    56.6s
+q98   same hive   2521 / spark   2521 rows    52.7s
+q99   same hive     90 / spark     90 rows    50.4s
+hive: 102/103 queries gave the same result as Spark (map joins true)
+Copying file:///home/deepakel176/bd17/base/smoke_hive_mapjoin_true.jsonl to gs://bd-17-518713-bd17/tpcds_sf1/base/results/smoke_hive_mapjoin_true.jsonl
+Copying file:///home/deepakel176/bd17/base/smoke_spark.jsonl to gs://bd-17-518713-bd17/tpcds_sf1/base/results/smoke_spark.jsonl
+  
+.
+
+Average throughput: 130.2MiB/s
+== 2026-12-26T11:18:56Z done; now: bash bd17/cloud/cluster.sh down (on the laptop)
+== 2026-12-26T11:18:56Z FIRST_CHECKS_ENDED

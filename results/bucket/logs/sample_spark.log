@@ -1,0 +1,27 @@
+r1 parquet_snappy   q64   ok   wall   113.7s cpu 199.60593334
+r1 parquet_snappy   q93   ok   wall    83.3s cpu 119.157254111
+r1 parquet_advisor  q3    ok   wall    53.6s cpu 17.134787909
+r1 parquet_advisor  q7    ok   wall    62.6s cpu 47.536893781
+r1 parquet_advisor  q19   ok   wall    62.2s cpu 32.213983764
+r1 parquet_advisor  q42   ok   wall    52.3s cpu 16.516689584
+r1 parquet_advisor  q64   ok   wall   100.1s cpu 120.632621128
+r1 parquet_advisor  q93   ok   wall    81.3s cpu 117.503310592
+r1 orc_default      q3    ok   wall    52.9s cpu 22.365492313
+r1 orc_default      q7    ok   wall    66.4s cpu 49.926401243
+r1 orc_default      q19   ok   wall    63.6s cpu 37.668484163
+r1 orc_default      q42   ok   wall    54.3s cpu 21.53365735
+r1 orc_default      q64   ok   wall    91.9s cpu 95.235118294
+r1 orc_default      q93   ok   wall    82.4s cpu 122.794044295
+r1 orc_snappy       q3    ok   wall    57.2s cpu 21.905019408
+r1 orc_snappy       q7    ok   wall    66.2s cpu 49.531811442
+r1 orc_snappy       q19   ok   wall    63.5s cpu 37.667095454
+r1 orc_snappy       q42   ok   wall    51.7s cpu 20.240906371
+r1 orc_snappy       q64   ok   wall   102.6s cpu 127.396016965
+r1 orc_snappy       q93   ok   wall    81.7s cpu 121.553041575
+r1 orc_none         q3    ok   wall    53.7s cpu 19.703771505
+r1 orc_none         q7    ok   wall    64.4s cpu 48.513091468
+r1 orc_none         q19   ok   wall    61.3s cpu 36.56008346
+r1 orc_none         q42   ok   wall    51.6s cpu 19.761722782
+r1 orc_none         q64   ok   wall   102.1s cpu 126.596923896
+r1 orc_none         q93   ok   wall    83.0s cpu 123.012402789
+TIMED_RUN_ENDED tpcds spark: 0 queries still wrong or failed after a second try

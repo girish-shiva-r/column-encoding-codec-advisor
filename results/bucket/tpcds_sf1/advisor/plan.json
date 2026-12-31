@@ -1,0 +1,712 @@
+{
+ "disk_mbps": 167.0,
+ "parquet": {
+  "call_center": {
+   "rows_per_group": 6,
+   "columns": {
+    "cc_call_center_sk": "snappy/plain",
+    "cc_call_center_id": "none/dictionary",
+    "cc_rec_start_date": "none/plain",
+    "cc_rec_end_date": "none/plain",
+    "cc_closed_date_sk": "none/plain",
+    "cc_open_date_sk": "snappy/plain",
+    "cc_name": "snappy/plain",
+    "cc_class": "snappy/plain",
+    "cc_employees": "snappy/plain",
+    "cc_sq_ft": "none/plain",
+    "cc_hours": "gzip/plain",
+    "cc_manager": "snappy/plain",
+    "cc_mkt_id": "snappy/plain",
+    "cc_mkt_class": "gzip/plain",
+    "cc_mkt_desc": "gzip/plain",
+    "cc_market_manager": "gzip/plain",
+    "cc_division": "none/delta",
+    "cc_division_name": "none/plain",
+    "cc_company": "none/delta",
+    "cc_company_name": "none/plain",
+    "cc_street_number": "snappy/plain",
+    "cc_street_name": "snappy/plain",
+    "cc_street_type": "snappy/plain",
+    "cc_suite_number": "snappy/plain",
+    "cc_city": "snappy/plain",
+    "cc_county": "snappy/plain",
+    "cc_state": "snappy/plain",
+    "cc_zip": "none/dictionary",
+    "cc_country": "snappy/plain",
+    "cc_gmt_offset": "none/plain",
+    "cc_tax_percentage": "none/plain"
+   }
+  },
+  "catalog_page": {
+   "rows_per_group": 11718,
+   "columns": {
+    "cp_catalog_page_sk": "gzip/delta",
+    "cp_catalog_page_id": "gzip/plain",
+    "cp_start_date_sk": "gzip/plain",
+    "cp_end_date_sk": "gzip/plain",
+    "cp_department": "gzip/dictionary",
+    "cp_catalog_number": "gzip/delta",
+    "cp_catalog_page_number": "gzip/delta",
+    "cp_description": "gzip/plain",
+    "cp_type": "gzip/dictionary"
+   }
+  },
+  "catalog_returns": {
+   "rows_per_group": 122880,
+   "columns": {
+    "cr_returned_date_sk": "none/delta",
+    "cr_returned_time_sk": "gzip/delta",
+    "cr_item_sk": "none/delta",
+    "cr_refunded_customer_sk": "gzip/plain",
+    "cr_refunded_cdemo_sk": "gzip/plain",
+    "cr_refunded_hdemo_sk": "gzip/plain",
+    "cr_refunded_addr_sk": "gzip/plain",
+    "cr_returning_customer_sk": "none/delta",
+    "cr_returning_cdemo_sk": "gzip/delta",
+    "cr_returning_hdemo_sk": "gzip/delta",
+    "cr_returning_addr_sk": "none/delta",
+    "cr_call_center_sk": "none/dictionary",
+    "cr_catalog_page_sk": "none/delta",
+    "cr_ship_mode_sk": "gzip/dictionary",
+    "cr_warehouse_sk": "gzip/dictionary",
+    "cr_reason_sk": "gzip/dictionary",
+    "cr_order_number": "snappy/delta",
+    "cr_return_quantity": "none/delta",
+    "cr_return_amount": "snappy/plain",
+    "cr_return_tax": "gzip/plain",
+    "cr_return_amt_inc_tax": "snappy/plain",
+    "cr_fee": "gzip/dictionary",
+    "cr_return_ship_cost": "gzip/plain",
+    "cr_refunded_cash": "none/plain",
+    "cr_reversed_charge": "none/plain",
+    "cr_store_credit": "none/plain",
+    "cr_net_loss": "none/plain"
+   }
+  },
+  "catalog_sales": {
+   "rows_per_group": 245760,
+   "columns": {
+    "cs_sold_date_sk": "snappy/dictionary",
+    "cs_sold_time_sk": "snappy/plain",
+    "cs_ship_date_sk": "none/delta",
+    "cs_bill_customer_sk": "snappy/plain",
+    "cs_bill_cdemo_sk": "snappy/plain",
+    "cs_bill_hdemo_sk": "gzip/plain",
+    "cs_bill_addr_sk": "gzip/plain",
+    "cs_ship_customer_sk": "snappy/plain",
+    "cs_ship_cdemo_sk": "gzip/plain",
+    "cs_ship_hdemo_sk": "gzip/plain",
+    "cs_ship_addr_sk": "snappy/plain",
+    "cs_call_center_sk": "none/dictionary",
+    "cs_catalog_page_sk": "none/delta",
+    "cs_ship_mode_sk": "none/dictionary",
+    "cs_warehouse_sk": "snappy/dictionary",
+    "cs_item_sk": "none/dictionary",
+    "cs_promo_sk": "none/dictionary",
+    "cs_order_number": "none/delta",
+    "cs_quantity": "none/dictionary",
+    "cs_wholesale_cost": "none/dictionary",
+    "cs_list_price": "snappy/dictionary",
+    "cs_sales_price": "none/dictionary",
+    "cs_ext_discount_amt": "snappy/plain",
+    "cs_ext_sales_price": "snappy/plain",
+    "cs_ext_wholesale_cost": "snappy/plain",
+    "cs_ext_list_price": "none/plain",
+    "cs_ext_tax": "gzip/dictionary",
+    "cs_coupon_amt": "snappy/plain",
+    "cs_ext_ship_cost": "snappy/plain",
+    "cs_net_paid": "snappy/plain",
+    "cs_net_paid_inc_tax": "none/plain",
+    "cs_net_paid_inc_ship": "gzip/plain",
+    "cs_net_paid_inc_ship_tax": "gzip/plain",
+    "cs_net_profit": "none/plain"
+   }
+  },
+  "customer": {
+   "rows_per_group": 100000,
+   "columns": {
+    "c_customer_sk": "snappy/delta",
+    "c_customer_id": "gzip/plain",
+    "c_current_cdemo_sk": "none/delta",
+    "c_current_hdemo_sk": "snappy/delta",
+    "c_current_addr_sk": "none/delta",
+    "c_first_shipto_date_sk": "none/delta",
+    "c_first_sales_date_sk": "none/delta",
+    "c_salutation": "snappy/dictionary",
+    "c_first_name": "none/dictionary",
+    "c_last_name": "none/dictionary",
+    "c_preferred_cust_flag": "snappy/dictionary",
+    "c_birth_day": "none/dictionary",
+    "c_birth_month": "none/dictionary",
+    "c_birth_year": "snappy/delta",
+    "c_birth_country": "none/dictionary",
+    "c_login": "snappy/dictionary",
+    "c_email_address": "none/plain",
+    "c_last_review_date_sk": "none/dictionary"
+   }
+  },
+  "customer_address": {
+   "rows_per_group": 50000,
+   "columns": {
+    "ca_address_sk": "snappy/delta",
+    "ca_address_id": "gzip/plain",
+    "ca_street_number": "none/dictionary",
+    "ca_street_name": "snappy/dictionary",
+    "ca_street_type": "none/dictionary",
+    "ca_suite_number": "none/dictionary",
+    "ca_city": "snappy/dictionary",
+    "ca_county": "snappy/dictionary",
+    "ca_state": "snappy/dictionary",
+    "ca_zip": "snappy/dictionary",
+    "ca_country": "snappy/dictionary",
+    "ca_gmt_offset": "snappy/dictionary",
+    "ca_location_type": "snappy/dictionary"
+   }
+  },
+  "customer_demographics": {
+   "rows_per_group": 860160,
+   "columns": {
+    "cd_demo_sk": "snappy/delta",
+    "cd_gender": "snappy/dictionary",
+    "cd_marital_status": "snappy/dictionary",
+    "cd_education_status": "snappy/dictionary",
+    "cd_purchase_estimate": "gzip/dictionary",
+    "cd_credit_rating": "snappy/dictionary",
+    "cd_dep_count": "gzip/dictionary",
+    "cd_dep_employed_count": "gzip/dictionary",
+    "cd_dep_college_count": "none/dictionary"
+   }
+  },
+  "date_dim": {
+   "rows_per_group": 73049,
+   "columns": {
+    "d_date_sk": "snappy/delta",
+    "d_date_id": "gzip/plain",
+    "d_date": "gzip/delta",
+    "d_month_seq": "snappy/dictionary",
+    "d_week_seq": "snappy/delta",
+    "d_quarter_seq": "gzip/delta",
+    "d_year": "snappy/dictionary",
+    "d_dow": "snappy/delta",
+    "d_moy": "snappy/dictionary",
+    "d_dom": "snappy/plain",
+    "d_qoy": "none/dictionary",
+    "d_fy_year": "gzip/delta",
+    "d_fy_quarter_seq": "gzip/delta",
+    "d_fy_week_seq": "gzip/delta",
+    "d_day_name": "snappy/dictionary",
+    "d_quarter_name": "snappy/dictionary",
+    "d_holiday": "gzip/dictionary",
+    "d_weekend": "gzip/dictionary",
+    "d_following_holiday": "gzip/dictionary",
+    "d_first_dom": "gzip/delta",
+    "d_last_dom": "gzip/delta",
+    "d_same_day_ly": "gzip/delta",
+    "d_same_day_lq": "gzip/delta",
+    "d_current_day": "none/dictionary",
+    "d_current_week": "none/dictionary",
+    "d_current_month": "none/dictionary",
+    "d_current_quarter": "none/dictionary",
+    "d_current_year": "none/dictionary"
+   }
+  },
+  "household_demographics": {
+   "rows_per_group": 7200,
+   "columns": {
+    "hd_demo_sk": "gzip/delta",
+    "hd_income_band_sk": "snappy/dictionary",
+    "hd_buy_potential": "snappy/dictionary",
+    "hd_dep_count": "snappy/dictionary",
+    "hd_vehicle_count": "gzip/dictionary"
+   }
+  },
+  "income_band": {
+   "rows_per_group": 20,
+   "columns": {
+    "ib_income_band_sk": "snappy/plain",
+    "ib_lower_bound": "snappy/plain",
+    "ib_upper_bound": "gzip/delta"
+   }
+  },
+  "inventory": {
+   "rows_per_group": 1597440,
+   "columns": {
+    "inv_date_sk": "snappy/dictionary",
+    "inv_item_sk": "gzip/delta",
+    "inv_warehouse_sk": "snappy/dictionary",
+    "inv_quantity_on_hand": "none/dictionary"
+   }
+  },
+  "item": {
+   "rows_per_group": 18000,
+   "columns": {
+    "i_item_sk": "none/delta",
+    "i_item_id": "gzip/plain",
+    "i_rec_start_date": "gzip/dictionary",
+    "i_rec_end_date": "gzip/dictionary",
+    "i_item_desc": "snappy/plain",
+    "i_current_price": "snappy/dictionary",
+    "i_wholesale_cost": "none/dictionary",
+    "i_brand_id": "snappy/dictionary",
+    "i_brand": "snappy/dictionary",
+    "i_class_id": "snappy/dictionary",
+    "i_class": "none/dictionary",
+    "i_category_id": "none/dictionary",
+    "i_category": "snappy/dictionary",
+    "i_manufact_id": "snappy/delta",
+    "i_manufact": "none/dictionary",
+    "i_size": "snappy/dictionary",
+    "i_formulation": "gzip/plain",
+    "i_color": "none/dictionary",
+    "i_units": "snappy/dictionary",
+    "i_container": "gzip/dictionary",
+    "i_manager_id": "snappy/delta",
+    "i_product_name": "snappy/plain"
+   }
+  },
+  "promotion": {
+   "rows_per_group": 300,
+   "columns": {
+    "p_promo_sk": "none/plain",
+    "p_promo_id": "gzip/plain",
+    "p_start_date_sk": "none/delta",
+    "p_end_date_sk": "none/delta",
+    "p_item_sk": "gzip/delta",
+    "p_cost": "none/dictionary",
+    "p_response_target": "none/delta",
+    "p_promo_name": "gzip/plain",
+    "p_channel_dmail": "snappy/plain",
+    "p_channel_email": "snappy/dictionary",
+    "p_channel_catalog": "none/dictionary",
+    "p_channel_tv": "snappy/plain",
+    "p_channel_radio": "none/dictionary",
+    "p_channel_press": "none/dictionary",
+    "p_channel_event": "snappy/dictionary",
+    "p_channel_demo": "none/dictionary",
+    "p_channel_details": "gzip/plain",
+    "p_purpose": "none/dictionary",
+    "p_discount_active": "none/dictionary"
+   }
+  },
+  "reason": {
+   "rows_per_group": 35,
+   "columns": {
+    "r_reason_sk": "snappy/plain",
+    "r_reason_id": "gzip/plain",
+    "r_reason_desc": "none/plain"
+   }
+  },
+  "ship_mode": {
+   "rows_per_group": 20,
+   "columns": {
+    "sm_ship_mode_sk": "none/plain",
+    "sm_ship_mode_id": "gzip/plain",
+    "sm_type": "snappy/plain",
+    "sm_code": "snappy/plain",
+    "sm_carrier": "snappy/plain",
+    "sm_contract": "gzip/plain"
+   }
+  },
+  "store": {
+   "rows_per_group": 12,
+   "columns": {
+    "s_store_sk": "snappy/plain",
+    "s_store_id": "none/plain",
+    "s_rec_start_date": "snappy/plain",
+    "s_rec_end_date": "none/plain",
+    "s_closed_date_sk": "none/plain",
+    "s_store_name": "snappy/plain",
+    "s_number_employees": "snappy/delta",
+    "s_floor_space": "none/plain",
+    "s_hours": "snappy/plain",
+    "s_manager": "gzip/plain",
+    "s_market_id": "none/plain",
+    "s_geography_class": "snappy/plain",
+    "s_market_desc": "gzip/plain",
+    "s_market_manager": "gzip/plain",
+    "s_division_id": "snappy/plain",
+    "s_division_name": "snappy/plain",
+    "s_company_id": "none/dictionary",
+    "s_company_name": "none/plain",
+    "s_street_number": "none/dictionary",
+    "s_street_name": "snappy/plain",
+    "s_street_type": "snappy/dictionary",
+    "s_suite_number": "none/dictionary",
+    "s_city": "none/plain",
+    "s_county": "none/dictionary",
+    "s_state": "none/dictionary",
+    "s_zip": "none/plain",
+    "s_country": "snappy/plain",
+    "s_gmt_offset": "snappy/plain",
+    "s_tax_percentage": "snappy/plain"
+   }
+  },
+  "store_returns": {
+   "rows_per_group": 122880,
+   "columns": {
+    "sr_returned_date_sk": "snappy/delta",
+    "sr_return_time_sk": "gzip/delta",
+    "sr_item_sk": "snappy/delta",
+    "sr_customer_sk": "snappy/delta",
+    "sr_cdemo_sk": "none/delta",
+    "sr_hdemo_sk": "gzip/delta",
+    "sr_addr_sk": "gzip/delta",
+    "sr_store_sk": "none/dictionary",
+    "sr_reason_sk": "none/delta",
+    "sr_ticket_number": "none/delta",
+    "sr_return_quantity": "none/dictionary",
+    "sr_return_amt": "snappy/plain",
+    "sr_return_tax": "gzip/plain",
+    "sr_return_amt_inc_tax": "gzip/plain",
+    "sr_fee": "gzip/dictionary",
+    "sr_return_ship_cost": "gzip/plain",
+    "sr_refunded_cash": "gzip/plain",
+    "sr_reversed_charge": "gzip/plain",
+    "sr_store_credit": "gzip/plain",
+    "sr_net_loss": "snappy/plain"
+   }
+  },
+  "store_sales": {
+   "rows_per_group": 368640,
+   "columns": {
+    "ss_sold_date_sk": "none/dictionary",
+    "ss_sold_time_sk": "none/dictionary",
+    "ss_item_sk": "none/delta",
+    "ss_customer_sk": "snappy/plain",
+    "ss_cdemo_sk": "snappy/plain",
+    "ss_hdemo_sk": "none/dictionary",
+    "ss_addr_sk": "none/dictionary",
+    "ss_store_sk": "none/dictionary",
+    "ss_promo_sk": "none/dictionary",
+    "ss_ticket_number": "snappy/delta",
+    "ss_quantity": "none/dictionary",
+    "ss_wholesale_cost": "none/dictionary",
+    "ss_list_price": "none/dictionary",
+    "ss_sales_price": "none/dictionary",
+    "ss_ext_discount_amt": "snappy/plain",
+    "ss_ext_sales_price": "none/plain",
+    "ss_ext_wholesale_cost": "none/plain",
+    "ss_ext_list_price": "none/plain",
+    "ss_ext_tax": "none/dictionary",
+    "ss_coupon_amt": "snappy/plain",
+    "ss_net_paid": "none/plain",
+    "ss_net_paid_inc_tax": "gzip/plain",
+    "ss_net_profit": "snappy/plain"
+   }
+  },
+  "time_dim": {
+   "rows_per_group": 86400,
+   "columns": {
+    "t_time_sk": "snappy/delta",
+    "t_time_id": "gzip/plain",
+    "t_time": "none/delta",
+    "t_hour": "none/dictionary",
+    "t_minute": "snappy/dictionary",
+    "t_second": "gzip/dictionary",
+    "t_am_pm": "none/dictionary",
+    "t_shift": "none/dictionary",
+    "t_sub_shift": "none/dictionary",
+    "t_meal_time": "snappy/dictionary"
+   }
+  },
+  "warehouse": {
+   "rows_per_group": 5,
+   "columns": {
+    "w_warehouse_sk": "snappy/plain",
+    "w_warehouse_id": "snappy/plain",
+    "w_warehouse_name": "none/plain",
+    "w_warehouse_sq_ft": "none/plain",
+    "w_street_number": "none/plain",
+    "w_street_name": "none/plain",
+    "w_street_type": "none/plain",
+    "w_suite_number": "snappy/plain",
+    "w_city": "snappy/dictionary",
+    "w_county": "none/plain",
+    "w_state": "snappy/dictionary",
+    "w_zip": "snappy/plain",
+    "w_country": "none/plain",
+    "w_gmt_offset": "none/plain"
+   }
+  },
+  "web_page": {
+   "rows_per_group": 60,
+   "columns": {
+    "wp_web_page_sk": "snappy/plain",
+    "wp_web_page_id": "gzip/plain",
+    "wp_rec_start_date": "snappy/plain",
+    "wp_rec_end_date": "snappy/plain",
+    "wp_creation_date_sk": "none/delta",
+    "wp_access_date_sk": "none/delta",
+    "wp_autogen_flag": "none/dictionary",
+    "wp_customer_sk": "snappy/delta",
+    "wp_url": "none/dictionary",
+    "wp_type": "none/dictionary",
+    "wp_char_count": "snappy/plain",
+    "wp_link_count": "none/delta",
+    "wp_image_count": "none/delta",
+    "wp_max_ad_count": "none/delta"
+   }
+  },
+  "web_returns": {
+   "rows_per_group": 71654,
+   "columns": {
+    "wr_returned_date_sk": "none/delta",
+    "wr_returned_time_sk": "gzip/delta",
+    "wr_item_sk": "none/delta",
+    "wr_refunded_customer_sk": "gzip/delta",
+    "wr_refunded_cdemo_sk": "snappy/delta",
+    "wr_refunded_hdemo_sk": "gzip/delta",
+    "wr_refunded_addr_sk": "none/delta",
+    "wr_returning_customer_sk": "none/delta",
+    "wr_returning_cdemo_sk": "none/delta",
+    "wr_returning_hdemo_sk": "gzip/delta",
+    "wr_returning_addr_sk": "none/delta",
+    "wr_web_page_sk": "none/dictionary",
+    "wr_reason_sk": "snappy/delta",
+    "wr_order_number": "none/delta",
+    "wr_return_quantity": "snappy/dictionary",
+    "wr_return_amt": "none/plain",
+    "wr_return_tax": "gzip/plain",
+    "wr_return_amt_inc_tax": "gzip/plain",
+    "wr_fee": "none/dictionary",
+    "wr_return_ship_cost": "gzip/plain",
+    "wr_refunded_cash": "none/plain",
+    "wr_reversed_charge": "gzip/plain",
+    "wr_account_credit": "gzip/plain",
+    "wr_net_loss": "snappy/plain"
+   }
+  },
+  "web_sales": {
+   "rows_per_group": 122880,
+   "columns": {
+    "ws_sold_date_sk": "snappy/dictionary",
+    "ws_sold_time_sk": "none/dictionary",
+    "ws_ship_date_sk": "none/dictionary",
+    "ws_item_sk": "none/delta",
+    "ws_bill_customer_sk": "none/dictionary",
+    "ws_bill_cdemo_sk": "gzip/plain",
+    "ws_bill_hdemo_sk": "gzip/plain",
+    "ws_bill_addr_sk": "snappy/dictionary",
+    "ws_ship_customer_sk": "snappy/dictionary",
+    "ws_ship_cdemo_sk": "gzip/plain",
+    "ws_ship_hdemo_sk": "snappy/dictionary",
+    "ws_ship_addr_sk": "none/dictionary",
+    "ws_web_page_sk": "none/dictionary",
+    "ws_web_site_sk": "none/dictionary",
+    "ws_ship_mode_sk": "none/dictionary",
+    "ws_warehouse_sk": "none/dictionary",
+    "ws_promo_sk": "none/dictionary",
+    "ws_order_number": "snappy/delta",
+    "ws_quantity": "snappy/dictionary",
+    "ws_wholesale_cost": "none/dictionary",
+    "ws_list_price": "snappy/dictionary",
+    "ws_sales_price": "snappy/dictionary",
+    "ws_ext_discount_amt": "snappy/plain",
+    "ws_ext_sales_price": "snappy/plain",
+    "ws_ext_wholesale_cost": "snappy/plain",
+    "ws_ext_list_price": "none/plain",
+    "ws_ext_tax": "gzip/plain",
+    "ws_coupon_amt": "gzip/plain",
+    "ws_ext_ship_cost": "none/plain",
+    "ws_net_paid": "snappy/plain",
+    "ws_net_paid_inc_tax": "gzip/plain",
+    "ws_net_paid_inc_ship": "gzip/plain",
+    "ws_net_paid_inc_ship_tax": "gzip/plain",
+    "ws_net_profit": "none/plain"
+   }
+  },
+  "web_site": {
+   "rows_per_group": 30,
+   "columns": {
+    "web_site_sk": "none/delta",
+    "web_site_id": "none/plain",
+    "web_rec_start_date": "snappy/plain",
+    "web_rec_end_date": "snappy/plain",
+    "web_name": "none/plain",
+    "web_open_date_sk": "none/delta",
+    "web_close_date_sk": "snappy/delta",
+    "web_class": "none/dictionary",
+    "web_manager": "gzip/plain",
+    "web_mkt_id": "none/delta",
+    "web_mkt_class": "gzip/plain",
+    "web_mkt_desc": "gzip/plain",
+    "web_market_manager": "gzip/plain",
+    "web_company_id": "none/delta",
+    "web_company_name": "none/dictionary",
+    "web_street_number": "gzip/plain",
+    "web_street_name": "gzip/plain",
+    "web_street_type": "gzip/plain",
+    "web_suite_number": "gzip/plain",
+    "web_city": "none/dictionary",
+    "web_county": "none/dictionary",
+    "web_state": "snappy/plain",
+    "web_zip": "none/dictionary",
+    "web_country": "none/dictionary",
+    "web_gmt_offset": "snappy/plain",
+    "web_tax_percentage": "gzip/plain"
+   }
+  }
+ },
+ "orc": {
+  "call_center": {
+   "codec": "none",
+   "direct": [
+    "cc_call_center_id",
+    "cc_division_name",
+    "cc_company_name",
+    "cc_street_number",
+    "cc_county"
+   ]
+  },
+  "catalog_page": {
+   "codec": "zlib",
+   "direct": [
+    "cp_catalog_page_id",
+    "cp_description"
+   ]
+  },
+  "catalog_returns": {
+   "codec": "none",
+   "direct": []
+  },
+  "catalog_sales": {
+   "codec": "snappy",
+   "direct": []
+  },
+  "customer": {
+   "codec": "snappy",
+   "direct": [
+    "c_customer_id",
+    "c_preferred_cust_flag",
+    "c_email_address"
+   ]
+  },
+  "customer_address": {
+   "codec": "snappy",
+   "direct": [
+    "ca_address_id"
+   ]
+  },
+  "customer_demographics": {
+   "codec": "zlib",
+   "direct": [
+    "cd_gender",
+    "cd_marital_status"
+   ]
+  },
+  "date_dim": {
+   "codec": "snappy",
+   "direct": [
+    "d_date_id"
+   ]
+  },
+  "household_demographics": {
+   "codec": "lz4",
+   "direct": []
+  },
+  "income_band": {
+   "codec": "lz4",
+   "direct": []
+  },
+  "inventory": {
+   "codec": "snappy",
+   "direct": []
+  },
+  "item": {
+   "codec": "snappy",
+   "direct": [
+    "i_item_id",
+    "i_item_desc",
+    "i_formulation",
+    "i_product_name"
+   ]
+  },
+  "promotion": {
+   "codec": "none",
+   "direct": [
+    "p_promo_id",
+    "p_channel_dmail",
+    "p_channel_email",
+    "p_channel_tv",
+    "p_channel_details"
+   ]
+  },
+  "reason": {
+   "codec": "none",
+   "direct": [
+    "r_reason_id",
+    "r_reason_desc"
+   ]
+  },
+  "ship_mode": {
+   "codec": "none",
+   "direct": [
+    "sm_ship_mode_id",
+    "sm_type",
+    "sm_carrier",
+    "sm_contract"
+   ]
+  },
+  "store": {
+   "codec": "lz4",
+   "direct": [
+    "s_store_id",
+    "s_store_name",
+    "s_street_type",
+    "s_city",
+    "s_county",
+    "s_zip"
+   ]
+  },
+  "store_returns": {
+   "codec": "lz4",
+   "direct": []
+  },
+  "store_sales": {
+   "codec": "lz4",
+   "direct": []
+  },
+  "time_dim": {
+   "codec": "zlib",
+   "direct": [
+    "t_time_id",
+    "t_meal_time"
+   ]
+  },
+  "warehouse": {
+   "codec": "none",
+   "direct": [
+    "w_warehouse_id",
+    "w_warehouse_name",
+    "w_street_number",
+    "w_street_name",
+    "w_street_type",
+    "w_suite_number",
+    "w_county",
+    "w_state",
+    "w_country"
+   ]
+  },
+  "web_page": {
+   "codec": "none",
+   "direct": []
+  },
+  "web_returns": {
+   "codec": "none",
+   "direct": []
+  },
+  "web_sales": {
+   "codec": "lz4",
+   "direct": []
+  },
+  "web_site": {
+   "codec": "none",
+   "direct": [
+    "web_name",
+    "web_company_name",
+    "web_street_number",
+    "web_street_name"
+   ]
+  }
+ }
+}

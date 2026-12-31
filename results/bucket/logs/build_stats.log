@@ -1,0 +1,22 @@
+ORC codecs: {'call_center': 'none', 'catalog_page': 'snappy', 'catalog_returns': 'none', 'catalog_sales': 'lz4', 'customer': 'snappy', 'customer_address': 'snappy', 'customer_demographics': 'snappy', 'date_dim': 'zlib', 'household_demographics': 'lz4', 'income_band': 'none', 'inventory': 'snappy', 'item': 'snappy', 'promotion': 'snappy', 'reason': 'lz4', 'ship_mode': 'none', 'store': 'lz4', 'store_returns': 'lz4', 'store_sales': 'lz4', 'time_dim': 'zlib', 'warehouse': 'none', 'web_page': 'snappy', 'web_returns': 'none', 'web_sales': 'lz4', 'web_site': 'lz4'}
+== 2026-12-27T12:47:19Z orc_stats
+orc_stats: 24 tables, 90 files, 3067.9 MB
+== 2026-12-27T12:52:28Z parquet_stats
+parquet_advisor: 24 tables, 90 files, 3069.1 MB
+== 2026-12-27T12:55:57Z backup
+		Bytes Copied=3067851625
+Copying file:///home/deepakel176/bd17_local/tpcds_sf10/orc_stats.bucket.json to gs://bd-17-518713-bd17/tpcds_sf10/orc_stats/manifest.json
+  
+
+		Bytes Copied=3069129865
+Copying file:///home/deepakel176/bd17_local/tpcds_sf10/parquet_stats.bucket.json to gs://bd-17-518713-bd17/tpcds_sf10/parquet_stats/manifest.json
+  
+
+Copying file:///home/deepakel176/bd17/tpcds_sf10/reads_stats.json to gs://bd-17-518713-bd17/tpcds_sf10/advisor/reads_stats.json
+Copying file:///home/deepakel176/bd17/tpcds_sf10/plan_stats.json to gs://bd-17-518713-bd17/tpcds_sf10/advisor/plan_stats.json
+  
+
+
+Average throughput: 4.9MiB/s
+parquet columns that differ from the advisor: 153; ORC tables with another codec: 6
+== 2026-12-27T13:00:05Z STATS_ENDED ok

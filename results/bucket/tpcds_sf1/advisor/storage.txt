@@ -1,0 +1,9 @@
+base 56 396153056
+orc_advisor 56 298456504
+orc_default 56 251070406
+orc_none 56 339917170
+orc_snappy 56 295792649
+parquet_advisor 56 300927790
+parquet_default 56 435783138
+parquet_none 56 435783138
+parquet_snappy 56 396153896

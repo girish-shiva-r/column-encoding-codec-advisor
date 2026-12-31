@@ -1,0 +1,213 @@
+== 2026-12-26T12:25:04Z base copy
+2026-12-26 12:25:12,926 INFO tools.DistCp: Input Options: DistCpOptions{atomicCommit=false, syncFolder=true, deleteMissing=false, ignoreFailures=false, overwrite=false, append=false, useDiff=false, useRdiff=false, fromSnapshot=null, toSnapshot=null, skipCRC=false, blocking=true, numListstatusThreads=0, maxMaps=20, mapBandwidth=0.0, copyStrategy='uniformsize', preserveStatus=[], atomicWorkPath=null, logPath=null, sourceFileListing=null, sourcePaths=[gs://bd-17-518713-bd17/tpcds_sf1/base], targetPath=hdfs:/bd17/tpcds_sf1/base, filtersFile='null', blocksPerChunk=0, copyBufferSize=8192, verboseLog=false, directWrite=false, useiterator=false}, sourcePaths=[gs://bd-17-518713-bd17/tpcds_sf1/base], targetPathExists=true, preserveRawXattrs=false
+2026-12-26 12:25:13,342 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at bd17-m.us-central1-a.c.bd-17-518713.internal./10.128.0.9:8032
+2026-12-26 12:25:13,540 INFO client.AHSProxy: Connecting to Application History server at bd17-m.us-central1-a.c.bd-17-518713.internal./10.128.0.9:10200
+2026-12-26 12:25:13,769 INFO impl.MetricsConfig: Loaded properties from hadoop-metrics2.properties
+2026-12-26 12:25:13,883 INFO impl.MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+2026-12-26 12:25:13,883 INFO impl.MetricsSystemImpl: google-hadoop-file-system metrics system started
+2026-12-26 12:25:15,361 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for gs://bd-17-518713-bd17/tpcds_sf1/base
+2026-12-26 12:25:16,300 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for gs://bd-17-518713-bd17/tpcds_sf1/base: duration 0:00.939s
+2026-12-26 12:25:17,002 INFO tools.SimpleCopyListing: Paths (files+dirs) cnt = 108; dirCnt = 25
+2026-12-26 12:25:17,002 INFO tools.SimpleCopyListing: Build file listing completed.
+2026-12-26 12:25:17,006 INFO Configuration.deprecation: io.sort.mb is deprecated. Instead, use mapreduce.task.io.sort.mb
+2026-12-26 12:25:17,006 INFO Configuration.deprecation: io.sort.factor is deprecated. Instead, use mapreduce.task.io.sort.factor
+2026-12-26 12:25:17,452 INFO tools.DistCp: Number of paths in the copy list: 108
+2026-12-26 12:25:17,545 INFO tools.DistCp: Number of paths in the copy list: 108
+2026-12-26 12:25:17,576 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at bd17-m.us-central1-a.c.bd-17-518713.internal./10.128.0.9:8032
+2026-12-26 12:25:17,576 INFO client.AHSProxy: Connecting to Application History server at bd17-m.us-central1-a.c.bd-17-518713.internal./10.128.0.9:10200
+2026-12-26 12:25:17,731 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/deepakel176/.staging/job_1798287685208_0001
+2026-12-26 12:25:17,996 INFO mapreduce.JobSubmitter: number of splits:26
+2026-12-26 12:25:18,326 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1798287685208_0001
+2026-12-26 12:25:18,326 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-26 12:25:18,571 INFO conf.Configuration: resource-types.xml not found
+2026-12-26 12:25:18,572 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-26 12:25:19,158 INFO impl.YarnClientImpl: Submitted application application_1798287685208_0001
+2026-12-26 12:25:19,341 INFO mapreduce.Job: The url to track the job: http://bd17-m.us-central1-a.c.bd-17-518713.internal.:8088/proxy/application_1798287685208_0001/
+2026-12-26 12:25:19,343 INFO tools.DistCp: DistCp job-id: job_1798287685208_0001
+2026-12-26 12:25:19,348 INFO mapreduce.Job: Running job: job_1798287685208_0001
+2026-12-26 12:25:35,664 INFO mapreduce.Job: Job job_1798287685208_0001 running in uber mode : false
+2026-12-26 12:25:35,665 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-26 12:25:47,782 INFO mapreduce.Job:  map 4% reduce 0%
+2026-12-26 12:25:55,838 INFO mapreduce.Job:  map 8% reduce 0%
+2026-12-26 12:25:56,844 INFO mapreduce.Job:  map 23% reduce 0%
+2026-12-26 12:26:05,908 INFO mapreduce.Job:  map 27% reduce 0%
+2026-12-26 12:26:10,949 INFO mapreduce.Job:  map 31% reduce 0%
+2026-12-26 12:26:11,962 INFO mapreduce.Job:  map 38% reduce 0%
+2026-12-26 12:26:12,971 INFO mapreduce.Job:  map 42% reduce 0%
+2026-12-26 12:26:14,985 INFO mapreduce.Job:  map 46% reduce 0%
+2026-12-26 12:26:23,037 INFO mapreduce.Job:  map 50% reduce 0%
+2026-12-26 12:26:26,057 INFO mapreduce.Job:  map 54% reduce 0%
+2026-12-26 12:26:27,065 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-26 12:26:29,078 INFO mapreduce.Job:  map 65% reduce 0%
+2026-12-26 12:26:32,094 INFO mapreduce.Job:  map 69% reduce 0%
+2026-12-26 12:26:40,144 INFO mapreduce.Job:  map 73% reduce 0%
+2026-12-26 12:26:41,151 INFO mapreduce.Job:  map 77% reduce 0%
+2026-12-26 12:26:42,157 INFO mapreduce.Job:  map 81% reduce 0%
+2026-12-26 12:26:46,180 INFO mapreduce.Job:  map 88% reduce 0%
+2026-12-26 12:26:48,188 INFO mapreduce.Job:  map 92% reduce 0%
+2026-12-26 12:26:56,236 INFO mapreduce.Job:  map 96% reduce 0%
+2026-12-26 12:26:57,240 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-26 12:26:58,251 INFO mapreduce.Job: Job job_1798287685208_0001 completed successfully
+2026-12-26 12:26:58,354 INFO mapreduce.Job: Counters: 43
+	File System Counters
+		FILE: Number of bytes read=0
+		FILE: Number of bytes written=7585724
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		GS: Number of bytes read=398369180
+		GS: Number of bytes written=0
+		GS: Number of read operations=48663
+		GS: Number of large read operations=0
+		GS: Number of write operations=0
+		HDFS: Number of bytes read=41176
+		HDFS: Number of bytes written=398369180
+		HDFS: Number of read operations=508
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=369
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=26
+		Other local map tasks=26
+		Total time spent by all maps in occupied slots (ms)=260159232
+		Total time spent by all reduces in occupied slots (ms)=0
+		Total time spent by all map tasks (ms)=338749
+		Total vcore-milliseconds taken by all map tasks=338749
+		Total megabyte-milliseconds taken by all map tasks=260159232
+	Map-Reduce Framework
+		Map input records=108
+		Map output records=0
+		Input split bytes=3692
+		Spilled Records=0
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=3248
+		CPU time spent (ms)=111380
+		Physical memory (bytes) snapshot=7262449664
+		Virtual memory (bytes) snapshot=65119432704
+		Total committed heap usage (bytes)=3903848448
+		Peak Map Physical memory (bytes)=305983488
+		Peak Map Virtual memory (bytes)=2513518592
+	File Input Format Counters 
+		Bytes Read=37484
+	File Output Format Counters 
+		Bytes Written=0
+	DistCp Counters
+		Bandwidth in Bytes=157941960
+		Bytes Copied=398369180
+		Bytes Expected=398369180
+		Files Copied=83
+		DIR_COPY=25
+2026-12-26 12:27:02,192 INFO impl.MetricsConfig: Loaded properties from hadoop-metrics2.properties
+2026-12-26 12:27:02,306 INFO impl.MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+2026-12-26 12:27:02,306 INFO impl.MetricsSystemImpl: google-hadoop-file-system metrics system started
+Dec 26, 2026 12:27:03 PM com.google.cloud.hadoop.repackaged.gcs.com.google.cloud.hadoop.util.RequestTracker stopTracking
+INFO: [gccl-invocation-id/dc555772]: Detected high latency for [url=https://storage.googleapis.com/storage/v1/b/bd-17-518713-bd17/o?delimiter=/&fields=items(bucket,name,timeCreated,updated,generation,metageneration,size,contentType,contentEncoding,md5Hash,crc32c,metadata),prefixes,nextPageToken&includeFoldersAsPrefixes=false&includeTrailingDelimiter=true&maxResults=1&prefix=tpcds_sf1/base/; invocationId=gl-java/11.0.30 gdcl/2.1.1 linux/6.1.0 gccl-invocation-id/dc555772]. durationMs=315; method=GET; thread=gcsfs-misc-0 [CONTEXT ratelimit_period="10 SECONDS" ]
+Copying gs://bd-17-518713-bd17/tpcds_sf1/base/manifest.json to file:///home/deepakel176/bd17/tpcds_sf1/base/manifest.tmp
+  
+
+ok: 83 398369180 (files, bytes) in /bd17/tpcds_sf1/base
+== 2026-12-26T12:27:11Z orc_default
+orc_default: 24 tables, 56 files, 251.1 MB
+== 2026-12-26T12:29:42Z parquet_default
+parquet_default: 24 tables, 56 files, 435.8 MB
+== 2026-12-26T12:31:57Z orc_none
+orc_none: 24 tables, 56 files, 339.9 MB
+== 2026-12-26T12:34:24Z parquet_none
+parquet_none: 24 tables, 56 files, 435.8 MB
+== 2026-12-26T12:36:42Z orc_snappy
+orc_snappy: 24 tables, 56 files, 295.8 MB
+== 2026-12-26T12:39:10Z parquet_snappy
+parquet_snappy: 24 tables, 56 files, 396.2 MB
+== 2026-12-26T12:41:31Z disk speed
+DISK_MBPS 167 [169, 167, 167]
+== 2026-12-26T12:42:48Z column costs
+Copying gs://bd-17-518713-bd17/tpcds_advisor/compat.json to file:///home/deepakel176/bd17_local/tpcds_sf1/compat.json
+Copying gs://bd-17-518713-bd17/tpcds_advisor/profiles/tpcds_sf1.json to file:///home/deepakel176/bd17_local/tpcds_sf1/tpcds_sf1.json
+  
+
+
+Average throughput: 2.5MiB/s
+call_center               31 columns 100% of rows    0.6s
+catalog_page               9 columns 100% of rows    0.7s
+catalog_returns           27 columns 100% of rows    9.4s
+catalog_sales             34 columns 100% of rows  101.3s
+customer                  18 columns 100% of rows    5.5s
+customer_address          13 columns 100% of rows    2.4s
+customer_demographics      9 columns 100% of rows   17.4s
+date_dim                  28 columns 100% of rows    2.5s
+household_demographics     5 columns 100% of rows    0.1s
+income_band                3 columns 100% of rows    0.0s
+inventory                  4 columns  26% of rows   11.6s
+item                      22 columns 100% of rows    1.7s
+promotion                 19 columns 100% of rows    0.2s
+reason                     3 columns 100% of rows    0.0s
+ship_mode                  6 columns 100% of rows    0.0s
+store                     29 columns 100% of rows    0.2s
+store_returns             20 columns 100% of rows   14.0s
+store_sales               23 columns 100% of rows  147.6s
+time_dim                  10 columns 100% of rows    1.4s
+warehouse                 14 columns 100% of rows    0.1s
+web_page                  14 columns 100% of rows    0.1s
+web_returns               24 columns 100% of rows    4.4s
+web_sales                 34 columns 100% of rows   48.7s
+web_site                  26 columns 100% of rows    0.2s
+24 tables -> /home/deepakel176/bd17/tpcds_sf1/costs.json
+102 queries, 246 of 425 columns read; most read: date_dim.d_date_sk 91, store_sales.ss_sold_date_sk 61, date_dim.d_year 60, item.i_item_sk 54, store_sales.ss_item_sk 43
+ORC codecs: {'call_center': 'none', 'catalog_page': 'zlib', 'catalog_returns': 'none', 'catalog_sales': 'snappy', 'customer': 'snappy', 'customer_address': 'snappy', 'customer_demographics': 'zlib', 'date_dim': 'snappy', 'household_demographics': 'lz4', 'income_band': 'lz4', 'inventory': 'snappy', 'item': 'snappy', 'promotion': 'none', 'reason': 'none', 'ship_mode': 'none', 'store': 'lz4', 'store_returns': 'lz4', 'store_sales': 'lz4', 'time_dim': 'zlib', 'warehouse': 'none', 'web_page': 'none', 'web_returns': 'none', 'web_sales': 'lz4', 'web_site': 'none'}
+== 2026-12-26T12:49:10Z orc_advisor
+orc_advisor: 24 tables, 56 files, 298.5 MB
+== 2026-12-26T12:51:41Z parquet_advisor
+parquet_advisor: 24 tables, 56 files, 300.9 MB
+== 2026-12-26T12:52:22Z backup
+		Bytes Copied=3152253871
+		Files Copied=675
+Copying file:///home/deepakel176/bd17_local/tpcds_sf1/base.bucket.json to gs://bd-17-518713-bd17/tpcds_sf1/base/manifest.json
+  
+
+Copying file:///home/deepakel176/bd17_local/tpcds_sf1/orc_advisor.bucket.json to gs://bd-17-518713-bd17/tpcds_sf1/orc_advisor/manifest.json
+  
+
+Copying file:///home/deepakel176/bd17_local/tpcds_sf1/orc_default.bucket.json to gs://bd-17-518713-bd17/tpcds_sf1/orc_default/manifest.json
+  
+
+Copying file:///home/deepakel176/bd17_local/tpcds_sf1/orc_none.bucket.json to gs://bd-17-518713-bd17/tpcds_sf1/orc_none/manifest.json
+  
+
+Copying file:///home/deepakel176/bd17_local/tpcds_sf1/orc_snappy.bucket.json to gs://bd-17-518713-bd17/tpcds_sf1/orc_snappy/manifest.json
+  
+
+Copying file:///home/deepakel176/bd17_local/tpcds_sf1/parquet_advisor.bucket.json to gs://bd-17-518713-bd17/tpcds_sf1/parquet_advisor/manifest.json
+  
+
+Copying file:///home/deepakel176/bd17_local/tpcds_sf1/parquet_default.bucket.json to gs://bd-17-518713-bd17/tpcds_sf1/parquet_default/manifest.json
+  
+
+Copying file:///home/deepakel176/bd17_local/tpcds_sf1/parquet_none.bucket.json to gs://bd-17-518713-bd17/tpcds_sf1/parquet_none/manifest.json
+  
+
+Copying file:///home/deepakel176/bd17_local/tpcds_sf1/parquet_snappy.bucket.json to gs://bd-17-518713-bd17/tpcds_sf1/parquet_snappy/manifest.json
+  
+
+Copying file:///home/deepakel176/bd17/tpcds_sf1/costs.json to gs://bd-17-518713-bd17/tpcds_sf1/advisor/costs.json
+Copying file:///home/deepakel176/bd17/tpcds_sf1/reads.json to gs://bd-17-518713-bd17/tpcds_sf1/advisor/reads.json
+  
+Copying file:///home/deepakel176/bd17/tpcds_sf1/plan.json to gs://bd-17-518713-bd17/tpcds_sf1/advisor/plan.json
+Copying file:///home/deepakel176/bd17/tpcds_sf1/disk.txt to gs://bd-17-518713-bd17/tpcds_sf1/advisor/disk.txt
+.
+
+Average throughput: 13.9MiB/s
+== 2026-12-26T12:55:13Z check: files and bytes, HDFS against the bucket
+base 56 396153056
+orc_advisor 56 298456504
+orc_default 56 251070406
+orc_none 56 339917170
+orc_snappy 56 295792649
+parquet_advisor 56 300927790
+parquet_default 56 435783138
+parquet_none 56 435783138
+parquet_snappy 56 396153896
+Copying file:///home/deepakel176/bd17/tpcds_sf1/storage.txt to gs://bd-17-518713-bd17/tpcds_sf1/advisor/storage.txt
+  
+
+== 2026-12-26T12:56:05Z BUILD_ENDED ok

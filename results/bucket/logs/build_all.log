@@ -1,0 +1,17 @@
+== 2026-12-26T12:25:02Z checks ended. spark: 103/103 queries ran. hive: 102/103 queries gave the same result as Spark (map joins true)
+Copying gs://bd-17-518713-bd17/tpcds_advisor/compat.json to file:///tmp/compat.json
+Copying gs://bd-17-518713-bd17/tpcds_advisor/compat_cluster.json to file:///tmp/compat_cluster.json
+  
+
+
+Average throughput: 224.9kiB/s
+PC: {'parquet': {'codecs': ['none', 'snappy', 'gzip'], 'encodings': ['plain', 'dictionary', 'delta'], 'mixed_per_column': True}, 'orc': {'codecs': ['none', 'zlib', 'snappy', 'lz4'], 'direct_encoding': True}} 
+cluster: {'parquet': {'codecs': ['none', 'snappy', 'gzip', 'zstd', 'lz4'], 'encodings': ['plain', 'dictionary', 'delta'], 'mixed_per_column': True}, 'orc': {'codecs': ['none', 'zlib', 'snappy', 'lz4'], 'direct_encoding': True}}
+every PC option works on the cluster
+== 2026-12-26T12:25:04Z codec check: every PC option works on the cluster; building
+== 2026-12-26T12:56:05Z SF1: 8 layouts built and backed up
+== 2026-12-26T13:58:22Z SF10: 8 layouts built and backed up
+== 2026-12-26T13:58:22Z SF10 orc_advisor: checking answers on Spark, then Hive
+== 2026-12-26T18:56:47Z SF10 orc_advisor answers. spark: 103/103 queries ran. hive: 102/103 queries gave the same result as Spark (map joins true)
+== 2026-12-26T18:56:47Z SF10 parquet_advisor: checking answers on Spark, then Hive
+== 2026-12-26T19:16:50Z SF10 parquet_advisor answers. . 

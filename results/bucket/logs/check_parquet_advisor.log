@@ -1,0 +1,470 @@
+26/12/27 04:55:36 INFO SparkEnv: Registering MapOutputTracker
+26/12/27 04:55:36 INFO SparkEnv: Registering BlockManagerMaster
+26/12/27 04:55:36 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/27 04:55:36 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/27 04:55:37 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/27 04:55:37 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/27 04:55:37 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/27 04:55:38 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/27 04:55:38 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at bd17-m.us-central1-a.c.bd-17-518713.internal./10.128.0.9:8032
+26/12/27 04:55:39 INFO AHSProxy: Connecting to Application History server at bd17-m.us-central1-a.c.bd-17-518713.internal./10.128.0.9:10200
+26/12/27 04:55:40 INFO Configuration: resource-types.xml not found
+26/12/27 04:55:40 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/27 04:55:42 INFO YarnClientImpl: Submitted application application_1798346692897_0001
+26/12/27 04:55:43 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at bd17-m.us-central1-a.c.bd-17-518713.internal./10.128.0.9:8030
+26/12/27 04:55:45 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/27 04:55:46 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-us-central1-900752260547-zutdcpik/ffb0d56d-069e-4cb2-9b1e-92341344bd7d/spark-job-history/application_1798346692897_0001.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/27 04:56:02 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+q1    ok     100 rows   15.77s
+q2    ok    2513 rows   23.13s
+q3    ok     100 rows   11.67s
+q4    ok     100 rows   60.73s
+q5    ok     100 rows   18.24s
+q6    ok      51 rows   13.22s
+q7    ok     100 rows   13.92s
+26/12/27 04:58:50 INFO PlanChangeLogger: 
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+
+q8    ok       9 rows    8.85s
+q9    ok       1 rows   16.32s
+q10   ok     100 rows   10.60s
+q11   ok     100 rows   30.78s
+q12   ok     100 rows    6.55s
+q13   ok       1 rows   14.70s
+26/12/27 05:00:18 INFO PlanChangeLogger: 
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+
+26/12/27 05:00:18 INFO PlanChangeLogger: 
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+
+26/12/27 05:00:19 INFO PlanChangeLogger: 
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+
+q14a  ok     100 rows   60.30s
+26/12/27 05:01:18 INFO PlanChangeLogger: 
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+
+26/12/27 05:01:18 INFO PlanChangeLogger: 
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+
+q14b  ok     100 rows   46.12s
+q15   ok     100 rows   10.63s
+q16   ok       1 rows   22.97s
+q17   ok       0 rows   43.34s
+q18   ok     100 rows   13.05s
+q19   ok     100 rows    9.98s
+q20   ok     100 rows    5.69s
+q21   ok     100 rows   10.01s
+q22   ok     100 rows   33.70s
+q23a  ok       1 rows   60.23s
+q23b  ok     100 rows   62.49s
+q24a  ok      23 rows   33.06s
+q24b  ok       2 rows   20.37s
+q25   ok       2 rows   40.09s
+q26   ok     100 rows    9.07s
+q27   ok     100 rows   12.25s
+q28   ok       1 rows   34.86s
+q29   ok       8 rows   38.71s
+q30   ok     100 rows    6.14s
+q31   ok     307 rows   18.83s
+q32   ok       1 rows    6.62s
+q33   ok     100 rows    6.33s
+q34   ok     764 rows    4.58s
+q35   ok     100 rows    6.77s
+q36   ok     100 rows    5.77s
+q37   ok       2 rows    7.00s
+26/12/27 05:10:46 INFO PlanChangeLogger: 
+ Dataproc Rule org.apache.spark.sql.catalyst.optimizer.ReplaceIntersectWithSemiJoin effective 1 times.
+
+q38   ok       1 rows   10.22s
+q39a  ok    2433 rows   14.93s
+q39b  ok      92 rows   10.20s
+q40   ok     100 rows    6.62s
+q41   ok      41 rows    1.08s
+q42   ok      11 rows    3.01s
+q43   ok      18 rows    4.17s
+26/12/27 05:11:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:38 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:38 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:38 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:38 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:42 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:42 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:42 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:11:42 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+q44   ok      10 rows    6.18s
+q45   ok      49 rows    4.00s
+q46   ok     100 rows    7.82s
+q47   ok     100 rows   15.61s
+q48   ok       1 rows   11.20s
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:24 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/27 05:12:30 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+q49   ok      46 rows   10.13s
+q50   ok      51 rows   18.57s
+q51   ok     100 rows   29.86s
+q52   ok     100 rows    4.29s
+q53   ok     100 rows    5.47s
+q54   ok       1 rows   15.41s
+q55   ok     100 rows    4.08s
+q56   ok     100 rows    7.91s
+q57   ok     100 rows   16.48s
+q58   ok      31 rows    8.68s
+q59   ok     100 rows    8.86s
+q60   ok     100 rows    6.93s
+q61   ok       1 rows   11.78s
+q62   ok     100 rows    3.43s
+q63   ok     100 rows    3.86s
+q64   ok      28 rows   36.36s
+q65   ok     100 rows   18.88s
+q66   ok      10 rows   12.28s
+q67   ok     100 rows   46.49s
+q68   ok     100 rows   11.48s
+q69   ok     100 rows    7.03s
+q70   ok       7 rows    6.97s
+q71   ok    9655 rows    5.25s
+q72   ok     100 rows  114.11s
+q73   ok       5 rows    6.14s
+q74   ok     100 rows   16.61s
+q75   ok     100 rows   18.62s
+q76   ok     100 rows    5.52s
+q77   ok     100 rows    6.79s
+q78   ok       0 rows   36.41s
+q79   ok     100 rows    8.34s
+q80   ok     100 rows   35.97s
+q81   ok     100 rows    6.10s
+q82   ok       6 rows   10.69s
+q83   ok     100 rows    3.12s
+q84   ok     100 rows    4.98s
+q85   ok      15 rows   13.56s
+q86   ok     100 rows    3.10s
+q87   ok       1 rows   11.65s
+q88   ok       1 rows   11.98s
+q89   ok     100 rows    6.59s
+q90   ok       1 rows    2.22s
+q91   ok      12 rows    2.11s
+q92   ok       1 rows    2.51s
+q93   ok     100 rows   24.02s
+q94   ok       1 rows    7.62s
+26/12/27 05:23:32 WARN YarnAllocator: Container from a bad node: container_1798346692897_0001_01_000001 on host: bd17-w-2.us-central1-a.c.bd-17-518713.internal. Exit status: 143. Diagnostics: [2026-12-27 05:23:31.555]Container killed on request. Exit code is 143
+[2026-12-27 05:23:31.558]Container exited with a non-zero exit code 143. 
+[2026-12-27 05:23:31.560]Killed by external signal
+.
+26/12/27 05:23:32 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 1 for reason Container from a bad node: container_1798346692897_0001_01_000001 on host: bd17-w-2.us-central1-a.c.bd-17-518713.internal. Exit status: 143. Diagnostics: [2026-12-27 05:23:31.555]Container killed on request. Exit code is 143
+[2026-12-27 05:23:31.558]Container exited with a non-zero exit code 143. 
+[2026-12-27 05:23:31.560]Killed by external signal
+.
+26/12/27 05:23:32 ERROR YarnScheduler: Lost executor 1 on bd17-w-2.us-central1-a.c.bd-17-518713.internal: Container from a bad node: container_1798346692897_0001_01_000001 on host: bd17-w-2.us-central1-a.c.bd-17-518713.internal. Exit status: 143. Diagnostics: [2026-12-27 05:23:31.555]Container killed on request. Exit code is 143
+[2026-12-27 05:23:31.558]Container exited with a non-zero exit code 143. 
+[2026-12-27 05:23:31.560]Killed by external signal
+.
+26/12/27 05:23:32 WARN TaskSetManager: Lost task 2.0 in stage 1489.0 (TID 4812) (bd17-w-2.us-central1-a.c.bd-17-518713.internal executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Container from a bad node: container_1798346692897_0001_01_000001 on host: bd17-w-2.us-central1-a.c.bd-17-518713.internal. Exit status: 143. Diagnostics: [2026-12-27 05:23:31.555]Container killed on request. Exit code is 143
+[2026-12-27 05:23:31.558]Container exited with a non-zero exit code 143. 
+[2026-12-27 05:23:31.560]Killed by external signal
+.
+26/12/27 05:23:33 WARN YarnAllocator: Container from a bad node: container_1798346692897_0001_01_000002 on host: bd17-w-1.us-central1-a.c.bd-17-518713.internal. Exit status: 137. Diagnostics: [2026-12-27 05:23:32.911]Container killed on request. Exit code is 137
+[2026-12-27 05:23:32.919]Container exited with a non-zero exit code 137. 
+[2026-12-27 05:23:32.921]Killed by external signal
+.
+26/12/27 05:23:33 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 2 for reason Container from a bad node: container_1798346692897_0001_01_000002 on host: bd17-w-1.us-central1-a.c.bd-17-518713.internal. Exit status: 137. Diagnostics: [2026-12-27 05:23:32.911]Container killed on request. Exit code is 137
+[2026-12-27 05:23:32.919]Container exited with a non-zero exit code 137. 
+[2026-12-27 05:23:32.921]Killed by external signal
+.
+26/12/27 05:23:33 ERROR YarnScheduler: Lost executor 2 on bd17-w-1.us-central1-a.c.bd-17-518713.internal: Container from a bad node: container_1798346692897_0001_01_000002 on host: bd17-w-1.us-central1-a.c.bd-17-518713.internal. Exit status: 137. Diagnostics: [2026-12-27 05:23:32.911]Container killed on request. Exit code is 137
+[2026-12-27 05:23:32.919]Container exited with a non-zero exit code 137. 
+[2026-12-27 05:23:32.921]Killed by external signal
+.
+26/12/27 05:23:33 WARN TaskSetManager: Lost task 0.0 in stage 1489.0 (TID 4810) (bd17-w-1.us-central1-a.c.bd-17-518713.internal executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Container from a bad node: container_1798346692897_0001_01_000002 on host: bd17-w-1.us-central1-a.c.bd-17-518713.internal. Exit status: 137. Diagnostics: [2026-12-27 05:23:32.911]Container killed on request. Exit code is 137
+[2026-12-27 05:23:32.919]Container exited with a non-zero exit code 137. 
+[2026-12-27 05:23:32.921]Killed by external signal
+.
+26/12/27 05:23:34 WARN YarnAllocator: Container from a bad node: container_1798346692897_0001_01_000004 on host: bd17-w-0.us-central1-a.c.bd-17-518713.internal. Exit status: 137. Diagnostics: [2026-12-27 05:23:34.376]Container killed on request. Exit code is 137
+[2026-12-27 05:23:34.381]Container exited with a non-zero exit code 137. 
+[2026-12-27 05:23:34.383]Killed by external signal
+.
+26/12/27 05:23:34 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 4 for reason Container from a bad node: container_1798346692897_0001_01_000004 on host: bd17-w-0.us-central1-a.c.bd-17-518713.internal. Exit status: 137. Diagnostics: [2026-12-27 05:23:34.376]Container killed on request. Exit code is 137
+[2026-12-27 05:23:34.381]Container exited with a non-zero exit code 137. 
+[2026-12-27 05:23:34.383]Killed by external signal
+.
+26/12/27 05:23:34 ERROR YarnScheduler: Lost executor 4 on bd17-w-0.us-central1-a.c.bd-17-518713.internal: Container from a bad node: container_1798346692897_0001_01_000004 on host: bd17-w-0.us-central1-a.c.bd-17-518713.internal. Exit status: 137. Diagnostics: [2026-12-27 05:23:34.376]Container killed on request. Exit code is 137
+[2026-12-27 05:23:34.381]Container exited with a non-zero exit code 137. 
+[2026-12-27 05:23:34.383]Killed by external signal
+.
+26/12/27 05:23:34 WARN TaskSetManager: Lost task 3.0 in stage 1489.0 (TID 4813) (bd17-w-0.us-central1-a.c.bd-17-518713.internal executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Container from a bad node: container_1798346692897_0001_01_000004 on host: bd17-w-0.us-central1-a.c.bd-17-518713.internal. Exit status: 137. Diagnostics: [2026-12-27 05:23:34.376]Container killed on request. Exit code is 137
+[2026-12-27 05:23:34.381]Container exited with a non-zero exit code 137. 
+[2026-12-27 05:23:34.383]Killed by external signal
+.
+q95   ok       1 rows   48.49s
+q96   ok       1 rows    8.67s
+q97   ok       1 rows   17.04s
+q98   ok   15076 rows    7.08s
+q99   ok     100 rows    5.43s
+spark: 103/103 queries ran
+q1    same hive    100 / spark    100 rows    57.3s
+q2    same hive   2513 / spark   2513 rows    68.8s
+q3    same hive    100 / spark    100 rows    48.9s
+q4    same hive    100 / spark    100 rows   140.0s
+q5    same hive    100 / spark    100 rows    75.9s
+q6    same hive     51 / spark     51 rows    53.3s
+q7    same hive    100 / spark    100 rows    82.8s
+q8    same hive      9 / spark      9 rows    83.9s
+q9    same hive      1 / spark      1 rows    48.9s
+q10   same hive    100 / spark    100 rows    61.9s
+q11   same hive    100 / spark    100 rows   100.8s
+q12   same hive    100 / spark    100 rows    45.8s
+q13   same hive      1 / spark      1 rows    60.9s
+q14a  same hive    100 / spark    100 rows   161.6s
+q14b  same hive    100 / spark    100 rows   187.7s
+q15   same hive    100 / spark    100 rows    50.3s
+q16   same hive      1 / spark      1 rows    71.9s
+q17   same hive      0 / spark      0 rows    65.0s
+q18   same hive    100 / spark    100 rows    94.3s
+q19   same hive    100 / spark    100 rows    55.2s
+q20   same hive    100 / spark    100 rows    50.2s
+q21   same hive    100 / spark    100 rows    61.5s
+q22   same hive    100 / spark    100 rows   118.3s
+q23a  same hive      1 / spark      1 rows   192.4s
+q23b  same hive    100 / spark    100 rows   161.9s
+q24a  same hive     23 / spark     23 rows   174.4s
+q24b  same hive      2 / spark      2 rows   162.7s
+q25   same hive      2 / spark      2 rows    64.2s
+q26   same hive    100 / spark    100 rows    59.8s
+q27   same hive    100 / spark    100 rows    63.1s
+q28   same hive      1 / spark      1 rows    53.7s
+q29   same hive      8 / spark      8 rows    81.0s
+q30   same hive    100 / spark    100 rows    48.9s
+q31   same hive    307 / spark    307 rows    71.1s
+q32   same hive      1 / spark      1 rows    46.3s
+q33   same hive    100 / spark    100 rows    62.6s
+q34   same hive    764 / spark    764 rows    53.1s
+q35   same hive    100 / spark    100 rows    82.7s
+q36   same hive    100 / spark    100 rows    61.9s
+q37   same hive      2 / spark      2 rows    65.9s
+q38   same hive      1 / spark      1 rows    77.0s
+q39a  same hive   2433 / spark   2433 rows    69.8s
+q39b  same hive     92 / spark     92 rows    72.3s
+q40   same hive    100 / spark    100 rows    73.1s
+q41   same hive     41 / spark     41 rows    29.8s
+q42   same hive     11 / spark     11 rows    44.9s
+q43   same hive     18 / spark     18 rows    49.4s
+q44   same hive     10 / spark     10 rows   299.2s
+q45   same hive     49 / spark     49 rows    61.1s
+q46   same hive    100 / spark    100 rows    66.1s
+q47   same hive    100 / spark    100 rows    81.4s
+q48   same hive      1 / spark      1 rows    64.3s
+q49   same hive     46 / spark     46 rows    63.2s
+q50   same hive     51 / spark     51 rows    99.2s
+q51   same hive    100 / spark    100 rows    94.5s
+q52   same hive    100 / spark    100 rows    45.6s
+q53   same hive    100 / spark    100 rows    50.3s
+q54   same hive      1 / spark      1 rows   172.3s
+q55   same hive    100 / spark    100 rows    45.1s
+q56   same hive    100 / spark    100 rows    63.3s
+q57   same hive    100 / spark    100 rows    81.8s
+q58   same hive     31 / spark     31 rows    88.3s
+q59   same hive    100 / spark    100 rows    65.9s
+q60   same hive    100 / spark    100 rows    61.5s
+q61   same hive      1 / spark      1 rows    60.7s
+q62   same hive    100 / spark    100 rows    47.2s
+q63   same hive    100 / spark    100 rows    49.4s
+q64   same hive     28 / spark     28 rows   151.4s
+q65   same hive    100 / spark    100 rows    93.7s
+q66   same hive     10 / spark     10 rows    63.9s
+q67   same hive    100 / spark    100 rows   126.8s
+q68   same hive    100 / spark    100 rows    60.4s
+q69   same hive    100 / spark    100 rows    53.3s
+q70   same hive      7 / spark      7 rows    68.7s
+q71   same hive   9655 / spark   9655 rows    57.7s
+q72   FAIL hive     -1 / spark    100 rows  1800.0s
+q73   same hive      5 / spark      5 rows    56.1s
+q74   same hive    100 / spark    100 rows   101.8s
+q75   same hive    100 / spark    100 rows   106.9s
+q76   same hive    100 / spark    100 rows    58.6s
+q77   same hive    100 / spark    100 rows    72.5s
+q78   same hive      0 / spark      0 rows   230.3s
+q79   same hive    100 / spark    100 rows    58.0s
+q80   same hive    100 / spark    100 rows   161.8s
+q81   same hive    100 / spark    100 rows    57.4s
+q82   same hive      6 / spark      6 rows    79.3s
+q83   same hive    100 / spark    100 rows    48.0s
+q84   same hive    100 / spark    100 rows    52.6s
+q85   same hive     15 / spark     15 rows    54.1s
+q86   same hive    100 / spark    100 rows    45.5s
+q87   same hive      1 / spark      1 rows    91.2s
+q88   same hive      1 / spark      1 rows    58.2s
+q89   same hive    100 / spark    100 rows    53.3s
+q90   same hive      1 / spark      1 rows    40.2s
+q91   same hive     12 / spark     12 rows    41.0s
+q92   same hive      1 / spark      1 rows    44.7s
+q93   same hive    100 / spark    100 rows    89.1s
+q94   same hive      1 / spark      1 rows    62.6s
+q95   same hive      1 / spark      1 rows   164.4s
+q96   same hive      1 / spark      1 rows    41.5s
+q97   same hive      1 / spark      1 rows    73.1s
+q98   same hive  15076 / spark  15076 rows    55.7s
+q99   same hive    100 / spark    100 rows    57.8s
+hive: 102/103 queries gave the same result as Spark (map joins true)
